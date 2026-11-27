@@ -35,7 +35,7 @@ const CATEGORIAS = {
 const AUTOR = {
   '@type': 'Person',
   name: 'Daniel Bezerra',
-  jobTitle: 'Consultor em presença digital, mídia paga e dados',
+  jobTitle: 'Especialista em tráfego pago, Google Ads e mensuração',
   url: SITE,
   sameAs: 'https://www.instagram.com/bezerradaniels',
 };
@@ -213,7 +213,7 @@ function documento({ title, description, url, tipoOg, ld, extraHead = '', header
     <meta property="og:image" content="${SITE}/src/img/og/og-padrao.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Daniel Bezerra: sites, Google Ads e visibilidade em IA">
+    <meta property="og:image:alt" content="Daniel Bezerra: especialista em tráfego pago, Google Ads e mensuração">
     <meta name="twitter:card" content="summary_large_image">
 ${extraHead}
     <link rel="icon" href="/src/img/marca/svg/favicon/favicon.svg" type="image/svg+xml">
