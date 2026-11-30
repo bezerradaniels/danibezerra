@@ -1,0 +1,35 @@
+// Gera os PNGs do key visual dos anúncios a partir de src/img/anuncios/key-visual.html.
+// Uso: node scripts/anuncios.mjs   (precisa do Playwright com Chromium: npx playwright install chromium)
+import { createRequire } from 'node:module';
+import { mkdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const { chromium } = createRequire(import.meta.url)('playwright');
+
+const ORIGEM = resolve('src/img/anuncios/key-visual.html');
+const DESTINO = resolve('src/img/anuncios/png');
+
+// id: [largura, altura, nome do arquivo]
+const FORMATOS = {
+    'feed-4x5': [1080, 1350, 'meta-feed-4x5-1080x1350'],
+    'feed-1x1': [1080, 1080, 'meta-feed-1x1-1080x1080'],
+    'story-9x16': [1080, 1920, 'meta-stories-reels-9x16-1080x1920'],
+    'pmax-191x1': [1200, 628, 'pmax-paisagem-1.91x1-1200x628'],
+    'pmax-1x1': [1200, 1200, 'pmax-quadrado-1x1-1200x1200'],
+    'pmax-4x5': [960, 1200, 'pmax-retrato-4x5-960x1200'],
+    'logo-1x1': [1200, 1200, 'pmax-logo-1x1-1200x1200'],
+    'logo-4x1': [1200, 300, 'pmax-logo-4x1-1200x300'],
+};
+
+mkdirSync(DESTINO, { recursive: true });
+const browser = await chromium.launch();
+for (const [id, [width, height, nome]] of Object.entries(FORMATOS)) {
+    const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
+    await page.goto(`${pathToFileURL(ORIGEM).href}?f=${id}`, { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: `${DESTINO}/${nome}.png` });
+    await page.close();
+    console.log(`${nome}.png`);
+}
+await browser.close();
