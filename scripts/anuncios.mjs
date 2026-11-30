@@ -26,15 +26,20 @@ mkdirSync(DESTINO, { recursive: true });
 const browser = await chromium.launch();
 // Cada formato sai com a foto e, exceto os logos, também nas variantes sem foto
 // (painel de campanhas, página de busca e feed do Instagram).
-for (const [id, [width, height, nome]] of Object.entries(FORMATOS)) {
-    for (const variante of id.startsWith('logo') ? [''] : ['', 'sem-foto', 'serp', 'insta']) {
-        const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
-        await page.goto(`${pathToFileURL(ORIGEM).href}?f=${id}&v=${variante}`, { waitUntil: 'load' });
-        await page.evaluate(() => document.fonts.ready);
-        const arquivo = `${nome}${variante ? `-${variante}` : ''}.png`;
-        await page.screenshot({ path: `${DESTINO}/${arquivo}` });
-        await page.close();
-        console.log(arquivo);
+// Tudo sai duas vezes: fundo escuro (png/) e fundo claro (png/fundo-claro/, sufixo -claro).
+for (const tema of ['', 'claro']) {
+    const pasta = tema ? `${DESTINO}/fundo-claro` : DESTINO;
+    mkdirSync(pasta, { recursive: true });
+    for (const [id, [width, height, nome]] of Object.entries(FORMATOS)) {
+        for (const variante of id.startsWith('logo') ? [''] : ['', 'sem-foto', 'serp', 'insta']) {
+            const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
+            await page.goto(`${pathToFileURL(ORIGEM).href}?f=${id}&v=${variante}&t=${tema}`, { waitUntil: 'load' });
+            await page.evaluate(() => document.fonts.ready);
+            const arquivo = `${nome}${variante ? `-${variante}` : ''}${tema ? `-${tema}` : ''}.png`;
+            await page.screenshot({ path: `${pasta}/${arquivo}` });
+            await page.close();
+            console.log(arquivo);
+        }
     }
 }
 await browser.close();

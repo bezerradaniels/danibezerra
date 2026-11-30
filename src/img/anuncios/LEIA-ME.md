@@ -26,6 +26,12 @@ Mais duas variantes sem foto, no mesmo estilo:
   orgânicos abaixo e mapa local ao lado (`?v=serp`).
 - `-insta.png`: celular com o feed do Instagram e um post patrocinado com faixa de CTA (`?v=insta`).
 
+## Fundo claro
+
+Todas as versões e formatos acima também existem com fundo claro (#f7fafd) em `png/fundo-claro/`,
+com o sufixo `-claro` (`?t=claro`). Logo colorido, textos escuros e destaques em azul ("mais leads")
+e vermelho ("50%"), porque o amarelo não tem contraste sobre fundo claro.
+
 ## Regras seguidas
 
 - **PMax sem texto, logo ou botão sobre a imagem.** O Google limita ou reprova imagens assim e
