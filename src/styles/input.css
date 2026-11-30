@@ -214,6 +214,24 @@
     transition: opacity 0.7s var(--ease-suave), transform 0.7s var(--ease-suave);
 }
 
+/* Palavras rotativas no h1 da home: todas ocupam a mesma célula do grid para a
+   largura travar na palavra mais longa e nunca mudar o número de linhas. */
+.hero-palavras {
+    display: inline-grid;
+    vertical-align: bottom;
+    overflow: hidden;
+    padding-block: 0.08em 0.14em;
+    margin-block: -0.08em -0.14em;
+}
+
+.hero-palavra {
+    grid-area: 1 / 1;
+}
+
+.hero-palavra:not(:first-child) {
+    opacity: 0;
+}
+
 @media (prefers-reduced-motion: no-preference) {
     /* Entrada da primeira dobra, só com CSS: não espera o JavaScript. A ordem
        (--ordem) escalona os elementos. O h1 fica de fora de propósito: é o
@@ -221,6 +239,12 @@
     .surgir {
         animation: surgir 0.8s var(--ease-suave) both;
         animation-delay: calc(var(--ordem, 0) * 90ms + 60ms);
+    }
+
+    /* Palavras do h1 da home: entram de baixo para cima com fade e saem para cima.
+       --i (0..3) desloca o início no ciclo de 10s; a primeira já pinta visível no frame 0 (LCP). */
+    .hero-palavra {
+        animation: hero-palavra 10s var(--ease-suave) calc(var(--i, 0) * 2.5s - 10s) infinite;
     }
 
     /* Círculos decorativos: flutuam devagar, sem chamar atenção. */
@@ -293,6 +317,28 @@
     from {
         opacity: 0;
         transform: translateY(14px);
+    }
+}
+
+@keyframes hero-palavra {
+    0%, 20% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    25% {
+        opacity: 0;
+        transform: translateY(-0.55em);
+    }
+
+    25.01%, 94.99% {
+        opacity: 0;
+        transform: translateY(0.55em);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
