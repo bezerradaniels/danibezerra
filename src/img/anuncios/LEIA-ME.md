@@ -15,6 +15,12 @@ Fonte única: `key-visual.html` (um formato por `?f=`). Para regerar os PNGs: `n
 | `pmax-logo-1x1-1200x1200.png` | PMax: logo quadrado (obrigatório) |
 | `pmax-logo-4x1-1200x300.png` | PMax: logo paisagem (opcional) |
 
+## Variante sem foto
+
+Cada arquivo acima (exceto os logos) tem uma versão `-sem-foto.png`: no lugar da foto entra uma
+ilustração flat de um gerenciador de campanhas (cards de métricas, gráfico e tabela), feita só com
+formas, sem números, textos ou logos de terceiros. Gerada com `?v=sem-foto` no `key-visual.html`.
+
 ## Regras seguidas
 
 - **PMax sem texto, logo ou botão sobre a imagem.** O Google limita ou reprova imagens assim e

@@ -24,12 +24,16 @@ const FORMATOS = {
 
 mkdirSync(DESTINO, { recursive: true });
 const browser = await chromium.launch();
+// Cada formato sai com a foto e, exceto os logos, também na variante sem foto (painel de campanhas).
 for (const [id, [width, height, nome]] of Object.entries(FORMATOS)) {
-    const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
-    await page.goto(`${pathToFileURL(ORIGEM).href}?f=${id}`, { waitUntil: 'load' });
-    await page.evaluate(() => document.fonts.ready);
-    await page.screenshot({ path: `${DESTINO}/${nome}.png` });
-    await page.close();
-    console.log(`${nome}.png`);
+    for (const variante of id.startsWith('logo') ? [''] : ['', 'sem-foto']) {
+        const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
+        await page.goto(`${pathToFileURL(ORIGEM).href}?f=${id}&v=${variante}`, { waitUntil: 'load' });
+        await page.evaluate(() => document.fonts.ready);
+        const arquivo = `${nome}${variante ? `-${variante}` : ''}.png`;
+        await page.screenshot({ path: `${DESTINO}/${arquivo}` });
+        await page.close();
+        console.log(arquivo);
+    }
 }
 await browser.close();
