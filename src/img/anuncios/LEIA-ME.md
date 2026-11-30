@@ -32,6 +32,13 @@ Todas as versões e formatos acima também existem com fundo claro (#f7fafd) em 
 com o sufixo `-claro` (`?t=claro`). Logo colorido, textos escuros e destaques em azul ("mais leads")
 e vermelho ("50%"), porque o amarelo não tem contraste sobre fundo claro.
 
+## Título "mais vendas" (sem foto)
+
+Em `png/mais-vendas/`: "Tráfego pago para você conquistar **mais vendas**", com o destaque em verde,
+nas versões sem foto (`-sem-foto`, `-serp`, `-insta`), fundo escuro e claro (`-claro`). Só formatos do
+Meta: as imagens do PMax não têm título, então servem as mesmas. Para o PMax, some aos títulos:
+"Mais Vendas com Tráfego Pago" (28) e "Conquiste Mais Vendas" (21).
+
 ## Regras seguidas
 
 - **PMax sem texto, logo ou botão sobre a imagem.** O Google limita ou reprova imagens assim e

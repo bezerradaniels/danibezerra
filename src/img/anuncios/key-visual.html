@@ -3,7 +3,7 @@
      Um só arquivo para todos os formatos: o formato vem em ?f=<id> (ver FORMATOS abaixo).
      Variantes sem foto: ?f=<id>&v=sem-foto (painel de campanhas), v=serp (busca com anúncio)
      ou v=insta (celular com post patrocinado no feed).
-     Tema claro (fundo #f7fafd): acrescente &t=claro.
+     Tema claro (fundo #f7fafd): acrescente &t=claro. Título "mais vendas" em verde: &h=vendas.
      Para regerar os PNGs: node scripts/anuncios.mjs (usa Playwright/Chromium).
 
      Regras de cada plataforma:
@@ -352,6 +352,9 @@
   .claro.pmax-191x1 .bg3 { box-shadow: 0 0 0 16px var(--fundo); }
   .claro .ui { box-shadow: 0 40px 80px -30px rgba(30, 34, 40, .28), 0 0 0 1px #e4e2dc; }
   .claro .fone { box-shadow: 0 0 0 2px #2a2d33, 0 40px 80px -30px rgba(30, 34, 40, .4); }
+  /* Título "mais vendas" (?h=vendas): destaque em verde nos dois fundos. */
+  .vendas h1 em { color: #3dbb76; }
+  .claro.vendas h1 em { color: var(--verde); }
 </style>
 
 <body>
@@ -474,6 +477,11 @@
   <script>
     const params = new URLSearchParams(location.search);
     const f = params.get('f') || 'feed-4x5';
+    if (params.get('h') === 'vendas') {
+      document.body.classList.add('vendas');
+      const em = document.querySelector('h1 em');
+      if (em) em.innerHTML = 'mais&nbsp;vendas';
+    }
     if (params.get('t') === 'claro') {
       document.body.classList.add('claro');
       document.querySelectorAll('img.logo').forEach((img) => { img.src = img.getAttribute('src').replace('-negativo', '-cor'); });

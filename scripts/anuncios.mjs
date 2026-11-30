@@ -42,4 +42,21 @@ for (const tema of ['', 'claro']) {
         }
     }
 }
+// Título "mais vendas" em verde: só os formatos do Meta (os do PMax não têm título) e só sem foto.
+const VENDAS = `${DESTINO}/mais-vendas`;
+mkdirSync(VENDAS, { recursive: true });
+for (const tema of ['', 'claro']) {
+    for (const id of ['feed-4x5', 'feed-1x1', 'story-9x16']) {
+        const [width, height, nome] = FORMATOS[id];
+        for (const variante of ['sem-foto', 'serp', 'insta']) {
+            const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
+            await page.goto(`${pathToFileURL(ORIGEM).href}?f=${id}&v=${variante}&t=${tema}&h=vendas`, { waitUntil: 'load' });
+            await page.evaluate(() => document.fonts.ready);
+            const arquivo = `${nome}-${variante}-vendas${tema ? `-${tema}` : ''}.png`;
+            await page.screenshot({ path: `${VENDAS}/${arquivo}` });
+            await page.close();
+            console.log(arquivo);
+        }
+    }
+}
 await browser.close();
