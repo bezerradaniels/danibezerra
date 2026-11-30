@@ -59,4 +59,22 @@ for (const tema of ['', 'claro']) {
         }
     }
 }
+// Versão para clínicas: sem foto, com a agenda lotada, a busca e o Instagram, nos dois fundos.
+// Os formatos do PMax só saem com a agenda (a busca e o Instagram do PMax já existem sem título).
+const CLINICAS = `${DESTINO}/clinicas`;
+mkdirSync(CLINICAS, { recursive: true });
+for (const tema of ['', 'claro']) {
+    for (const [id, [width, height, nome]] of Object.entries(FORMATOS)) {
+        if (id.startsWith('logo')) continue;
+        for (const variante of id.startsWith('pmax') ? ['agenda'] : ['agenda', 'serp', 'insta']) {
+            const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
+            await page.goto(`${pathToFileURL(ORIGEM).href}?f=${id}&v=${variante}&t=${tema}&h=clinicas`, { waitUntil: 'load' });
+            await page.evaluate(() => document.fonts.ready);
+            const arquivo = `${nome}-${variante}-clinicas${tema ? `-${tema}` : ''}.png`;
+            await page.screenshot({ path: `${CLINICAS}/${arquivo}` });
+            await page.close();
+            console.log(arquivo);
+        }
+    }
+}
 await browser.close();

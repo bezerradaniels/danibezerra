@@ -26,6 +26,37 @@ Mais duas variantes sem foto, no mesmo estilo:
   orgânicos abaixo e mapa local ao lado (`?v=serp`).
 - `-insta.png`: celular com o feed do Instagram e um post patrocinado com faixa de CTA (`?v=insta`).
 
+## Versão para clínicas (sem foto)
+
+Em `png/clinicas/`: título "**Mais pacientes** para sua clínica com tráfego pago" e apoio "Google Ads e
+Meta Ads para clínicas e consultórios" (`?h=clinicas`), com três ilustrações:
+- `-agenda`: semana de consultas lotada com aviso de novo agendamento (Meta e PMax);
+- `-serp`: busca com o anúncio em destaque e mapa local (Meta);
+- `-insta`: post patrocinado no feed (Meta).
+
+Fundo escuro e claro (`-claro`). Para o PMax use as imagens `-agenda` com estes textos:
+
+**Títulos (até 30)**
+1. Tráfego Pago para Clínicas
+2. Mais Pacientes na Agenda
+3. Google Ads para Clínicas
+4. Meta Ads para Clínicas
+5. Agenda Cheia com Anúncios
+6. Diagnóstico Gratuito
+7. 50% OFF nos 6 Primeiros Meses
+8. Especialista Google Ads
+9. Agendamentos pelo WhatsApp
+10. Anúncios para Consultórios
+
+**Títulos longos (até 90)**
+1. Mais pacientes para sua clínica com Google Ads e Meta Ads, medidos no GA4
+2. Tráfego pago para clínicas e consultórios: 50% de desconto nos 6 primeiros meses
+
+**Descrições (a 1ª até 60, as demais até 90)**
+1. Google Ads e Meta Ads para clínicas e consultórios.
+2. Campanhas para clínicas com agendamentos medidos no GA4 e otimização toda semana.
+3. Peça seu diagnóstico gratuito e descubra quanto sua clínica perde em anúncios hoje.
+
 ## Fundo claro
 
 Todas as versões e formatos acima também existem com fundo claro (#f7fafd) em `png/fundo-claro/`,
