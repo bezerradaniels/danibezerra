@@ -24,9 +24,10 @@ const FORMATOS = {
 
 mkdirSync(DESTINO, { recursive: true });
 const browser = await chromium.launch();
-// Cada formato sai com a foto e, exceto os logos, também na variante sem foto (painel de campanhas).
+// Cada formato sai com a foto e, exceto os logos, também nas variantes sem foto
+// (painel de campanhas, página de busca e feed do Instagram).
 for (const [id, [width, height, nome]] of Object.entries(FORMATOS)) {
-    for (const variante of id.startsWith('logo') ? [''] : ['', 'sem-foto']) {
+    for (const variante of id.startsWith('logo') ? [''] : ['', 'sem-foto', 'serp', 'insta']) {
         const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
         await page.goto(`${pathToFileURL(ORIGEM).href}?f=${id}&v=${variante}`, { waitUntil: 'load' });
         await page.evaluate(() => document.fonts.ready);

@@ -21,6 +21,11 @@ Cada arquivo acima (exceto os logos) tem uma versão `-sem-foto.png`: no lugar d
 ilustração flat de um gerenciador de campanhas (cards de métricas, gráfico e tabela), feita só com
 formas, sem números, textos ou logos de terceiros. Gerada com `?v=sem-foto` no `key-visual.html`.
 
+Mais duas variantes sem foto, no mesmo estilo:
+- `-serp.png`: página de resultados de busca com o anúncio patrocinado em destaque no topo,
+  orgânicos abaixo e mapa local ao lado (`?v=serp`).
+- `-insta.png`: celular com o feed do Instagram e um post patrocinado com faixa de CTA (`?v=insta`).
+
 ## Regras seguidas
 
 - **PMax sem texto, logo ou botão sobre a imagem.** O Google limita ou reprova imagens assim e
