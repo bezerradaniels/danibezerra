@@ -5,14 +5,12 @@
    sobrevive a um build, porque continua "aparecendo" no output.css antigo. */
 @source not "./output.css";
 
-/* Duas fontes, hospedadas localmente:
+/* Duas fontes:
 
-   Inter Tight: textos e rótulos (parágrafos, listas, formulários, botões, menu,
-   selos). É a fonte padrão de todas as páginas (--font-sans). Arquivo variável,
-   de 400 a 800, em dois recortes (latin e latin-ext) com os mesmos unicode-range
-   do Google Fonts: o navegador só baixa o latin-ext se a página precisar dele.
+   Google Sans Flex (Google Fonts): textos e rótulos (parágrafos, listas,
+   formulários, botões, menu, selos). É a fonte padrão de todas as páginas (--font-sans).
 
-   Braveold (Trustha Studio, fonte do Manual de Identidade Visual): títulos.
+   Braveold (Trustha Studio, fonte do Manual de Identidade Visual, hospedada localmente): títulos.
    Vale para h1–h6 e para as perguntas recolhíveis (summary), pela regra em
    @layer base; preços, números de destaque e títulos que não são h1–h6 usam a
    classe font-braveold.
@@ -20,27 +18,7 @@
      (semibold nas classes vira Medium, como o manual pede).
    - Regular 400 e Bold 700: para um título fora do peso padrão.
    O arquivo cobre o português (latin e acentos); setas e ordinais caem na fonte
-   do sistema. Light e Black existem na família, mas o site não usa.
-
-   O manual prevê a Braveold também no texto corrido; o site usa a Inter Tight
-   ali por leitura (decisão de outubro de 2026). */
-@font-face {
-    font-family: "Inter Tight";
-    font-style: normal;
-    font-weight: 400 800;
-    font-display: swap;
-    src: url("../fonts/inter-tight-latin.woff2") format("woff2");
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-    font-family: "Inter Tight";
-    font-style: normal;
-    font-weight: 400 800;
-    font-display: swap;
-    src: url("../fonts/inter-tight-latin-ext.woff2") format("woff2");
-    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
+   do sistema. Light e Black existem na família, mas o site não usa. */
 
 @font-face {
     font-family: "Braveold";
@@ -67,7 +45,7 @@
 }
 
 @theme {
-    --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "Google Sans Flex", ui-sans-serif, system-ui, sans-serif;
     --font-braveold: "Braveold", ui-serif, Georgia, serif;
 
     /* Paleta do Manual de Identidade Visual. Os nomes seguem o manual; os tons
@@ -178,6 +156,11 @@
     .ponto-cores {
         animation: ponto-cores-fundo 18s ease-in-out 2s infinite;
     }
+
+    /* Rótulo "OFERTA ESPECIAL" na faixa do topo: transição contínua entre as cores da marca. */
+    .oferta-cores {
+        animation: oferta-cores 8s ease-in-out infinite;
+    }
 }
 
 @keyframes ponto-cores {
@@ -192,6 +175,13 @@
     52%, 62% { background-color: var(--color-vermelho); }
     68%, 78% { background-color: var(--color-amarelo); }
     84%, 94% { background-color: var(--color-verde); }
+}
+
+@keyframes oferta-cores {
+    0%, 100% { color: var(--color-amarelo); }
+    25% { color: var(--color-vermelho); }
+    50% { color: var(--color-azul); }
+    75% { color: var(--color-verde); }
 }
 
 /* ----------------------------------------------------------------------
@@ -273,6 +263,12 @@
         animation-play-state: paused;
     }
 
+    @media (width < 40rem) {
+        .carrossel-barras .carrossel-trilho {
+            animation: none;
+        }
+    }
+
     /* Os quatro pontos do rodapé sobem um de cada vez. */
     .pontos-marca > * {
         animation: saltar 3.6s ease-in-out infinite;
@@ -304,6 +300,22 @@
             animation: header-sombra linear both;
             animation-timeline: scroll(root);
             animation-range: 0 96px;
+        }
+    }
+
+    /* Timeline profissional (#sobre): linha preenche de cima para baixo e cada item
+       entra conforme a rolagem; sem suporte a view(), aparece tudo estático. */
+    @supports (animation-timeline: view()) {
+        .timeline-progresso {
+            animation: timeline-linha linear both;
+            animation-timeline: view();
+            animation-range: entry 15% cover 50%;
+        }
+
+        .timeline-item {
+            animation: timeline-item linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 85%;
         }
     }
 
@@ -380,6 +392,28 @@
 @keyframes header-sombra {
     to {
         box-shadow: 0 10px 30px -12px rgb(30 34 40 / 0.14);
+    }
+}
+
+@keyframes timeline-linha {
+    from {
+        transform: scaleY(0);
+    }
+
+    to {
+        transform: scaleY(1);
+    }
+}
+
+@keyframes timeline-item {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
     }
 }
 
