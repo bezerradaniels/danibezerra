@@ -210,10 +210,10 @@ function documento({ title, description, url, tipoOg, ld, extraHead = '', header
     <meta property="og:title" content="${esc(title)}">
     <meta property="og:description" content="${esc(description)}">
     <meta property="og:url" content="${url}">
-    <meta property="og:image" content="${SITE}/src/img/og/og-padrao.png">
+    <meta property="og:image" content="${SITE}/src/img/og/og-padrao-v2.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Daniel Bezerra: especialista em tráfego pago, Google Ads e mensuração">
+    <meta property="og:image:alt" content="Daniel Bezerra: tráfego pago para conquistar mais clientes">
     <meta name="twitter:card" content="summary_large_image">
 ${extraHead}
     <link rel="icon" href="/src/img/marca/svg/favicon/favicon.svg" type="image/svg+xml">
@@ -225,8 +225,7 @@ ${extraHead}
     <link rel="preconnect" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..800&display=swap" rel="stylesheet">
-    <link rel="preload" href="/src/fonts/braveold-medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..800&family=TikTok+Sans:opsz,wght@12..36,400..800&display=swap" rel="stylesheet">
 
     <!-- CSS injetado inline pelo build (npm run build). Editar src/styles/input.css, nunca este bloco. -->
     <style id="css-inline"></style>
@@ -333,7 +332,7 @@ ${post.titulos.map((t) => `                        <li><a href="#${t.id}" class=
 
   const faq = post.faq.length ? `
                 <section aria-labelledby="perguntas" class="mt-16">
-                    <h2 id="perguntas" class="text-[clamp(26px,3vw,34px)] leading-[1.15] font-semibold tracking-[-0.01em]">Perguntas frequentes</h2>
+                    <h2 id="perguntas" class="text-[clamp(26px,3vw,34px)] leading-[1.15] font-semibold tracking-[-0.02em]">Perguntas frequentes</h2>
                     <div class="mt-6 flex flex-col gap-2.5">
 ${post.faq.map((f) => `                        <details name="faq" class="group overflow-hidden rounded-[20px] bg-white inset-ring inset-ring-nevoa">
                             <summary class="flex cursor-pointer list-none items-center justify-between gap-5 px-7 py-[22px] text-[18px] font-semibold max-sm:gap-4 max-sm:px-5 max-sm:py-[18px] max-sm:text-[17px] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-azul [&::-webkit-details-marker]:hidden">
@@ -353,7 +352,7 @@ ${post.faq.map((f) => `                        <details name="faq" class="group 
         <!--Outros conteúdos-->
         <section class="border-t border-nevoa bg-white">
             <div class="mx-auto flex max-w-[1200px] flex-col gap-10 px-6 py-24 max-sm:px-5 max-sm:py-16">
-                <h2 data-revelar class="text-[clamp(26px,3vw,34px)] leading-[1.15] font-semibold tracking-[-0.01em]">Continue lendo</h2>
+                <h2 data-revelar class="text-[clamp(26px,3vw,34px)] leading-[1.15] font-semibold tracking-[-0.02em]">Continue lendo</h2>
                 <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-6">${relacionados.map((p) => cartao(p)).join('')}
                 </div>
             </div>
@@ -436,7 +435,7 @@ ${faq}
                             <img src="/src/img/images/daniel-bezerra.jpg" alt="Daniel Bezerra" width="64" height="64" loading="lazy" decoding="async" class="size-16 rounded-full object-cover">
                         </picture>
                         <div class="flex-1">
-                            <p class="font-braveold text-[18px] leading-[1.25] font-semibold">Daniel Bezerra</p>
+                            <p class="font-titulo text-[18px] leading-[1.25] font-semibold">Daniel Bezerra</p>
                             <p class="mt-1 text-[15px] text-tinta-suave">16 anos em web, mídia paga e dados, com certificações oficiais do Google Ads. Atende de Bom Jesus da Lapa (BA) para todo o Brasil.</p>
                         </div>
                         <a href="${cat.url}" data-cta="conteudo_servico" class="group/servico inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full px-5 text-[15px] font-semibold text-tinta inset-ring-[1.5px] inset-ring-tinta transition hover:bg-tinta hover:text-offwhite focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azul">
@@ -448,7 +447,7 @@ ${faq}
             </div>
         </article>
 
-${ctaFinal({ titulo: 'Quer aplicar isso no seu negócio?', texto: 'Me conte o seu caso. Você recebe um retorno em até 24h úteis, direto comigo.', wa, cta: 'conteudo_final_whatsapp' })}
+${ctaFinal({ titulo: 'Quer aplicar isso no seu negócio?', texto: 'Me conte o seu caso. Você recebe um retorno em até 1 dia útil, direto comigo.', wa, cta: 'conteudo_final_whatsapp' })}
 ${blocoRelacionados}`;
 
   return documento({
@@ -502,7 +501,7 @@ function paginaListagem(posts) {
                     ${LUPA}
                     <input id="busca" type="search" autocomplete="off" enterkeyhint="search"
                         placeholder="Busque por SEO, Google Ads, GA4…"
-                        class="w-full rounded-full border-[1.5px] border-nevoa bg-white py-4 pr-6 pl-[52px] sm:pr-14 text-[16px] text-tinta placeholder:text-cinza transition focus:border-azul focus:outline-none">
+                        class="w-full rounded-full border-[1.5px] border-campo bg-white py-4 pr-6 pl-[52px] sm:pr-14 text-[16px] text-tinta placeholder:text-grafite transition focus:border-azul focus:ring-4 focus:ring-azul/20 focus:outline-none">
                     <kbd class="pointer-events-none absolute top-1/2 right-5 hidden -translate-y-1/2 rounded-md border border-nevoa px-2 py-0.5 text-[12px] text-grafite sm:block" aria-hidden="true">/</kbd>
                 </div>
                 <p id="busca-contador" class="mt-3 min-h-5 text-[14px] text-azul" role="status" aria-live="polite"></p>
@@ -512,12 +511,12 @@ function paginaListagem(posts) {
         <!--Lista-->
         <section class="border-t border-nevoa bg-areia">
             <div class="mx-auto flex max-w-[1200px] flex-col gap-10 px-6 py-24 max-sm:px-5 max-sm:py-14">
-                <!-- font-sans: título só para leitores de tela; sem isso o navegador baixaria a Braveold Regular por um texto que ninguém vê. -->
+                <!-- font-sans: título só para leitores de tela; sem isso o navegador baixaria a fonte dos títulos por um texto que ninguém vê. -->
                 <h2 class="sr-only font-sans">Todos os conteúdos</h2>
                 ${lista}
 
                 <div id="busca-vazio" class="flex flex-col items-start gap-3 rounded-[28px] bg-white p-9 inset-ring inset-ring-nevoa max-sm:p-7" hidden>
-                    <p class="font-braveold text-[22px] leading-[1.25] font-semibold">Nenhum conteúdo encontrado.</p>
+                    <p class="font-titulo text-[22px] leading-[1.25] font-semibold">Nenhum conteúdo encontrado.</p>
                     <p class="text-tinta-suave">Tente outra palavra, veja a <a href="/academy/" class="font-medium text-azul underline decoration-nevoa decoration-2 underline-offset-[3px] transition hover:text-azul-escuro hover:decoration-current">Academy</a> ou pergunte direto para mim.</p>
                     <a href="${wa}" target="_blank" rel="noopener noreferrer" data-cta="conteudos_busca_whatsapp"
                         class="mt-3 inline-flex items-center justify-center gap-2.5 max-sm:w-full ${BOTAO_PRIMARIO}">

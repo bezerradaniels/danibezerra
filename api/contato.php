@@ -53,7 +53,8 @@ if ($nome === '' || $telefone === '' || $servico === '' || !filter_var($email, F
     responder(422, ['ok' => false, 'erro' => 'Preencha nome, e-mail válido, telefone e serviço de interesse.']);
 }
 
-// WhatsApp: celular brasileiro com DDD existente. Mesmas regras do front (src/js/form-contato.js).
+// WhatsApp: celular (9 dígitos, começa com 9) ou fixo (8 dígitos, começa de 2 a 5), com DDD existente.
+// Mesmas regras do front (src/js/form-contato.js).
 $digitos = preg_replace('/\D/', '', $telefone);
 if (strlen($digitos) > 11 && substr($digitos, 0, 2) === '55') {
     $digitos = substr($digitos, 2);
@@ -65,20 +66,19 @@ $ddds = [11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 24, 27, 28,
     51, 53, 54, 55, 61, 62, 63, 64, 65, 66, 67, 68, 69, 71, 73, 74,
     75, 77, 79, 81, 82, 83, 84, 85, 86, 87, 88, 89, 91, 92, 93, 94,
     95, 96, 97, 98, 99];
-$assinante = substr($digitos, 3);
+$assinante = substr($digitos, -8);
 
 if (
-    strlen($digitos) !== 11
+    !preg_match('/^\d{2}(?:9\d{8}|[2-5]\d{7})$/', $digitos)
     || !in_array((int) substr($digitos, 0, 2), $ddds, true)
-    || $digitos[2] !== '9'
     || preg_match('/^(\d)\1+$/', $assinante)
     || in_array($assinante, ['12345678', '87654321'], true)
 ) {
-    responder(422, ['ok' => false, 'erro' => 'Informe um número de WhatsApp válido, com DDD, como (11) 99876-5432.']);
+    responder(422, ['ok' => false, 'erro' => 'Informe um número de WhatsApp válido, com DDD, como (11) 99876-5432 ou (11) 3456-7890.']);
 }
 
 // Padroniza o formato no e-mail recebido.
-$telefone = sprintf('(%s) %s-%s', substr($digitos, 0, 2), substr($digitos, 2, 5), substr($digitos, 7));
+$telefone = sprintf('(%s) %s-%s', substr($digitos, 0, 2), substr($digitos, 2, -4), substr($digitos, -4));
 
 // Etapa 2 sem nada preenchido equivale a pular: o e-mail da etapa 1 já saiu.
 if ($etapa === 2 && $empresa === '' && $local === '' && $mensagem === '') {

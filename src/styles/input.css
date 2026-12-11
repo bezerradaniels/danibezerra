@@ -10,55 +10,34 @@
    Google Sans Flex (Google Fonts): textos e rótulos (parágrafos, listas,
    formulários, botões, menu, selos). É a fonte padrão de todas as páginas (--font-sans).
 
-   Braveold (Trustha Studio, fonte do Manual de Identidade Visual, hospedada localmente): títulos.
+   TikTok Sans (Google Fonts): títulos.
    Vale para h1–h6 e para as perguntas recolhíveis (summary), pela regra em
    @layer base; preços, números de destaque e títulos que não são h1–h6 usam a
-   classe font-braveold.
-   - Medium 500: o peso dos títulos. Também atende o 600, que a família não tem
-     (semibold nas classes vira Medium, como o manual pede).
-   - Regular 400 e Bold 700: para um título fora do peso padrão.
-   O arquivo cobre o português (latin e acentos); setas e ordinais caem na fonte
-   do sistema. Light e Black existem na família, mas o site não usa. */
+   classe font-titulo. Peso padrão dos títulos: Semibold 600.
 
-@font-face {
-    font-family: "Braveold";
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url("../fonts/braveold-regular.woff2") format("woff2");
-}
-
-@font-face {
-    font-family: "Braveold";
-    font-style: normal;
-    font-weight: 500 600;
-    font-display: swap;
-    src: url("../fonts/braveold-medium.woff2") format("woff2");
-}
-
-@font-face {
-    font-family: "Braveold";
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: url("../fonts/braveold-bold.woff2") format("woff2");
-}
+   As duas são variáveis (peso e tamanho óptico) e vêm no mesmo <link> do Google
+   Fonts, no <head> de cada página. A logo é um SVG em contorno, desenhado com a
+   Braveold do Manual de Identidade Visual, e não depende destas fontes. */
 
 @theme {
     --font-sans: "Google Sans Flex", ui-sans-serif, system-ui, sans-serif;
-    --font-braveold: "Braveold", ui-serif, Georgia, serif;
+    --font-titulo: "TikTok Sans", ui-sans-serif, system-ui, sans-serif;
 
     /* Paleta do Manual de Identidade Visual. Os nomes seguem o manual; os tons
-       sem nome lá (azul-escuro, verde-escuro, verde-claro, amarelo-claro,
-       amarelo-escuro, tinta-suave, página, noite-linha, pedra, cinza) são
+       sem nome lá (azul-escuro, vermelho-escuro, verde-escuro, verde-claro,
+       amarelo-claro, amarelo-escuro, amarelo-titulo, tinta-suave, página, noite-linha, pedra, cinza) são
        derivados para estados, selos e contraste.
-       Amarelo nunca como texto sobre fundo claro; acentos em ~10% da área. */
+       Amarelo nunca como texto sobre fundo claro: amarelo-titulo (3,7:1) só em
+       títulos grandes, amarelo-escuro em texto pequeno. Vermelho em texto pequeno
+       é o vermelho-escuro. Acentos em ~10% da área. */
     --color-azul: #2e6be6;
     --color-azul-escuro: #2459c4;
     --color-vermelho: #e0463a;
+    --color-vermelho-escuro: #c5352a;
     --color-amarelo: #f5b40a;
     --color-amarelo-claro: #fdeec9;
     --color-amarelo-escuro: #6b4f00;
+    --color-amarelo-titulo: #a87900;
     --color-verde: #1a9a55;
     --color-verde-escuro: #13703f;
     --color-verde-claro: #e3f3ea;
@@ -69,27 +48,29 @@
     --color-offwhite: #faf9f6;
     --color-areia: #f1efea;
     --color-nevoa: #e4e2dc;
+    /* Borda dos campos de formulário: 3,6:1 no branco (a Névoa, com 1,3:1, quase some). */
+    --color-campo: #8a877f;
     --color-noite: #15171b;
     --color-noite-linha: #33373e;
     --color-pedra: #c9c6be;
     --color-cinza: #9da3ac;
 
-    /* Escala tipográfica (tamanho, entrelinha, espaçamento, peso). O manual pede
-       Medium com -1% nos títulos; o peso 600 cai no arquivo Medium.
+    /* Escala tipográfica (tamanho, entrelinha, espaçamento, peso). Títulos em
+       Semibold com -2%: a TikTok Sans é larga e pede o espaçamento mais justo.
        - hero: h1 da home.
        - chamada: h1 das páginas internas, que têm títulos mais longos.
        - titulo: h2 de seção. */
     --text-hero: clamp(36px, 4vw, 48px);
     --text-hero--line-height: 1.04;
-    --text-hero--letter-spacing: -0.01em;
+    --text-hero--letter-spacing: -0.02em;
     --text-hero--font-weight: 600;
     --text-chamada: clamp(34px, 4.4vw, 54px);
     --text-chamada--line-height: 1.08;
-    --text-chamada--letter-spacing: -0.01em;
+    --text-chamada--letter-spacing: -0.02em;
     --text-chamada--font-weight: 600;
     --text-titulo: clamp(32px, 4vw, 48px);
     --text-titulo--line-height: 1.1;
-    --text-titulo--letter-spacing: -0.01em;
+    --text-titulo--letter-spacing: -0.02em;
     --text-titulo--font-weight: 600;
 
     /* Curva das animações de entrada: sai rápido e assenta devagar. */
@@ -97,15 +78,15 @@
 }
 
 @layer base {
-    /* Padrão de todas as páginas: corpo em Inter Tight 17/27, Tinta sobre o fundo
+    /* Padrão de todas as páginas: corpo em Google Sans Flex 17/27, Tinta sobre o fundo
        claro da identidade. */
     body {
         @apply bg-pagina font-sans text-[17px]/[1.6] text-tinta antialiased;
     }
 
-    /* Títulos em Braveold; o resto do texto fica em Inter Tight. summary cobre as
+    /* Títulos em TikTok Sans; o resto do texto fica em Google Sans Flex. summary cobre as
        perguntas recolhíveis (FAQ). Títulos que não são h1–h6 (preços, números de
-       destaque, nomes em cards) usam a classe font-braveold; um summary que é
+       destaque, nomes em cards) usam a classe font-titulo; um summary que é
        rótulo, e não título, usa font-sans (grupos do menu mobile). */
     h1,
     h2,
@@ -114,7 +95,7 @@
     h5,
     h6,
     summary {
-        font-family: var(--font-braveold);
+        font-family: var(--font-titulo);
     }
 
     /* O Tailwind v4 deixa botões com cursor padrão; restaura a mãozinha */
@@ -177,11 +158,13 @@
     84%, 94% { background-color: var(--color-verde); }
 }
 
+/* Tons mais claros que os da paleta: sobre o fundo Noite, o azul e o vermelho puros não
+   chegam a 4,5:1. Estes passam de 5,5:1 também no meio das transições. */
 @keyframes oferta-cores {
     0%, 100% { color: var(--color-amarelo); }
-    25% { color: var(--color-vermelho); }
-    50% { color: var(--color-azul); }
-    75% { color: var(--color-verde); }
+    25% { color: #f0695e; }
+    50% { color: #6c9bf5; }
+    75% { color: #3cb878; }
 }
 
 /* ----------------------------------------------------------------------
@@ -204,14 +187,44 @@
     transition: opacity 0.7s var(--ease-suave), transform 0.7s var(--ease-suave);
 }
 
+/* Buscas erradas da seção "O problema" (home): risco vermelho sobre o termo. Onde há animação
+   ligada à rolagem, ele se desenha enquanto a lista entra na tela; nos outros casos já vem pronto. */
+.busca-riscada {
+    background: linear-gradient(var(--color-vermelho), var(--color-vermelho)) 0 56% / 100% 1.5px no-repeat;
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .busca-riscada {
+            animation: riscar linear both;
+            animation-timeline: view();
+            animation-range: entry 100% cover 45%;
+        }
+    }
+}
+
+@keyframes riscar {
+    from { background-size: 0 1.5px; }
+}
+
+@keyframes volta-trem {
+    from { offset-distance: 0%; }
+    to { offset-distance: 100%; }
+}
+
+@keyframes subir-retrato {
+    from { transform: translateY(16%); }
+}
+
 /* Palavras rotativas no h1 da home: todas ocupam a mesma célula do grid para a
    largura travar na palavra mais longa e nunca mudar o número de linhas. */
 .hero-palavras {
     display: inline-grid;
     vertical-align: bottom;
     overflow: hidden;
-    padding-block: 0.08em 0.14em;
-    margin-block: -0.08em -0.14em;
+    /* Folga para o overflow não cortar a perna do "g" de "negócios". */
+    padding-block: 0.08em 0.26em;
+    margin-block: -0.08em -0.26em;
 }
 
 .hero-palavra {
@@ -222,6 +235,98 @@
     opacity: 0;
 }
 
+/* Perguntas da seção de FAQ da home: linha fina entre os itens, que some em volta do item aberto. */
+.faq-item::before {
+    content: "";
+    position: absolute;
+    inset: 0 16px auto;
+    height: 1px;
+    background: var(--color-tinta);
+    opacity: 0.16;
+    transition: opacity 0.3s;
+}
+
+.faq-item[open]::before,
+.faq-item[open] + .faq-item::before {
+    opacity: 0;
+}
+
+@media (width < 40rem) {
+    .faq-item::before {
+        inset-inline: 12px;
+    }
+}
+
+@media (width >= 80rem) {
+    .faq-item::before {
+        inset-inline: 24px;
+    }
+}
+
+/* Em telas largas a resposta abre na coluna da direita. A pergunta continua ocupando a linha
+   inteira por baixo, para a linha toda ser clicável. */
+@supports selector(::details-content) {
+    @media (width >= 64rem) {
+        .faq-item {
+            display: grid;
+            grid-template-columns: 56% minmax(0, 1fr);
+        }
+
+        .faq-item > summary {
+            grid-area: 1 / 1 / 2 / 3;
+        }
+
+        .faq-item::details-content {
+            grid-area: 1 / 2 / 2 / 3;
+        }
+
+        .faq-item .faq-pergunta {
+            max-width: calc(56% - 84px);
+        }
+
+        .faq-item .faq-resposta {
+            padding: 30px 32px 28px 0;
+        }
+    }
+}
+
+/* Trem do circuito semanal (seção Método da home): percorre a borda do circuito. A posição fixa
+   vale onde não há animação ligada à rolagem. Em telas largas roda no sentido horário; abaixo de
+   1024px a linha chega pela esquerda, então o sentido inverte. */
+.metodo-trem {
+    display: none;
+}
+
+@supports (offset-path: inset(0 round 1px)) {
+    .metodo-trem {
+        --meio: 3px;
+        --raio: 41px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: block;
+        width: 26px;
+        height: 26px;
+        border: 5px solid var(--color-tinta);
+        border-radius: 50%;
+        background: var(--color-amarelo);
+        offset-path: inset(var(--meio) round var(--raio)) border-box;
+        offset-rotate: 0deg;
+        offset-distance: 78%;
+    }
+
+    @media (width >= 64rem) {
+        .metodo-trem {
+            --meio: 4px;
+            --raio: 999px;
+            width: 34px;
+            height: 34px;
+            border-width: 6px;
+            offset-distance: 36%;
+        }
+    }
+}
+
 @media (prefers-reduced-motion: no-preference) {
     /* Entrada da primeira dobra, só com CSS: não espera o JavaScript. A ordem
        (--ordem) escalona os elementos. O h1 fica de fora de propósito: é o
@@ -229,6 +334,31 @@
     .surgir {
         animation: surgir 0.8s var(--ease-suave) both;
         animation-delay: calc(var(--ordem, 0) * 90ms + 60ms);
+    }
+
+    /* Trem do circuito semanal (desenho e posição fixa: .metodo-trem, acima): uma volta com a rolagem. */
+    @supports (animation-timeline: view()) {
+        .metodo-circuito {
+            view-timeline: --circuito block;
+        }
+
+        .metodo-trem {
+            animation: volta-trem linear both reverse;
+            animation-timeline: --circuito;
+            animation-range: entry 60% exit 40%;
+        }
+
+        @media (width >= 64rem) {
+            .metodo-trem {
+                animation-direction: normal;
+            }
+        }
+    }
+
+    /* Retrato do hero da home: sobe de trás da linha de baixo (o corte na base fica no HTML). Sem opacity,
+       para a foto já pintar no primeiro frame. */
+    .hero-retrato > img {
+        animation: subir-retrato 1s var(--ease-suave) both;
     }
 
     /* Palavras do h1 da home: entram de baixo para cima com fade e saem para cima.
@@ -303,19 +433,12 @@
         }
     }
 
-    /* Timeline profissional (#sobre): linha preenche de cima para baixo e cada item
-       entra conforme a rolagem; sem suporte a view(), aparece tudo estático. */
+    /* Retrato dentro do título (#sobre): a cápsula se abre conforme entra na tela. */
     @supports (animation-timeline: view()) {
-        .timeline-progresso {
-            animation: timeline-linha linear both;
+        .sobre-retrato {
+            animation: abrir-retrato linear both;
             animation-timeline: view();
-            animation-range: entry 15% cover 50%;
-        }
-
-        .timeline-item {
-            animation: timeline-item linear both;
-            animation-timeline: view();
-            animation-range: entry 0% entry 85%;
+            animation-range: entry 100% cover 45%;
         }
     }
 
@@ -323,6 +446,17 @@
     .painel-menu:not([hidden]) {
         animation: surgir-menu 0.2s var(--ease-suave);
     }
+}
+
+/* Botão "Pausar animações" (src/js/pausar.js): para tudo o que se repete sozinho. A palavra
+   do h1 volta para a primeira, em vez de congelar no meio da troca. As entradas (.surgir,
+   .revelar) e as animações ligadas à rolagem seguem, porque terminam ou dependem da pessoa. */
+.animacoes-pausadas :is(.logo-ponto, .ponto-cores, .oferta-cores, .flutuar, .cata-vento, .forma-gira, .carrossel-trilho, .pontos-marca > *) {
+    animation-play-state: paused;
+}
+
+.animacoes-pausadas .hero-palavra {
+    animation: none;
 }
 
 @keyframes surgir {
@@ -395,26 +529,9 @@
     }
 }
 
-@keyframes timeline-linha {
-    from {
-        transform: scaleY(0);
-    }
-
-    to {
-        transform: scaleY(1);
-    }
-}
-
-@keyframes timeline-item {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-
-    to {
-        opacity: 1;
-        transform: none;
-    }
+@keyframes abrir-retrato {
+    from { clip-path: inset(0 23% round 999px); }
+    to { clip-path: inset(0 0 round 999px); }
 }
 
 /* ----------------------------------------------------------------------
@@ -443,7 +560,7 @@
 /* ----------------------------------------------------------------------
    Texto dos posts do blog (/conteudos/), gerado a partir de Markdown.
    Os elementos chegam sem classes, então o estilo vem daqui.
-   Corpo em Inter Tight 17/29; os títulos (h2–h4) ficam em Braveold Medium pela
+   Corpo em Google Sans Flex 17/29; os títulos (h2–h4) ficam em TikTok Sans pela
    regra de @layer base.
    ---------------------------------------------------------------------- */
 .conteudo {
@@ -460,8 +577,8 @@
 .conteudo h3,
 .conteudo h4 {
     color: var(--color-tinta);
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     line-height: 1.25;
 }
 
@@ -535,7 +652,7 @@
     color: var(--color-tinta);
 }
 
-/* Código fica na fonte monoespaçada do sistema: a Braveold não tem versão mono. */
+/* Código fica na fonte monoespaçada do sistema: as fontes do site não têm versão mono. */
 .conteudo code {
     background: var(--color-areia);
     border: 1px solid var(--color-nevoa);

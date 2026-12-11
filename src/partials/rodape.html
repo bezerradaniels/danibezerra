@@ -50,12 +50,23 @@
                 <span aria-hidden="true">·</span>
                 <!--legal:inicio--><!--legal:fim-->
             </p>
-            <div class="pontos-marca flex gap-2" aria-hidden="true">
-                <span class="size-2.5 rounded-full bg-azul"></span>
-                <span class="size-2.5 rounded-full bg-vermelho [--ordem:1]"></span>
-                <span class="size-2.5 rounded-full bg-amarelo [--ordem:2]"></span>
-                <span class="size-2.5 rounded-full bg-verde [--ordem:3]"></span>
+            <div class="flex items-center gap-5">
+                <!-- Para tudo o que se move sozinho na página (src/js/pausar.js). -->
+                <button type="button" hidden data-pausar-animacoes
+                    class="group -my-2 flex min-h-11 items-center gap-2 rounded-full text-nevoa transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-offwhite motion-reduce:hidden">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="size-5 group-data-[pausado]:hidden" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke-linecap="round" /></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden size-5 group-data-[pausado]:block" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" stroke-linejoin="round" /></svg>
+                    <span data-rotulo>Pausar animações</span>
+                </button>
+                <div class="pontos-marca flex gap-2" aria-hidden="true">
+                    <span class="size-2.5 rounded-full bg-azul"></span>
+                    <span class="size-2.5 rounded-full bg-vermelho [--ordem:1]"></span>
+                    <span class="size-2.5 rounded-full bg-amarelo [--ordem:2]"></span>
+                    <span class="size-2.5 rounded-full bg-verde [--ordem:3]"></span>
+                </div>
             </div>
         </div>
     </div>
 </footer>
+<!-- Injetado pelo build. Editar src/js/pausar.js, nunca este bloco. -->
+<script id="js-pausar"></script>

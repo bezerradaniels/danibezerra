@@ -104,7 +104,7 @@
         return ok;
     }
 
-    // WhatsApp: máscara (00) 00000-0000 e validação de celular brasileiro.
+    // WhatsApp: celular, (00) 00000-0000, ou fixo, (00) 0000-0000 (o WhatsApp Business aceita fixo).
     // Mesmas regras de src/js/form-contato.js e api/contato.php.
     var telefone = document.getElementById('infografico-telefone');
     var DDDS = [11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 24, 27, 28,
@@ -119,19 +119,31 @@
         return d.replace(/^0+/, '').slice(0, 11);
     }
 
+    // Depois do DDD, número fixo começa de 2 a 5; celular, com 9.
+    function ehFixo(d) {
+        return /[2-5]/.test(d.charAt(2));
+    }
+
     function formatarTelefone(d) {
         if (d.length === 0) return '';
         if (d.length <= 2) return '(' + d;
-        if (d.length <= 7) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
-        return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+        var corte = ehFixo(d) ? 6 : 7;
+        if (d.length <= corte) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
+        return '(' + d.slice(0, 2) + ') ' + d.slice(2, corte) + '-' + d.slice(corte);
     }
 
     function motivoTelefone(d) {
         if (d.length === 0) return '';
-        if (d.length < 11) return 'Número incompleto. Use DDD + 9 dígitos, como (11) 99876-5432.';
+        var fixo = ehFixo(d);
+        if (d.length === 10 && /[6-8]/.test(d[2])) return 'Falta o 9 depois do DDD, como (11) 99876-5432.';
+        if (d.length < (fixo ? 10 : 11)) {
+            return 'Número incompleto. Use o DDD e o número todo, como ' + (fixo ? '(11) 3456-7890.' : '(11) 99876-5432.');
+        }
+        if (fixo && d.length > 10) return 'Número fixo tem 8 dígitos depois do DDD, como (11) 3456-7890.';
         if (DDDS.indexOf(Number(d.slice(0, 2))) === -1) return 'O DDD ' + d.slice(0, 2) + ' não existe. Confira o número.';
-        if (d[2] !== '9') return 'Informe um número de celular: depois do DDD, ele começa com 9.';
-        if (/^(\d)\1+$/.test(d.slice(3)) || '12345678'.indexOf(d.slice(3)) !== -1 || '87654321'.indexOf(d.slice(3)) !== -1) {
+        if (!fixo && d[2] !== '9') return 'Confira o número: depois do DDD, celular começa com 9 e fixo, de 2 a 5.';
+        var assinante = d.slice(-8);
+        if (/^(\d)\1+$/.test(assinante) || assinante === '12345678' || assinante === '87654321') {
             return 'Esse número não parece real. Confira os dígitos.';
         }
         return '';

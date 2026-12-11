@@ -140,9 +140,10 @@ Na home o formulário fica no hero (`#inicio`), e os botões de orçamento levam
 | `data-cta` | Texto do botão | Onde fica |
 |---|---|---|
 | `header_orcamento` | Solicitar orçamento | Menu do topo |
+| `hero_whatsapp` | Fale comigo no WhatsApp | Topo, abaixo do botão (celular e tablet) |
+| `form_whatsapp` | Fale comigo no WhatsApp | Abaixo do formulário, só na etapa 1 |
 | `certificacoes_orcamento` | Solicitar orçamento | Fim da seção de certificações (leva ao formulário) |
-| `problema_orcamento` | Solicitar orçamento | Fim da seção "O problema" (leva ao formulário) |
-| `camadas_orcamento` | Solicitar orçamento | Fim da seção "quatro camadas" / A nova busca (leva ao formulário) |
+| `problema_orcamento` | Solicitar orçamento | Seção "O problema": ao lado do título em telas largas, no fim em telas menores (leva ao formulário) |
 | `servico_site` | Sites institucionais | Seção de serviços (leva a /criacao-de-sites/) |
 | `servico_landing` | Landing pages | Seção de serviços (leva ao formulário) |
 | `servico_seo` | SEO, AEO e GEO | Seção de serviços (leva a /seo/) |
@@ -150,6 +151,9 @@ Na home o formulário fica no hero (`#inicio`), e os botões de orçamento levam
 | `servico_meta` | Meta Ads | Seção de serviços (leva a /meta-ads/) |
 | `servico_dados` | Dados e BI | Seção de serviços (leva a /configuracao-google-analytics/) |
 | `servicos_orcamento` | Solicitar orçamento | Fim da seção de serviços (leva ao formulário) |
+| `portfolio_hazak` | Ver hazakfit.com.br | Seção de portfólio da home (abre o site do projeto em nova aba) |
+| `portfolio_sim` | Ver simbjl.com.br | Seção de portfólio da home (abre o site do projeto em nova aba) |
+| `portfolio_ane_elise` | Ver draaneelise.com.br | Seção de portfólio da home (abre o site do projeto em nova aba) |
 | `portfolio_projeto` | Solicitar orçamento para o seu projeto | Fim da seção de portfólio (leva ao formulário) |
 | `etapas_orcamento` | Solicitar meu orçamento | Fim da seção "seis etapas" / Método (leva ao formulário) |
 | `sobre_conversar` | Conversar sobre o meu projeto | Fim da seção "sobre" (leva ao formulário) |
@@ -195,6 +199,8 @@ Cada página de serviço tem no topo o mesmo formulário da home (mesmos eventos
 | `analytics` | /configuracao-google-analytics/ |
 
 Exemplo: `google_ads_form_whatsapp`.
+
+A página /seo/ tem mais um: `seo_camadas_orcamento` (Solicitar orçamento), no fim da seção "A nova busca", que antes ficava na home como `camadas_orcamento`.
 
 ### Botões da página local (Bom Jesus da Lapa)
 
