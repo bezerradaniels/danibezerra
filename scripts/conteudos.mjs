@@ -161,31 +161,10 @@ const GTM = `    <script>
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
         (function () {
-            var pedido = false;
-            function carregarGTM() {
-                if (pedido) return;
-                pedido = true;
-                var s = document.createElement('script');
-                s.async = true;
-                s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-K7C2SK6F';
-                document.head.appendChild(s);
-            }
-            var opcoes = { once: true, passive: true };
-            ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (evento) {
-                window.addEventListener(evento, carregarGTM, opcoes);
-            });
-            function agendar() {
-                if (window.requestIdleCallback) {
-                    window.requestIdleCallback(carregarGTM, { timeout: 2500 });
-                } else {
-                    setTimeout(carregarGTM, 300);
-                }
-            }
-            if (document.readyState === 'complete') {
-                agendar();
-            } else {
-                window.addEventListener('load', agendar, { once: true });
-            }
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-K7C2SK6F';
+            document.head.appendChild(s);
         })();
     </script>`;
 
@@ -230,10 +209,9 @@ ${extraHead}
     <!-- CSS injetado inline pelo build (npm run build). Editar src/styles/input.css, nunca este bloco. -->
     <style id="css-inline"></style>
 
-    <!-- Google Tag Manager (mesmo carregamento adiado da página inicial) -->
+    <!-- Google Tag Manager -->
 ${GTM}
 
-    <script type="text/javascript" async src="https://d335luupugsy2.cloudfront.net/js/loader-scripts/fdd586fb-4507-4af3-8d6e-4f6b3b68d254-loader.js"></script>
 
     <script type="application/ld+json">
     ${ldJson}
