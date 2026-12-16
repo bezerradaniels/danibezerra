@@ -1,6 +1,7 @@
 export interface ClientLogo {
   name: string;
   src: string;
+  scale?: number;
 }
 
 export interface ServiceCardData {
@@ -90,13 +91,11 @@ export const CLIENTS: ClientLogo[] = [
   { name: 'Gráfica Inova Print', src: '/assets/clientes/grafica-inova-print.webp' },
   { name: 'Casa e Bebê', src: '/assets/clientes/casa-e-bebe.webp' },
   { name: 'Amenities Web', src: '/assets/clientes/amenities-web.webp' },
-  { name: 'Bike Registrada', src: '/assets/clientes/bike-registrada.webp' },
-  { name: 'BR Cleaning', src: '/assets/clientes/br-cleaning.webp' },
+  { name: 'Bike Registrada', src: '/assets/clientes/bike-registrada.webp', scale: 1.35 },
   { name: 'DIVS Segurança', src: '/assets/clientes/divs-seguranca.webp' },
-  { name: 'Engenheiro Victor Manuel', src: '/assets/clientes/engenheiro-victor-manuel.webp' },
   { name: 'HVB', src: '/assets/clientes/hvb.webp' },
   { name: 'Igreja Comunidade das Nações', src: '/assets/clientes/igreja-comunidade-das-nacoes.webp' },
-  { name: 'Juninho Personal', src: '/assets/clientes/juninho-personal.webp' },
+  { name: 'Juninho Personal', src: '/assets/clientes/juninho-personal.webp', scale: 1.4 },
 ];
 
 export const SERVICES: ServiceCardData[] = [
@@ -124,7 +123,7 @@ export const SERVICES: ServiceCardData[] = [
       { icon: 'chat', text: 'Oferta clara e caminho direto para o WhatsApp e formulário' },
     ],
     ctaLabel: 'Quero uma página que converte',
-    serviceValue: 'Landing page ou site',
+    serviceValue: 'Criação de sites',
   },
   {
     key: 'data',
@@ -333,9 +332,8 @@ export const FAQS: FaqItem[] = [
 export const SERVICE_OPTIONS = [
   'Google Ads',
   'Meta Ads',
-  'Tráfego pago',
   'GA4 e mensuração',
-  'Landing page ou site',
-  'SEO e IA',
-  'Ainda não sei',
+  'Criação de sites',
+  'Catálogo digital',
+  'SEO',
 ] as const;

@@ -101,10 +101,52 @@ function ProblemVisual({ visual }: { visual: 'dark-funnel' | 'wasted-clicks' | '
   );
 }
 
+const CLIENT_GROUPS = [
+  CLIENTS.slice(0, 4),
+  CLIENTS.slice(4, 8),
+  CLIENTS.slice(8, 11),
+  CLIENTS.slice(11),
+];
+
+function isOnlineHours(): boolean {
+  try {
+    const hourStr = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Sao_Paulo',
+      hour: 'numeric',
+      hour12: false,
+    }).format(new Date());
+    const hour = Number(hourStr) % 24;
+    return hour >= 9 && hour < 20;
+  } catch {
+    const hour = new Date().getHours();
+    return hour >= 9 && hour < 20;
+  }
+}
+
 export function App() {
   const [selectedService, setSelectedService] = useState<string | undefined>(undefined);
   const [lightboxItem, setLightboxItem] = useState<PortfolioItem | null>(null);
+  const [isOnline, setIsOnline] = useState(isOnlineHours);
+  const [clientGroup, setClientGroup] = useState(0);
+  const [leavingGroup, setLeavingGroup] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setIsOnline(isOnlineHours());
+    }, 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setClientGroup((prev) => {
+        setLeavingGroup(prev);
+        return (prev + 1) % CLIENT_GROUPS.length;
+      });
+    }, 3600);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -177,8 +219,8 @@ export function App() {
         <section className="hero" id="topo" aria-label="Apresentação">
           <img
             className="hero-bg"
-            src="/assets/hero-bg.jpg"
-            alt="Daniel Bezerra sorrindo em frente ao notebook em um escritório iluminado"
+            src="/assets/hero-bg.webp"
+            alt="Daniel Bezerra tomando café enquanto trabalha no notebook em um ambiente moderno"
             fetchPriority="high"
             decoding="async"
           />
@@ -193,9 +235,23 @@ export function App() {
                 serviços, clínicas e negócios locais gerarem leads todos os dias.
               </p>
               <div className="hero-actions">
-                <a className="btn" href="#contato">
+                <a
+                  className="btn"
+                  href={getWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={isOnline ? 'Falar no WhatsApp — Estou online agora' : 'Falar no WhatsApp'}
+                >
                   <span className="btn-in">
-                    Solicitar orçamento
+                    <WhatsAppIcon className="btn-icon" />
+                    {isOnline ? (
+                      <span className="btn-flip" aria-hidden="true">
+                        <span className="btn-flip-item">Falar no WhatsApp</span>
+                        <span className="btn-flip-item">Estou online agora</span>
+                      </span>
+                    ) : (
+                      <span>Falar no WhatsApp</span>
+                    )}
                     <span className="btn-arrow" aria-hidden="true">
                       →
                     </span>
@@ -208,37 +264,37 @@ export function App() {
 
         {/* Faixa de clientes */}
         <section className="clients-band" aria-label="Empresas atendidas">
-          <div className="clients-marquee">
-            <div className="clients-track">
-              <ul>
-                {CLIENTS.map((client) => (
-                  <li key={client.name}>
-                    <img
-                      src={client.src}
-                      alt={client.name}
-                      width={384}
-                      height={384}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </li>
-                ))}
-              </ul>
-              <ul aria-hidden="true">
-                {CLIENTS.map((client) => (
-                  <li key={`${client.name}-dup`}>
-                    <img
-                      src={client.src}
-                      alt=""
-                      width={384}
-                      height={384}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <p className="clients-title">Clientes que já confiaram no meu trabalho</p>
+          <div className="clients-stage">
+            {CLIENT_GROUPS.map((group, groupIndex) => {
+              const stateClass =
+                groupIndex === clientGroup
+                  ? ' is-active'
+                  : groupIndex === leavingGroup
+                    ? ' is-leaving'
+                    : '';
+              return (
+                <ul
+                  className={`clients-group clients-group--${group.length}${stateClass}`}
+                  key={groupIndex}
+                  aria-hidden={groupIndex !== clientGroup}
+                >
+                  {group.map((client) => (
+                    <li key={client.name}>
+                      <img
+                        src={client.src}
+                        alt={groupIndex === clientGroup ? client.name : ''}
+                        width={384}
+                        height={384}
+                        style={client.scale ? { transform: `scale(${client.scale})` } : undefined}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </li>
+                  ))}
+                </ul>
+              );
+            })}
           </div>
         </section>
 
@@ -367,13 +423,13 @@ export function App() {
         </section>
 
         {/* Portfólio */}
-        <section className="section" id="portfolio" aria-labelledby="portfolio-title">
+        <section className="section section--night" id="portfolio" aria-labelledby="portfolio-title">
           <div className="wrap stack-lg">
             <div className="head head--center">
               <h2 id="portfolio-title" className="h2">
-                Sites que criei, em <span className="grad-text">segmentos diferentes</span>
+                Sites que criei, em <span className="grad-brand">segmentos diferentes</span>
               </h2>
-              <p className="body-copy">
+              <p className="body-copy body-copy--night">
                 Páginas rápidas, pensadas para transformar o clique do Google e do Instagram em
                 contato qualificado.
               </p>
@@ -421,16 +477,6 @@ export function App() {
                       <span className="pf-cat">{item.category}</span>
                     </div>
                     {item.description && <p className="body-copy">{item.description}</p>}
-                    {item.url && (
-                      <a
-                        className="card-link"
-                        href={`https://${item.url}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Visitar {item.url} ↗
-                      </a>
-                    )}
                   </div>
                 </article>
               ))}
@@ -448,10 +494,9 @@ export function App() {
                 </h2>
                 <figure className="about-portrait">
                   <picture>
-                    <source srcSet="/assets/daniel-bezerra.webp" type="image/webp" />
                     <img
-                      src="/assets/daniel-bezerra.jpg"
-                      alt="Retrato de Daniel Bezerra"
+                      src="/assets/daniel-bezerra.jpg?v=2"
+                      alt="Daniel Bezerra trabalhando com tablet e notebook em um escritório"
                       width={1000}
                       height={1000}
                       loading="lazy"
@@ -518,28 +563,31 @@ export function App() {
 
             <div className="certs-block" id="certificacoes">
               <h3 className="h3">Certificações oficiais Google Ads</h3>
-              <div className="certs-grid">
+              <ul className="certs-list">
                 {CERTIFICATIONS.map((cert) => (
-                  <a
-                    key={cert.url}
-                    className="cert-card"
-                    href={cert.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <img
-                      src={cert.img}
-                      alt=""
-                      width={200}
-                      height={200}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <strong>{cert.name}</strong>
-                    <span>{cert.subtitle}</span>
-                  </a>
+                  <li key={cert.url}>
+                    <a
+                      className="cert-row"
+                      href={cert.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <img
+                        src={cert.img}
+                        alt=""
+                        width={200}
+                        height={200}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <strong>{cert.name}</strong>
+                      <span className="cert-arrow" aria-hidden="true">
+                        ↗
+                      </span>
+                    </a>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
         </section>

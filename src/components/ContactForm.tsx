@@ -1,4 +1,4 @@
-import { type FormEvent, useEffect, useState } from 'react';
+import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { SERVICE_OPTIONS, getWhatsAppUrl } from '../data/home';
 import { WhatsAppIcon } from './Icons';
 
@@ -8,16 +8,50 @@ const VALID_DDDS = new Set([
   79, 81, 82, 83, 84, 85, 86, 87, 88, 89, 91, 92, 93, 94, 95, 96, 97, 98, 99,
 ]);
 
+function sanitizeEmailInput(raw: string): string {
+  const cleaned = raw
+    .toLowerCase()
+    .replace(/\s+/g, '')
+    .replace(/[^a-z0-9._%+\-@]/g, '');
+  const atIndex = cleaned.indexOf('@');
+  if (atIndex === -1) return cleaned;
+  const local = cleaned.slice(0, atIndex);
+  const domain = cleaned.slice(atIndex + 1).replace(/@/g, '');
+  return `${local}@${domain}`;
+}
+
+function isZeroEightHundredPrefix(digits: string): boolean {
+  return (
+    digits === '0' ||
+    digits === '08' ||
+    digits === '080' ||
+    digits.startsWith('0800')
+  );
+}
+
 function extractPhoneDigits(raw: string): string {
   let digits = raw.replace(/\D/g, '');
   if (digits.length > 11 && digits.startsWith('55')) {
     digits = digits.slice(2);
   }
-  return digits.replace(/^0+/, '').slice(0, 11);
+  if (!isZeroEightHundredPrefix(digits)) {
+    digits = digits.replace(/^0+/, '');
+  }
+  // Um "55" inicial pode ser o código do país, e isso só se confirma no 12º dígito:
+  // cortar antes, no limite de fixo, transformaria +55 31 9... em outro número.
+  if (digits.startsWith('55')) return digits.slice(0, 11);
+  const maxDigits =
+    !digits.startsWith('0800') && digits.length >= 3 && /[2-5]/.test(digits.charAt(2)) ? 10 : 11;
+  return digits.slice(0, maxDigits);
 }
 
 function formatPhone(digits: string): string {
   if (!digits) return '';
+  if (isZeroEightHundredPrefix(digits)) {
+    if (digits.length <= 4) return digits;
+    if (digits.length <= 7) return `${digits.slice(0, 4)} ${digits.slice(4)}`;
+    return `${digits.slice(0, 4)} ${digits.slice(4, 7)} ${digits.slice(7, 11)}`;
+  }
   if (digits.length <= 2) return `(${digits}`;
   const isLandline = /[2-5]/.test(digits.charAt(2));
   const splitAt = isLandline ? 6 : 7;
@@ -28,7 +62,17 @@ function formatPhone(digits: string): string {
 }
 
 function validatePhone(digits: string): string {
-  if (!digits) return 'Informe seu WhatsApp com DDD.';
+  if (!digits) return 'Informe seu WhatsApp ou telefone.';
+  if (digits.startsWith('0800') || isZeroEightHundredPrefix(digits)) {
+    if (digits.length < 11) {
+      return 'Número 0800 incompleto. Informe os 11 dígitos (0800 000 0000).';
+    }
+    const suffix = digits.slice(4);
+    if (/^(\d)\1+$/.test(suffix) || suffix === '1234567' || suffix === '7654321') {
+      return 'Esse número não parece real. Confira os dígitos.';
+    }
+    return '';
+  }
   const isLandline = /[2-5]/.test(digits.charAt(2));
   if (digits.length === 10 && /[6-8]/.test(digits[2])) {
     return 'Falta o 9 depois do DDD, como (11) 99876-5432.';
@@ -38,6 +82,10 @@ function validatePhone(digits: string): string {
   }
   if (!VALID_DDDS.has(Number(digits.slice(0, 2)))) {
     return `O DDD ${digits.slice(0, 2)} não é válido. Confira o número.`;
+  }
+  // Mesma regra do api/contato.php: celular começa com 9, fixo de 2 a 5.
+  if (!/^\d{2}(?:9\d{8}|[2-5]\d{7})$/.test(digits)) {
+    return 'Esse número não parece válido. Confira o DDD e os dígitos.';
   }
   const subscriber = digits.slice(-8);
   if (/^(\d)\1+$/.test(subscriber) || subscriber === '12345678' || subscriber === '87654321') {
@@ -64,6 +112,26 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
   const [submitError, setSubmitError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!dropdownOpen) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setDropdownOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setDropdownOpen(false);
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [dropdownOpen]);
 
   useEffect(() => {
     if (!preselectedService) return;
@@ -222,7 +290,7 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
               value={email}
               aria-invalid={Boolean(errors.email)}
               onChange={(e) => {
-                setEmail(e.target.value);
+                setEmail(sanitizeEmailInput(e.target.value));
                 if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
               }}
             />
@@ -254,19 +322,58 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
 
         <fieldset className="field field--chips">
           <legend>Serviços de interesse</legend>
-          <div className="chips">
-            {SERVICE_OPTIONS.map((service) => (
-              <label className="chip-toggle" key={service}>
-                <input
-                  type="checkbox"
-                  name="servicos"
-                  value={service}
-                  checked={servicos.includes(service)}
-                  onChange={() => toggleService(service)}
+          <div className="multi-select" ref={dropdownRef}>
+            <button
+              type="button"
+              className="multi-select-trigger"
+              aria-expanded={dropdownOpen}
+              aria-haspopup="listbox"
+              aria-invalid={Boolean(errors.servicos)}
+              onClick={() => setDropdownOpen((prev) => !prev)}
+            >
+              <span className={servicos.length === 0 ? 'is-placeholder' : ''}>
+                {servicos.length > 0 ? servicos.join(', ') : 'Selecione os serviços'}
+              </span>
+              <svg
+                className={`multi-select-chevron${dropdownOpen ? ' is-open' : ''}`}
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 6l4 4 4-4"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 />
-                <span>{service}</span>
-              </label>
-            ))}
+              </svg>
+            </button>
+
+            {dropdownOpen && (
+              <div className="multi-select-menu" role="listbox" aria-multiselectable="true">
+                {SERVICE_OPTIONS.map((service) => {
+                  const checked = servicos.includes(service);
+                  return (
+                    <label
+                      className={`multi-select-option${checked ? ' is-selected' : ''}`}
+                      key={service}
+                    >
+                      <input
+                        type="checkbox"
+                        name="servicos"
+                        value={service}
+                        checked={checked}
+                        onChange={() => toggleService(service)}
+                      />
+                      <span>{service}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            )}
           </div>
           {errors.servicos && <span className="field-error">{errors.servicos}</span>}
         </fieldset>
