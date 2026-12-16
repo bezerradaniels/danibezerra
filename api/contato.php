@@ -42,7 +42,8 @@ $material = $campo('material', 160);
 $etapa = ($_POST['etapa'] ?? '1') === '2' ? 2 : 1;
 $empresa = $etapa === 2 ? $campo('empresa', 160) : '';
 $local = $etapa === 2 ? $campo('local', 160) : '';
-$mensagem = $etapa === 2 ? $campo('mensagem', 5000) : '';
+// A mensagem vale nas duas etapas: o formulário atual envia tudo na etapa 1.
+$mensagem = $campo('mensagem', 5000);
 
 if ($material !== '') {
     $etapa = 1;
