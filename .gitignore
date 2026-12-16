@@ -1,4 +1,5 @@
 node_modules/
+dist-ssr/
 api/config.php
 *.tsbuildinfo
 .DS_Store

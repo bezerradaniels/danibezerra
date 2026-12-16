@@ -44,18 +44,21 @@
     # HTML revalida sempre (o conteúdo muda a cada deploy)
     ExpiresByType text/html "access plus 0 seconds"
 
-    # Assets versionados por nome de arquivo
-    ExpiresByType text/css "access plus 1 year"
-    ExpiresByType application/javascript "access plus 1 year"
-    ExpiresByType font/woff2 "access plus 1 year"
-    ExpiresByType image/svg+xml "access plus 1 year"
-    ExpiresByType image/webp "access plus 1 year"
-    ExpiresByType image/png "access plus 1 year"
-    ExpiresByType image/jpeg "access plus 1 year"
+    # Imagens mantêm o nome quando são trocadas: cache curto
+    ExpiresByType font/woff2 "access plus 1 day"
+    ExpiresByType image/svg+xml "access plus 1 day"
+    ExpiresByType image/webp "access plus 1 day"
+    ExpiresByType image/png "access plus 1 day"
+    ExpiresByType image/jpeg "access plus 1 day"
 </IfModule>
 
 <IfModule mod_headers.c>
     <FilesMatch "\.(css|js|woff2|svg|webp|png|jpe?g)$">
+        Header set Cache-Control "public, max-age=86400, stale-while-revalidate=604800"
+    </FilesMatch>
+
+    # Só o CSS e o JS do build têm hash no nome e podem ficar guardados para sempre
+    <FilesMatch "-[A-Za-z0-9_-]{8}\.(css|js)$">
         Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>
 

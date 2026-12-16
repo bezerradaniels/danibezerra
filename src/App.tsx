@@ -4,7 +4,10 @@ import { Header } from './components/Header';
 import { BrandSymbol, LineIcon, WhatsAppIcon } from './components/Icons';
 import { MotionToggle } from './components/MotionToggle';
 import { ServiceStage } from './components/ServiceStage';
+import { isOnlineHours } from './onlineHours';
+import { useHydrated } from './useHydrated';
 import { useMotion } from './useMotion';
+import { useOffscreenPause } from './useOffscreenPause';
 import {
   CAREER,
   CERTIFICATIONS,
@@ -110,31 +113,20 @@ const CLIENT_GROUPS = [
   CLIENTS.slice(11),
 ];
 
-function isOnlineHours(): boolean {
-  try {
-    const hourStr = new Intl.DateTimeFormat('en-US', {
-      timeZone: 'America/Sao_Paulo',
-      hour: 'numeric',
-      hour12: false,
-    }).format(new Date());
-    const hour = Number(hourStr) % 24;
-    return hour >= 9 && hour < 20;
-  } catch {
-    const hour = new Date().getHours();
-    return hour >= 9 && hour < 20;
-  }
-}
-
 export function App() {
   const [selectedService, setSelectedService] = useState<string | undefined>(undefined);
   const [lightboxItem, setLightboxItem] = useState<PortfolioItem | null>(null);
-  const [isOnline, setIsOnline] = useState(isOnlineHours);
+  // Depende da hora da visita, então o HTML do build sai sempre sem o selo.
+  const [isOnline, setIsOnline] = useState(false);
+  const hydrated = useHydrated();
   const [clientGroup, setClientGroup] = useState(0);
   const [leavingGroup, setLeavingGroup] = useState<number | null>(null);
   const { motion, togglePaused } = useMotion();
+  const clientsVisible = useOffscreenPause();
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
+    setIsOnline(isOnlineHours());
     const timer = window.setInterval(() => {
       setIsOnline(isOnlineHours());
     }, 60_000);
@@ -142,7 +134,7 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    if (motion !== 'on') return;
+    if (motion !== 'on' || !clientsVisible) return;
     const timer = window.setInterval(() => {
       setClientGroup((prev) => {
         setLeavingGroup(prev);
@@ -150,7 +142,7 @@ export function App() {
       });
     }, 3600);
     return () => window.clearInterval(timer);
-  }, [motion]);
+  }, [motion, clientsVisible]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -218,7 +210,7 @@ export function App() {
 
       <Header />
 
-      {motion !== 'reduced' && (
+      {hydrated && motion !== 'reduced' && (
         <MotionToggle paused={motion === 'paused'} onToggle={togglePaused} />
       )}
 
@@ -783,13 +775,16 @@ export function App() {
                 ×
               </button>
             </div>
-            <img
-              className="pf-modal-img"
-              src={lightboxItem.png}
-              alt={lightboxItem.alt}
-              width={1080}
-              height={600}
-            />
+            <picture>
+              <source srcSet={lightboxItem.webp} type="image/webp" />
+              <img
+                className="pf-modal-img"
+                src={lightboxItem.png}
+                alt={lightboxItem.alt}
+                width={1080}
+                height={600}
+              />
+            </picture>
           </>
         )}
       </dialog>

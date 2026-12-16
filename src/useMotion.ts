@@ -1,40 +1,63 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
+import { useHydrated } from './useHydrated';
 
 export type Motion = 'on' | 'paused' | 'reduced';
 
+// A mesma chave é lida no <head> do index.html, antes do JS carregar.
 const STORAGE_KEY = 'animacoes_pausadas';
-const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+const QUERY = '(prefers-reduced-motion: reduce)';
 
-function subscribe(onChange: () => void) {
+function subscribeReduced(onChange: () => void) {
+  const query = window.matchMedia(QUERY);
   query.addEventListener('change', onChange);
   return () => query.removeEventListener('change', onChange);
 }
 
-function readPaused(): boolean {
-  try {
-    return window.localStorage.getItem(STORAGE_KEY) === '1';
-  } catch {
-    return false;
+let paused: boolean | null = null;
+const listeners = new Set<() => void>();
+
+function getPaused(): boolean {
+  if (paused === null) {
+    try {
+      paused = window.localStorage.getItem(STORAGE_KEY) === '1';
+    } catch {
+      paused = false;
+    }
   }
+  return paused;
+}
+
+function subscribePaused(onChange: () => void) {
+  listeners.add(onChange);
+  return () => {
+    listeners.delete(onChange);
+  };
+}
+
+function togglePaused() {
+  paused = !getPaused();
+  try {
+    if (paused) window.localStorage.setItem(STORAGE_KEY, '1');
+    else window.localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Sem armazenamento, a pausa vale só para esta visita.
+  }
+  listeners.forEach((listener) => listener());
 }
 
 export function useMotion() {
-  const reduced = useSyncExternalStore(subscribe, () => query.matches);
-  const [paused, setPaused] = useState(readPaused);
-  const motion: Motion = reduced ? 'reduced' : paused ? 'paused' : 'on';
+  const hydrated = useHydrated();
+  const reduced = useSyncExternalStore(
+    subscribeReduced,
+    () => window.matchMedia(QUERY).matches,
+    () => false,
+  );
+  const isPaused = useSyncExternalStore(subscribePaused, getPaused, () => false);
+  const motion: Motion = reduced ? 'reduced' : isPaused ? 'paused' : 'on';
 
   useEffect(() => {
-    document.documentElement.dataset.motion = motion;
-  }, [motion]);
+    if (hydrated) document.documentElement.dataset.motion = motion;
+  }, [hydrated, motion]);
 
-  useEffect(() => {
-    try {
-      if (paused) window.localStorage.setItem(STORAGE_KEY, '1');
-      else window.localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      // Sem armazenamento, a pausa vale só para esta visita.
-    }
-  }, [paused]);
-
-  return { motion, togglePaused: () => setPaused((value) => !value) };
+  return { motion, togglePaused };
 }

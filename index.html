@@ -42,6 +42,13 @@
     rel="stylesheet"
   />
 
+  <script>
+    // Quem pausou as animações não deve vê-las rodando enquanto o JS do site carrega.
+    try {
+      if (localStorage.getItem('animacoes_pausadas') === '1') document.documentElement.dataset.motion = 'paused';
+    } catch (e) {}
+  </script>
+
   <!-- Google Tag Manager -->
   <script>
     (function (w, d, s, l, i) {

@@ -2115,7 +2115,7 @@ button {
   box-shadow: 0 0 0 4px rgba(76, 141, 246, 0.18);
 }
 
-.multi-select-trigger[aria-invalid="true"] {
+.multi-select-trigger[data-invalid] {
   border-color: #d92d52;
 }
 
@@ -2523,6 +2523,12 @@ html[data-motion="reduced"] .clients-group {
   opacity: 1;
   transform: none;
   transition: none;
+}
+
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

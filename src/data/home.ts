@@ -218,8 +218,8 @@ export const PORTFOLIO: PortfolioItem[] = [
     category: 'Odontologia',
     description: 'Une estética e acolhimento: tratamentos explicados, resultados e avaliação em um clique.',
     url: 'draaneelise.com.br',
-    webp: '/assets/portfolio/dra. ane elise.webp',
-    png: '/assets/portfolio/dra. ane elise.png',
+    webp: '/assets/portfolio/dra-ane-elise.webp',
+    png: '/assets/portfolio/dra-ane-elise.png',
     alt: 'Site da Dra. Ane Elise exibido no computador e no celular',
   },
   {
@@ -234,8 +234,8 @@ export const PORTFOLIO: PortfolioItem[] = [
     name: 'Personal Juninho',
     category: 'Personal trainer',
     description: 'Estrutura focada em planos de treino, autoridade e conversão rápida via WhatsApp.',
-    webp: '/assets/portfolio/juninho personal.webp',
-    png: '/assets/portfolio/juninho personal.png',
+    webp: '/assets/portfolio/juninho-personal.webp',
+    png: '/assets/portfolio/juninho-personal.png',
     alt: 'Site do Personal Juninho exibido no computador e no celular',
   },
   {

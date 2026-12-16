@@ -1,6 +1,7 @@
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { SERVICE_OPTIONS, getWhatsAppUrl } from '../data/home';
+import { useHydrated } from '../useHydrated';
 import { WhatsAppIcon } from './Icons';
 
 const VALID_DDDS = new Set([
@@ -123,6 +124,24 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
   const [announcement, setAnnouncement] = useState('');
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const hydrated = useHydrated();
+
+  // O formulário aparece antes do JS carregar: recolhe o que já tiver sido digitado.
+  useEffect(() => {
+    const read = (id: string) =>
+      (document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | null)?.value ?? '';
+    const typed = {
+      nome: read('contato-nome'),
+      email: read('contato-email'),
+      telefone: read('contato-telefone'),
+      mensagem: read('contato-mensagem'),
+    };
+    if (typed.nome) setNome(typed.nome);
+    if (typed.email) setEmail(sanitizeEmailInput(typed.email));
+    if (typed.telefone) setTelefone(formatPhone(extractPhoneDigits(typed.telefone)));
+    if (typed.mensagem) setMensagem(typed.mensagem);
+  }, []);
 
   useEffect(() => {
     if (!dropdownOpen) return;
@@ -132,7 +151,9 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
       }
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setDropdownOpen(false);
+      if (event.key !== 'Escape') return;
+      if (dropdownRef.current?.contains(document.activeElement)) triggerRef.current?.focus();
+      setDropdownOpen(false);
     };
     document.addEventListener('mousedown', onPointerDown);
     document.addEventListener('keydown', onKeyDown);
@@ -362,15 +383,24 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
 
         <fieldset className="field field--chips">
           <legend>Serviços de interesse</legend>
-          <div className="multi-select" ref={dropdownRef}>
+          <div
+            className="multi-select"
+            ref={dropdownRef}
+            onBlur={(event) => {
+              // Fecha quando o Tab sai do seletor. Clique fora é tratado no mousedown.
+              const next = event.relatedTarget as Node | null;
+              if (next && !event.currentTarget.contains(next)) setDropdownOpen(false);
+            }}
+          >
             <button
+              ref={triggerRef}
               type="button"
               id="contato-servicos"
               className="multi-select-trigger"
               aria-describedby={errors.servicos ? 'contato-servicos-erro' : undefined}
               aria-expanded={dropdownOpen}
-              aria-haspopup="listbox"
-              aria-invalid={Boolean(errors.servicos)}
+              aria-controls={dropdownOpen ? 'contato-servicos-opcoes' : undefined}
+              data-invalid={errors.servicos ? true : undefined}
               onClick={() => setDropdownOpen((prev) => !prev)}
             >
               <span className={servicos.length === 0 ? 'is-placeholder' : ''}>
@@ -395,7 +425,12 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
             </button>
 
             {dropdownOpen && (
-              <div className="multi-select-menu" role="listbox" aria-multiselectable="true">
+              <div
+                className="multi-select-menu"
+                id="contato-servicos-opcoes"
+                role="group"
+                aria-label="Serviços de interesse"
+              >
                 {SERVICE_OPTIONS.map((service) => {
                   const checked = servicos.includes(service);
                   return (
@@ -442,7 +477,7 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
           </p>
         )}
 
-        <button className="btn btn--block" type="submit" disabled={submitting}>
+        <button className="btn btn--block" type="submit" disabled={!hydrated || submitting}>
           <span className="btn-in">
             {submitting ? 'Enviando...' : 'Quero meu orçamento'}
             {!submitting && (
