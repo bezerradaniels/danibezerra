@@ -1,7 +1,5 @@
 node_modules/
+dist/
 api/config.php
+*.tsbuildinfo
 .DS_Store
-
-# Arquivos-fonte da Inter Tight e da Stack Sans (TTF). O site usa os recortes .woff2 de src/fonts/.
-src/fonts/Inter_Tight/
-src/fonts/Stack Sans/

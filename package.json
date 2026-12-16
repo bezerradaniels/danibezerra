@@ -1,12 +1,22 @@
 {
+  "name": "danibezerra",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
   "scripts": {
-    "build": "node scripts/conteudos.mjs && node scripts/inline-css.mjs --limpar && tailwindcss -i ./src/styles/input.css -o ./src/styles/output.css --minify && node scripts/inline-css.mjs",
-    "dev": "node scripts/dev.mjs"
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
   },
   "dependencies": {
-    "@tailwindcss/cli": "^4.3.3",
-    "marked": "^18.0.14",
-    "tailwindcss": "^4.3.3",
-    "yaml": "^2.9.1"
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.6"
   }
 }

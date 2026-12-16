@@ -1,26 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://danibezerra.com/</loc></url>
-  <url><loc>https://danibezerra.com/criacao-de-sites/</loc></url>
-  <url><loc>https://danibezerra.com/criacao-de-sites-para-clinicas/</loc></url>
-  <url><loc>https://danibezerra.com/criacao-de-sites-em-bom-jesus-da-lapa/</loc></url>
-  <url><loc>https://danibezerra.com/criacao-de-blog/</loc></url>
-  <url><loc>https://danibezerra.com/criacao-de-catalogo-de-produtos/</loc></url>
-  <url><loc>https://danibezerra.com/trafego-pago/</loc></url>
-  <url><loc>https://danibezerra.com/google-ads/</loc></url>
-  <url><loc>https://danibezerra.com/meta-ads/</loc></url>
-  <url><loc>https://danibezerra.com/anuncios-no-instagram/</loc></url>
-  <url><loc>https://danibezerra.com/seo/</loc></url>
-  <url><loc>https://danibezerra.com/configuracao-google-analytics/</loc></url>
-  <url><loc>https://danibezerra.com/faq/</loc></url>
-  <url><loc>https://danibezerra.com/academy/</loc></url>
-  <url><loc>https://danibezerra.com/engenharia-de-demanda-2026/</loc></url>
-  <url><loc>https://danibezerra.com/privacidade/</loc></url>
-<!-- conteudos:inicio -->
-  <url><loc>https://danibezerra.com/conteudos/</loc></url>
-  <url><loc>https://danibezerra.com/conteudos/geracao-de-leads-qualificados/</loc><lastmod>2026-10-24</lastmod></url>
-  <url><loc>https://danibezerra.com/conteudos/google-ads-ou-meta-ads/</loc><lastmod>2026-10-24</lastmod></url>
-  <url><loc>https://danibezerra.com/conteudos/o-que-e-geo/</loc><lastmod>2026-09-27</lastmod></url>
-  <url><loc>https://danibezerra.com/conteudos/quanto-tempo-um-site-leva-para-aparecer-no-google/</loc><lastmod>2026-09-26</lastmod></url>
-  <!-- conteudos:fim -->
+  <url>
+    <loc>https://danibezerra.com/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>1.0</priority>
+  </url>
 </urlset>
