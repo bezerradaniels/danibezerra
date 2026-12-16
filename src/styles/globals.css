@@ -2184,6 +2184,7 @@ button {
 }
 
 .field-error {
+  overflow-wrap: anywhere;
   font-size: var(--text-sm);
   font-weight: 500;
   color: #b4233e;

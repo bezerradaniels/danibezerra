@@ -10,16 +10,23 @@ const VALID_DDDS = new Set([
   79, 81, 82, 83, 84, 85, 86, 87, 88, 89, 91, 92, 93, 94, 95, 96, 97, 98, 99,
 ]);
 
+// Só tira espaços e maiúsculas. Apagar outros caracteres trocaria o endereço por um
+// que não existe, sem a pessoa ver: o que está errado vira erro em validateEmail.
 function sanitizeEmailInput(raw: string): string {
-  const cleaned = raw
-    .toLowerCase()
-    .replace(/\s+/g, '')
-    .replace(/[^a-z0-9._%+\-@]/g, '');
-  const atIndex = cleaned.indexOf('@');
-  if (atIndex === -1) return cleaned;
-  const local = cleaned.slice(0, atIndex);
-  const domain = cleaned.slice(atIndex + 1).replace(/@/g, '');
-  return `${local}@${domain}`;
+  return raw.replace(/\s+/g, '').toLowerCase();
+}
+
+// Só ASCII, como o FILTER_VALIDATE_EMAIL do api/contato.php.
+const EMAIL_PATTERN =
+  /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]*[a-z0-9]$/;
+
+function validateEmail(email: string): string {
+  if (EMAIL_PATTERN.test(email)) return '';
+  const withoutAccents = email.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (withoutAccents !== email && EMAIL_PATTERN.test(withoutAccents)) {
+    return `E-mail não leva acento nem cedilha. Seria ${withoutAccents}?`;
+  }
+  return 'Informe um e-mail válido, como voce@empresa.com.';
 }
 
 function isZeroEightHundredPrefix(digits: string): boolean {
@@ -182,9 +189,8 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
 
     const nextErrors: FormErrors = {};
     if (!nome.trim()) nextErrors.nome = 'Informe seu nome.';
-    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      nextErrors.email = 'Informe um e-mail válido, como voce@empresa.com.';
-    }
+    const emailErr = validateEmail(email.trim());
+    if (emailErr) nextErrors.email = emailErr;
     const phoneErr = validatePhone(extractPhoneDigits(telefone));
     if (phoneErr) nextErrors.telefone = phoneErr;
     if (servicos.length === 0) nextErrors.servicos = 'Selecione ao menos um serviço de interesse.';
