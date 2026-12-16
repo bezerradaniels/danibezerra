@@ -1,4 +1,14 @@
 # ----------------------------------------------------------------------
+# A hospedagem publica o repositório como está, sem rodar build.
+# O site é o build do Vite, commitado em dist/: rode `npm run build` antes do push.
+# ----------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?:index\.html)?$ dist/index.html [L]
+    RewriteRule ^assets/(.+)$ dist/assets/$1 [L]
+</IfModule>
+
+# ----------------------------------------------------------------------
 # Compressão (Brotli quando disponível, gzip como fallback)
 # ----------------------------------------------------------------------
 <IfModule mod_brotli.c>
