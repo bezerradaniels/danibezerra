@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { ContactForm } from './components/ContactForm';
 import { Header } from './components/Header';
 import { BrandSymbol, LineIcon, WhatsAppIcon } from './components/Icons';
+import { MotionToggle } from './components/MotionToggle';
 import { ServiceStage } from './components/ServiceStage';
+import { useMotion } from './useMotion';
 import {
   CAREER,
   CERTIFICATIONS,
@@ -129,6 +131,7 @@ export function App() {
   const [isOnline, setIsOnline] = useState(isOnlineHours);
   const [clientGroup, setClientGroup] = useState(0);
   const [leavingGroup, setLeavingGroup] = useState<number | null>(null);
+  const { motion, togglePaused } = useMotion();
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -139,6 +142,7 @@ export function App() {
   }, []);
 
   useEffect(() => {
+    if (motion !== 'on') return;
     const timer = window.setInterval(() => {
       setClientGroup((prev) => {
         setLeavingGroup(prev);
@@ -146,7 +150,7 @@ export function App() {
       });
     }, 3600);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [motion]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -214,6 +218,10 @@ export function App() {
 
       <Header />
 
+      {motion !== 'reduced' && (
+        <MotionToggle paused={motion === 'paused'} onToggle={togglePaused} />
+      )}
+
       <main id="conteudo">
         {/* Hero full-bleed com foto de background */}
         <section className="hero" id="topo" aria-label="Apresentação">
@@ -265,7 +273,12 @@ export function App() {
         {/* Faixa de clientes */}
         <section className="clients-band" aria-label="Empresas atendidas">
           <p className="clients-title">Clientes que já confiaram no meu trabalho</p>
-          <div className="clients-stage">
+          <ul className="sr-only">
+            {CLIENTS.map((client) => (
+              <li key={client.name}>{client.name}</li>
+            ))}
+          </ul>
+          <div className="clients-stage" aria-hidden="true">
             {CLIENT_GROUPS.map((group, groupIndex) => {
               const stateClass =
                 groupIndex === clientGroup
@@ -277,13 +290,12 @@ export function App() {
                 <ul
                   className={`clients-group clients-group--${group.length}${stateClass}`}
                   key={groupIndex}
-                  aria-hidden={groupIndex !== clientGroup}
                 >
                   {group.map((client) => (
                     <li key={client.name}>
                       <img
                         src={client.src}
-                        alt={groupIndex === clientGroup ? client.name : ''}
+                        alt=""
                         width={384}
                         height={384}
                         style={client.scale ? { transform: `scale(${client.scale})` } : undefined}
@@ -734,6 +746,7 @@ export function App() {
               © {SITE.legal.year} {SITE.name} · {SITE.legal.company} · {SITE.legal.cnpj}
             </span>
             <span>{SITE.legal.address}</span>
+            <a href="/privacidade/">Política de privacidade</a>
           </div>
         </div>
       </footer>

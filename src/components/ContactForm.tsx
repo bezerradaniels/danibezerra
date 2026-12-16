@@ -1,4 +1,5 @@
 import { type FormEvent, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { SERVICE_OPTIONS, getWhatsAppUrl } from '../data/home';
 import { WhatsAppIcon } from './Icons';
 
@@ -94,6 +95,13 @@ function validatePhone(digits: string): string {
   return '';
 }
 
+const FIELD_IDS = {
+  nome: 'contato-nome',
+  email: 'contato-email',
+  telefone: 'contato-telefone',
+  servicos: 'contato-servicos',
+} as const;
+
 interface FormErrors {
   nome?: string;
   email?: string;
@@ -112,6 +120,7 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
   const [submitError, setSubmitError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [announcement, setAnnouncement] = useState('');
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -159,10 +168,22 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
     if (phoneErr) nextErrors.telefone = phoneErr;
     if (servicos.length === 0) nextErrors.servicos = 'Selecione ao menos um serviço de interesse.';
 
-    setErrors(nextErrors);
-    setSubmitError('');
+    // As mensagens precisam estar no DOM antes do foco, para o leitor de tela
+    // ler o erro junto com o campo.
+    flushSync(() => {
+      setErrors(nextErrors);
+      setSubmitError('');
+      setAnnouncement('');
+    });
 
-    if (Object.keys(nextErrors).length > 0) return;
+    const invalid = (Object.keys(FIELD_IDS) as (keyof FormErrors)[]).filter(
+      (key) => nextErrors[key],
+    );
+    if (invalid.length > 0) {
+      document.getElementById(FIELD_IDS[invalid[0]])?.focus();
+      setAnnouncement(invalid.map((key) => nextErrors[key]).join(' '));
+      return;
+    }
 
     setSubmitting(true);
     try {
@@ -258,8 +279,12 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
           />
         </div>
 
-        <label className="field" htmlFor="contato-nome">
-          <span>Nome</span>
+        <p className="sr-only" role="status">
+          {announcement}
+        </p>
+
+        <div className="field">
+          <label htmlFor="contato-nome">Nome</label>
           <input
             id="contato-nome"
             name="nome"
@@ -269,17 +294,22 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
             placeholder="Seu nome"
             value={nome}
             aria-invalid={Boolean(errors.nome)}
+            aria-describedby={errors.nome ? 'contato-nome-erro' : undefined}
             onChange={(e) => {
               setNome(e.target.value);
               if (errors.nome) setErrors((prev) => ({ ...prev, nome: undefined }));
             }}
           />
-          {errors.nome && <span className="field-error">{errors.nome}</span>}
-        </label>
+          {errors.nome && (
+            <span className="field-error" id="contato-nome-erro">
+              {errors.nome}
+            </span>
+          )}
+        </div>
 
         <div className="field-row">
-          <label className="field" htmlFor="contato-email">
-            <span>E-mail</span>
+          <div className="field">
+            <label htmlFor="contato-email">E-mail</label>
             <input
               id="contato-email"
               name="email"
@@ -289,16 +319,21 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
               placeholder="voce@empresa.com"
               value={email}
               aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? 'contato-email-erro' : undefined}
               onChange={(e) => {
                 setEmail(sanitizeEmailInput(e.target.value));
                 if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
               }}
             />
-            {errors.email && <span className="field-error">{errors.email}</span>}
-          </label>
+            {errors.email && (
+              <span className="field-error" id="contato-email-erro">
+                {errors.email}
+              </span>
+            )}
+          </div>
 
-          <label className="field" htmlFor="contato-telefone">
-            <span>WhatsApp</span>
+          <div className="field">
+            <label htmlFor="contato-telefone">WhatsApp</label>
             <input
               id="contato-telefone"
               name="telefone"
@@ -310,14 +345,19 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
               placeholder="(00) 00000-0000"
               value={telefone}
               aria-invalid={Boolean(errors.telefone)}
+              aria-describedby={errors.telefone ? 'contato-telefone-erro' : undefined}
               onChange={(e) => {
                 const formatted = formatPhone(extractPhoneDigits(e.target.value));
                 setTelefone(formatted);
                 if (errors.telefone) setErrors((prev) => ({ ...prev, telefone: undefined }));
               }}
             />
-            {errors.telefone && <span className="field-error">{errors.telefone}</span>}
-          </label>
+            {errors.telefone && (
+              <span className="field-error" id="contato-telefone-erro">
+                {errors.telefone}
+              </span>
+            )}
+          </div>
         </div>
 
         <fieldset className="field field--chips">
@@ -325,7 +365,9 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
           <div className="multi-select" ref={dropdownRef}>
             <button
               type="button"
+              id="contato-servicos"
               className="multi-select-trigger"
+              aria-describedby={errors.servicos ? 'contato-servicos-erro' : undefined}
               aria-expanded={dropdownOpen}
               aria-haspopup="listbox"
               aria-invalid={Boolean(errors.servicos)}
@@ -375,11 +417,15 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
               </div>
             )}
           </div>
-          {errors.servicos && <span className="field-error">{errors.servicos}</span>}
+          {errors.servicos && (
+            <span className="field-error" id="contato-servicos-erro">
+              {errors.servicos}
+            </span>
+          )}
         </fieldset>
 
-        <label className="field" htmlFor="contato-mensagem">
-          <span>Contexto do projeto (opcional)</span>
+        <div className="field">
+          <label htmlFor="contato-mensagem">Contexto do projeto (opcional)</label>
           <textarea
             id="contato-mensagem"
             name="mensagem"
@@ -388,7 +434,7 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
             value={mensagem}
             onChange={(e) => setMensagem(e.target.value)}
           />
-        </label>
+        </div>
 
         {submitError && (
           <p className="form-error" role="alert">
@@ -409,7 +455,11 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
 
         <p className="form-note">
           Resposta em até 1 dia útil, direto comigo. Gestão a partir de R$ 800/mês com 50% de
-          desconto nos 6 primeiros meses.
+          desconto nos 6 primeiros meses. Veja como seus dados são usados na{' '}
+          <a href="/privacidade/" target="_blank" rel="noopener">
+            política de privacidade
+          </a>
+          .
         </p>
       </form>
     </div>

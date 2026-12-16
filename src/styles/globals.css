@@ -294,7 +294,8 @@ button {
   padding: 15px 28px;
   font-size: var(--text-body);
   font-weight: 500;
-  white-space: nowrap;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .btn--block {
@@ -357,15 +358,6 @@ button {
   100% {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .btn-flip-item {
-    animation: none;
-  }
-  .btn-flip-item:nth-child(2) {
-    display: none;
   }
 }
 
@@ -1976,6 +1968,8 @@ button {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .channel-label {
@@ -2198,6 +2192,11 @@ button {
   color: var(--muted);
 }
 
+.form-note a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+
 .form-error {
   font-size: var(--text-sm);
   color: #b4233e;
@@ -2296,6 +2295,11 @@ button {
   color: var(--night-3);
 }
 
+.footer-bottom a {
+  color: var(--night-2);
+  text-underline-offset: 3px;
+}
+
 /* ------------------------------------------------------------ Responsive */
 @media (max-width: 1024px) {
   .grid-3,
@@ -2308,7 +2312,7 @@ button {
   .about-grid,
   .faq-grid,
   .contact-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .problems-sticky {
@@ -2459,7 +2463,7 @@ button {
   .problem-row,
   .field-row,
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .faq-item p {
@@ -2467,27 +2471,71 @@ button {
   }
 }
 
+/* -------------------------------------------- Movimento: pausa e redução */
+.motion-toggle {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 50;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  background: rgba(11, 13, 18, 0.92);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -8px rgba(6, 8, 13, 0.55);
+  transition: border-color 0.2s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .motion-toggle:hover {
+    border-color: #fff;
+  }
+}
+
+.motion-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Sem animação, cada elemento fica no seu estado base, que é o quadro final. */
+html:is([data-motion="paused"], [data-motion="reduced"]) *,
+html:is([data-motion="paused"], [data-motion="reduced"]) *::before,
+html:is([data-motion="paused"], [data-motion="reduced"]) *::after {
+  animation: none !important;
+}
+
+html:is([data-motion="paused"], [data-motion="reduced"]) .btn-flip-item:nth-child(2) {
+  display: none;
+}
+
+html[data-motion="reduced"] .clients-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+html[data-motion="reduced"] .clients-group {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
+  /* Mantém o retorno de cor e opacidade; tira só o que desloca ou escala. */
   *,
   *::before,
   *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
-
-  .clients-stage {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .clients-group {
-    opacity: 1;
-    transform: none;
-    transition: none !important;
+    animation: none !important;
+    transition-property: color, background-color, border-color, box-shadow, opacity,
+      visibility !important;
   }
 }

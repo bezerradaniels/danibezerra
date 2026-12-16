@@ -4,6 +4,18 @@
 # ----------------------------------------------------------------------
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    # Páginas do site antigo. Com query (gclid, utm), ela precisa vir antes do # da âncora.
+    RewriteCond %{QUERY_STRING} .
+    RewriteRule ^(google-ads|meta-ads|trafego-pago|anuncios-no-instagram|seo|configuracao-google-analytics|criacao-de-blog|criacao-de-catalogo-de-produtos|criacao-de-sites|criacao-de-sites-para-clinicas|criacao-de-sites-em-bom-jesus-da-lapa)(/(index\.html)?)?$ /?%{QUERY_STRING}#servicos [R=301,NE,L]
+    RewriteRule ^(google-ads|meta-ads|trafego-pago|anuncios-no-instagram|seo|configuracao-google-analytics|criacao-de-blog|criacao-de-catalogo-de-produtos|criacao-de-sites|criacao-de-sites-para-clinicas|criacao-de-sites-em-bom-jesus-da-lapa)(/(index\.html)?)?$ /#servicos [R=301,NE,L]
+    RewriteCond %{QUERY_STRING} .
+    RewriteRule ^faq(/(index\.html)?)?$ /?%{QUERY_STRING}#faq [R=301,NE,L]
+    RewriteRule ^faq(/(index\.html)?)?$ /#faq [R=301,NE,L]
+    # O infográfico é o link dos e-mails já enviados aos leads: vai para o guia em PDF.
+    RewriteRule ^engenharia-de-demanda-2026/infografico(/(index\.html)?)?$ /engenharia-de-demanda-2026/guia-rapido-engenharia-de-demanda-2026.pdf [R=301,L]
+    RewriteRule ^(academy|obrigado|engenharia-de-demanda-2026)(/(index\.html)?)?$ / [R=301,L]
+    RewriteRule ^conteudos(/.*)?$ / [R=301,L]
+
     RewriteRule ^(?:index\.html)?$ dist/index.html [L]
     RewriteRule ^assets/(.+)$ dist/assets/$1 [L]
 </IfModule>
