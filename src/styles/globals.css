@@ -7,6 +7,8 @@
   --muted: #566070;
   --line: #e6eaf0;
   --input: #d5dbe5;
+  /* Borda dos campos do formulário: precisa de 3:1 sobre o branco (WCAG 1.4.11). */
+  --field-border: #858fa0;
   --placeholder: #6b7483;
   --soft: #f6f8fb;
   --night: #06080d;
@@ -587,8 +589,8 @@ button {
 .nav-toggle {
   display: none;
   position: relative;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -598,20 +600,20 @@ button {
 
 .nav-toggle span {
   position: absolute;
-  left: 11px;
-  right: 11px;
+  left: 13px;
+  right: 13px;
   height: 2px;
   background: #fff;
   border-radius: 2px;
   transition: transform 0.22s var(--ease-out), top 0.22s var(--ease-out), opacity 0.18s var(--ease-out);
 }
 
-.nav-toggle span:nth-child(1) { top: 13px; }
-.nav-toggle span:nth-child(2) { top: 19px; }
-.nav-toggle span:nth-child(3) { top: 25px; }
+.nav-toggle span:nth-child(1) { top: 15px; }
+.nav-toggle span:nth-child(2) { top: 21px; }
+.nav-toggle span:nth-child(3) { top: 27px; }
 
 .nav-toggle[aria-expanded="true"] span:nth-child(1) {
-  top: 19px;
+  top: 21px;
   transform: rotate(45deg);
 }
 .nav-toggle[aria-expanded="true"] span:nth-child(2) {
@@ -619,7 +621,7 @@ button {
   transform: scaleX(0);
 }
 .nav-toggle[aria-expanded="true"] span:nth-child(3) {
-  top: 19px;
+  top: 21px;
   transform: rotate(-45deg);
 }
 
@@ -1664,8 +1666,8 @@ button {
 }
 
 .modal-close {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--input);
   border-radius: 50%;
   background: #fff;
@@ -2028,7 +2030,7 @@ button {
 .field input,
 .field textarea {
   width: 100%;
-  border: 1px solid var(--input);
+  border: 1px solid var(--field-border);
   border-radius: 14px;
   background: #fff;
   font: inherit;
@@ -2084,7 +2086,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  border: 1px solid var(--input);
+  border: 1px solid var(--field-border);
   border-radius: 14px;
   background: #fff;
   font: inherit;
@@ -2298,6 +2300,34 @@ button {
 .footer-bottom a {
   color: var(--night-2);
   text-underline-offset: 3px;
+}
+
+/* -------------------------- Alvos de toque de 44px, sem mudar o desktop */
+@media (max-width: 1024px), (pointer: coarse) {
+  .brand-link {
+    min-height: 44px;
+  }
+
+  .card-link {
+    padding: 9px 0;
+    margin: -7px 0 -5px;
+  }
+
+  .card-link::after {
+    bottom: 5px;
+  }
+
+  .footer-col {
+    gap: 0;
+  }
+
+  .footer-col a,
+  .footer-bottom a,
+  .pf-modal-head a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 
 /* ------------------------------------------------------------ Responsive */
