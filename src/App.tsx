@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { buildStructuredData } from './agent';
 import { ContactForm } from './components/ContactForm';
 import { Header } from './components/Header';
 import { BrandSymbol, LineIcon, WhatsAppIcon } from './components/Icons';
@@ -6,16 +7,19 @@ import { MotionToggle } from './components/MotionToggle';
 import { ServiceStage } from './components/ServiceStage';
 import { isOnlineHours } from './onlineHours';
 import { useHydrated } from './useHydrated';
+import { useMediaQuery } from './useMediaQuery';
 import { useMotion } from './useMotion';
 import { useOffscreenPause } from './useOffscreenPause';
 import {
   CAREER,
   CERTIFICATIONS,
   CLIENTS,
+  COMPANY_LINKS,
   FAQS,
   METHOD_STEPS,
   NAV_LINKS,
   PORTFOLIO,
+  PRICE_INCLUDES,
   PROBLEMS,
   SERVICES,
   SITE,
@@ -113,6 +117,9 @@ const CLIENT_GROUPS = [
   CLIENTS.slice(11),
 ];
 
+// No desktop: duas fileiras de 7 que se revezam com o mesmo fade.
+const CLIENT_ROWS = [CLIENTS.slice(0, 7), CLIENTS.slice(7)];
+
 export function App() {
   const [selectedService, setSelectedService] = useState<string | undefined>(undefined);
   const [lightboxItem, setLightboxItem] = useState<PortfolioItem | null>(null);
@@ -123,6 +130,8 @@ export function App() {
   const [leavingGroup, setLeavingGroup] = useState<number | null>(null);
   const { motion, togglePaused } = useMotion();
   const clientsVisible = useOffscreenPause();
+  // O CSS escolhe qual carrossel aparece; o JS só precisa saber quantos grupos estão girando.
+  const clientsInRows = useMediaQuery('(min-width: 1025px)');
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -134,15 +143,22 @@ export function App() {
   }, []);
 
   useEffect(() => {
+    // Ao trocar de tamanho de tela, recomeça do primeiro grupo.
+    setClientGroup(0);
+    setLeavingGroup(null);
+  }, [clientsInRows]);
+
+  useEffect(() => {
     if (motion !== 'on' || !clientsVisible) return;
+    const total = clientsInRows ? CLIENT_ROWS.length : CLIENT_GROUPS.length;
     const timer = window.setInterval(() => {
       setClientGroup((prev) => {
         setLeavingGroup(prev);
-        return (prev + 1) % CLIENT_GROUPS.length;
+        return (prev + 1) % total;
       });
     }, 3600);
     return () => window.clearInterval(timer);
-  }, [motion, clientsVisible]);
+  }, [motion, clientsVisible, clientsInRows]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -154,48 +170,7 @@ export function App() {
     }
   }, [lightboxItem]);
 
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': ['Person', 'ProfessionalService'],
-        '@id': `${SITE.url}/#business`,
-        name: SITE.name,
-        url: SITE.url,
-        description:
-          'Especialista em tráfego pago e Google Ads. Gestão de Google Ads e Meta Ads com mensuração real no GA4 para empresas de serviços, clínicas e PMEs.',
-        email: SITE.email,
-        telephone: `+${SITE.whatsappNumber}`,
-        sameAs: [SITE.instagramUrl],
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: SITE.legal.address,
-          addressLocality: 'Brasília',
-          addressRegion: 'DF',
-          addressCountry: 'BR',
-        },
-      },
-      {
-        '@type': 'WebSite',
-        '@id': `${SITE.url}/#website`,
-        url: SITE.url,
-        name: SITE.name,
-        inLanguage: 'pt-BR',
-        publisher: { '@id': `${SITE.url}/#business` },
-      },
-      {
-        '@type': 'FAQPage',
-        mainEntity: FAQS.map((item) => ({
-          '@type': 'Question',
-          name: item.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: item.answer,
-          },
-        })),
-      },
-    ],
-  };
+  const structuredData = buildStructuredData();
 
   return (
     <>
@@ -270,36 +245,45 @@ export function App() {
               <li key={client.name}>{client.name}</li>
             ))}
           </ul>
-          <div className="clients-stage" aria-hidden="true">
-            {CLIENT_GROUPS.map((group, groupIndex) => {
-              const stateClass =
-                groupIndex === clientGroup
-                  ? ' is-active'
-                  : groupIndex === leavingGroup
-                    ? ' is-leaving'
-                    : '';
-              return (
-                <ul
-                  className={`clients-group clients-group--${group.length}${stateClass}`}
-                  key={groupIndex}
-                >
-                  {group.map((client) => (
-                    <li key={client.name}>
-                      <img
-                        src={client.src}
-                        alt=""
-                        width={384}
-                        height={384}
-                        style={client.scale ? { transform: `scale(${client.scale})` } : undefined}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </li>
-                  ))}
-                </ul>
-              );
-            })}
-          </div>
+          {[
+            { groups: CLIENT_GROUPS, layout: 'groups' },
+            { groups: CLIENT_ROWS, layout: 'rows' },
+          ].map(({ groups, layout }) => (
+            <div
+              className={`clients-stage clients-stage--${layout}`}
+              aria-hidden="true"
+              key={layout}
+            >
+              {groups.map((group, groupIndex) => {
+                const stateClass =
+                  groupIndex === clientGroup
+                    ? ' is-active'
+                    : groupIndex === leavingGroup
+                      ? ' is-leaving'
+                      : '';
+                return (
+                  <ul
+                    className={`clients-group clients-group--${group.length}${stateClass}`}
+                    key={groupIndex}
+                  >
+                    {group.map((client) => (
+                      <li key={client.name}>
+                        <img
+                          src={client.src}
+                          alt=""
+                          width={384}
+                          height={384}
+                          style={client.scale ? { transform: `scale(${client.scale})` } : undefined}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                );
+              })}
+            </div>
+          ))}
         </section>
 
         {/* Serviços */}
@@ -596,6 +580,46 @@ export function App() {
           </div>
         </section>
 
+        {/* Preço */}
+        <section className="section section--night" id="preco" aria-labelledby="preco-title">
+          <div className="wrap price-grid">
+            <div className="price-offer">
+              <h2 id="preco-title" className="h2">
+                Google Ads e Meta Ads a partir de{' '}
+                <span className="grad-brand">R$&nbsp;400 por mês</span>
+              </h2>
+              <p className="body-copy body-copy--night">
+                É o valor nos 6 primeiros meses, com 50% de desconto. Do 7º mês em diante, a partir
+                de R$&nbsp;800 por mês, com as duas plataformas juntas.
+              </p>
+              <a className="btn" href="#contato">
+                <span className="btn-in">
+                  Quero meu orçamento
+                  <span className="btn-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </span>
+              </a>
+            </div>
+
+            <div className="price-scope">
+              <h3 className="h3">O que a gestão inclui</h3>
+              <ul className="price-points">
+                {PRICE_INCLUDES.map((item) => (
+                  <li key={item}>
+                    <LineIcon name="check" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="price-media">
+                A verba dos anúncios é separada e paga direto ao Google e à Meta. Recomendo a partir
+                de R$&nbsp;1.500 a R$&nbsp;3.000 por mês em mídia.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* FAQ */}
         <section className="section" id="faq" aria-labelledby="faq-title">
           <div className="wrap faq-grid">
@@ -611,12 +635,7 @@ export function App() {
 
             <div className="faq">
               {FAQS.map((item, idx) => (
-                <details
-                  className="faq-item"
-                  name="faq"
-                  key={item.question}
-                  open={idx === 0}
-                >
+                <details className="faq-item" name="faq" key={item.question} open={idx === 0}>
                   <summary>
                     <span>{item.question}</span>
                     <i className="faq-icon" aria-hidden="true" />
@@ -633,8 +652,7 @@ export function App() {
           <div className="wrap contact-grid">
             <div className="stack-md">
               <h2 id="contato-title" className="h2">
-                Vamos colocar seus anúncios para{' '}
-                <span className="grad-text">gerar clientes</span>
+                Vamos colocar seus anúncios para <span className="grad-text">gerar clientes</span>
               </h2>
               <p className="body-copy">
                 Preencha os dados ao lado ou chame direto no WhatsApp. Eu respondo pessoalmente em
@@ -714,7 +732,7 @@ export function App() {
               <h3>Navegação</h3>
               {NAV_LINKS.map((item) => (
                 <a key={item.href} href={item.href}>
-                  {item.label}
+                  <span className="footer-link">{item.label}</span>
                 </a>
               ))}
             </div>
@@ -722,12 +740,26 @@ export function App() {
             <div className="footer-col">
               <h3>Contato</h3>
               <a href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
-                WhatsApp · {SITE.whatsappDisplay}
+                <span className="footer-link">WhatsApp · {SITE.whatsappDisplay}</span>
               </a>
-              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              <a href={`mailto:${SITE.email}`}>
+                <span className="footer-link">{SITE.email}</span>
+              </a>
               <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer">
-                Instagram · {SITE.instagramHandle}
+                <span className="footer-link">Instagram · {SITE.instagramHandle}</span>
               </a>
+              <a href={SITE.linkedinUrl} target="_blank" rel="noopener noreferrer">
+                <span className="footer-link">LinkedIn</span>
+              </a>
+            </div>
+
+            <div className="footer-col">
+              <h3>Empresa</h3>
+              {COMPANY_LINKS.map((item) => (
+                <a key={item.href} href={item.href}>
+                  <span className="footer-link">{item.label}</span>
+                </a>
+              ))}
             </div>
           </div>
 
@@ -738,7 +770,6 @@ export function App() {
               © {SITE.legal.year} {SITE.name} · {SITE.legal.company} · {SITE.legal.cnpj}
             </span>
             <span>{SITE.legal.address}</span>
-            <a href="/privacidade/">Política de privacidade</a>
           </div>
         </div>
       </footer>

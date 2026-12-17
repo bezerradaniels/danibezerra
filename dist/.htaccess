@@ -1,0 +1,23 @@
+# Vai para dist/.htaccess no build (o Vite copia public/ para dist/).
+# Vale para a página inicial (dist/index.html) e a versão em Markdown (dist/index.md),
+# que o .htaccess da raiz escolhe pelo cabeçalho Accept.
+<IfModule mod_mime.c>
+    AddType text/markdown .md
+    AddCharset utf-8 .md
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "^index\.(html|md)$">
+        Header set Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\""
+        Header merge Vary "Accept"
+    </FilesMatch>
+
+    <FilesMatch "\.md$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+
+    # Dados do servidor MCP (api/mcp.php): não precisam ficar em cache no navegador
+    <FilesMatch "^dados\.json$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+</IfModule>

@@ -586,6 +586,25 @@ button {
   }
 }
 
+/* Atalho de contato no header do celular; no desktop o CTA já está no menu. */
+.header-wa {
+  display: none;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  transition: box-shadow 0.24s var(--ease-out);
+}
+
+.header-wa svg {
+  width: 22px;
+  height: 22px;
+}
+
 .nav-toggle {
   display: none;
   position: relative;
@@ -804,13 +823,11 @@ button {
 
 .card-g:focus-within {
   background: var(--grad);
-  box-shadow: var(--glow-card);
 }
 
 @media (hover: hover) {
   .card-g:hover {
     background: var(--grad);
-    box-shadow: var(--glow-card);
     transform: translateY(-3px);
   }
 }
@@ -1214,14 +1231,16 @@ button {
   height: 4cqw;
 }
 
+/* Largura medida de "clínica perto de mim" em TikTok Sans 500 (9,85em) mais o respiro do cursor. */
 .fx-typed {
+  --typed-w: 10.1em;
   overflow: hidden;
   max-width: 100%;
-  width: calc(21ch + 0.8cqw);
+  width: var(--typed-w);
   white-space: nowrap;
   border-right: 0.35cqw solid var(--blue);
   font-size: 3cqw;
-  animation: fx-type var(--cycle) steps(21, end) infinite;
+  animation: fx-type var(--cycle) steps(20, end) infinite;
 }
 
 .fx-result {
@@ -1270,7 +1289,7 @@ button {
 
 @keyframes fx-type {
   0%, 4% { width: 0; }
-  30%, 94% { width: calc(21ch + 0.8cqw); }
+  30%, 94% { width: var(--typed-w); }
   100% { width: 0; }
 }
 @keyframes fx-climb {
@@ -1564,9 +1583,9 @@ button {
   overflow: hidden;
   aspect-ratio: 16 / 10;
   background: var(--soft);
-  padding: 14px 14px 0;
+  padding: 14px;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
 }
 
@@ -1851,6 +1870,47 @@ button {
   .cert-row:hover .cert-arrow {
     color: var(--ink);
     transform: translate(2px, -2px);
+  }
+}
+
+@media (min-width: 769px) {
+  .certs-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 16px;
+    border-top: 0;
+  }
+
+  .cert-row {
+    position: relative;
+    height: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 22px 20px 20px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: #fff;
+    transition: border-color 0.2s var(--ease-out);
+  }
+
+  .cert-row img {
+    width: 56px;
+    height: 56px;
+  }
+
+  .cert-arrow {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+  }
+}
+
+@media (min-width: 769px) and (hover: hover) {
+  .cert-row:hover {
+    background: #fff;
+    padding-inline: 20px;
+    border-color: var(--ink);
   }
 }
 
@@ -2240,8 +2300,15 @@ button {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
   gap: 40px;
+}
+
+/* Tablet: marca e navegação em cima, contato e empresa embaixo */
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .footer-brand {
@@ -2271,15 +2338,38 @@ button {
 }
 
 .footer-col a {
+  align-self: flex-start;
   color: var(--night-2);
   text-decoration: none;
-  transition: color 0.2s var(--ease-out);
+}
+
+/* O mesmo traço em gradiente do menu do header: entra pela esquerda, sai pela direita.
+   Feito com fundo no texto para acompanhar links que quebram em duas linhas. */
+.footer-link {
+  padding-bottom: 5px;
+  background-image: var(--grad);
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  background-size: 0% 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.24s var(--ease-out), color 0.2s var(--ease-out);
 }
 
 @media (hover: hover) {
   .footer-col a:hover {
-    color: var(--lime);
+    color: #fff;
   }
+
+  .footer-col a:hover .footer-link {
+    background-position: left bottom;
+    background-size: 100% 2px;
+  }
+}
+
+.footer-col a:focus-visible .footer-link {
+  background-position: left bottom;
+  background-size: 100% 2px;
 }
 
 .footer-rule {
@@ -2332,6 +2422,84 @@ button {
 }
 
 /* ------------------------------------------------------------ Responsive */
+/* ----------------------------------------------------------------- Preço */
+.price-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+
+.price-offer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.price-offer .h2 {
+  text-wrap: balance;
+}
+
+.price-offer .body-copy {
+  max-width: 52ch;
+  text-wrap: pretty;
+}
+
+.price-offer .btn {
+  margin-top: 12px;
+}
+
+.price-scope {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 28px;
+  border-top: 1px solid var(--night-line);
+}
+
+.price-points {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.price-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--night-2);
+}
+
+.price-points svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  color: var(--lime);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.price-media {
+  margin: 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--night-line);
+  color: var(--night-3);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+@media (max-width: 768px) {
+  .price-offer .btn {
+    width: 100%;
+  }
+}
+
 @media (max-width: 1024px) {
   .grid-3,
   .pf-showcase,
@@ -2340,6 +2508,7 @@ button {
   }
 
   .problems-layout,
+  .price-grid,
   .about-grid,
   .faq-grid,
   .contact-grid {
@@ -2364,11 +2533,16 @@ button {
 
   .header-pill {
     width: 100%;
-    gap: 12px;
+    gap: 8px;
+  }
+
+  .header-wa {
+    display: grid;
   }
 
   .nav-toggle {
     display: block;
+    flex: none;
   }
 
   .site-nav {
@@ -2574,5 +2748,32 @@ html[data-motion="reduced"] .clients-group {
     animation: none !important;
     transition-property: color, background-color, border-color, box-shadow, opacity,
       visibility !important;
+  }
+}
+
+/* ------------------------------------------- Clientes: duas fileiras no desktop */
+/* Até 1024px giram 4 grupos (4, 4, 3, 3); no desktop, duas fileiras de 7 com o mesmo fade.
+   Imagens dentro de display: none com loading="lazy" não são baixadas. */
+.clients-stage--rows {
+  display: none;
+}
+
+.clients-group--7 {
+  gap: clamp(16px, 2.6vw, 48px);
+}
+
+.clients-group--7 li,
+.clients-group--7 img {
+  height: 96px;
+}
+
+@media (min-width: 1025px) {
+  .clients-stage--groups,
+  html[data-motion] .clients-stage--groups {
+    display: none;
+  }
+
+  .clients-stage--rows {
+    display: grid;
   }
 }

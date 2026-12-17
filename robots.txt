@@ -1,4 +1,6 @@
+# Content-Signal (contentsignals.org): buscadores e IAs podem indexar, citar e treinar com o conteúdo.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Disallow: /api/
 
 Sitemap: https://danibezerra.com/sitemap.xml

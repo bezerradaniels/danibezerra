@@ -1,43 +1,41 @@
 # Daniel Bezerra
 
-> Especialista em tráfego pago e Google Ads em Bom Jesus da Lapa (BA), com atendimento em todo o Brasil: gestão de Google Ads, Meta Ads, mensuração com GA4, criação de sites e SEO/AEO/GEO. Certificado oficialmente pelo Google Ads.
+> Especialista em tráfego pago e Google Ads, com atendimento online em todo o Brasil: gestão de Google Ads e Meta Ads, landing pages e sites, mensuração com GA4 e Tag Manager, SEO, AEO e GEO. Certificado oficialmente pelo Google Ads.
 
-Contato: WhatsApp +55 77 99211-6008 · contato@danibezerra.com · Instagram @bezerradaniels
+Contato: WhatsApp +55 77 99211-6008 · contato@danibezerra.com · Instagram @bezerradaniels · LinkedIn https://www.linkedin.com/in/bezerradaniels/
 
-Empresa: DSB Soluções em Publicidade Online Ltda · CNPJ 59.747.553/0001-55 · Sede: SHCS CR Qd. 516, Bloco B, 69 – Asa Sul, Brasília/DF
+Empresa: DSB Soluções em Publicidade Online Ltda · CNPJ 59.747.553/0001-55 · Sede: SHCS CR Qd. 516, Bloco B, 69, Asa Sul, Brasília/DF
 
-## Serviços
+Preço: gestão de Google Ads e Meta Ads a partir de R$ 400 por mês nos 6 primeiros meses (50% de desconto) e a partir de R$ 800 por mês do 7º mês em diante. A verba de mídia é separada; recomendação de R$ 1.500 a R$ 3.000 por mês.
 
-- [Tráfego Pago](https://danibezerra.com/trafego-pago/): Gestão de tráfego pago no Google Ads e no Meta Ads com conversões medidas no GA4. Verba direcionada para o que traz cliente, com relatórios claros.
-- [Google Ads](https://danibezerra.com/google-ads/): Gestão de Google Ads com certificações oficiais do Google. Campanhas de pesquisa e Performance Max com conversões medidas e verba protegida.
-- [Meta Ads](https://danibezerra.com/meta-ads/): Gestão de Meta Ads para anunciar no Facebook e no Instagram com públicos segmentados, criativos testados e API de Conversões instalada.
-- [Anúncios no Instagram](https://danibezerra.com/anuncios-no-instagram/): Anúncios no Instagram no Feed, Stories, Reels e Explorar, com públicos segmentados, criativos testados e conversões medidas. Peça um orçamento.
-- [Configuração do Google Analytics](https://danibezerra.com/configuracao-google-analytics/): Configuração do Google Analytics 4 com Google Tag Manager: eventos, eventos-chave, integração com Google Ads e relatórios que mostram de onde vêm seus clientes.
-- [SEO](https://danibezerra.com/seo/): Consultoria de SEO técnico e de conteúdo para sua empresa aparecer no Google e ser citada pelo ChatGPT, Gemini e Perplexity. Orçamento com plano priorizado.
-- [Criação de Sites](https://danibezerra.com/criacao-de-sites/): Criação de sites profissionais rápidos, otimizados para SEO e prontos para aparecer no Google e nas IAs. Domínio e código no seu nome. Peça um orçamento.
-- [Criação de Sites para Clínicas](https://danibezerra.com/criacao-de-sites-para-clinicas/): Criação de sites para clínicas e consultórios a partir de 12x de R$ 24,99, com agendamento pelo WhatsApp e SEO para o paciente encontrar você no Google.
-- [Criação de Blog](https://danibezerra.com/criacao-de-blog/): Criação de blog profissional para empresas, com estrutura de SEO, dados estruturados e páginas rápidas para atrair clientes pelo Google e pelas IAs.
-- [Catálogo de Produtos](https://danibezerra.com/criacao-de-catalogo-de-produtos/): Criação de catálogo de produtos online com pedido pelo WhatsApp, página própria para cada produto e SEO para aparecer no Google. Fácil de atualizar.
+## Páginas
 
-## Local
+- [Página inicial](https://danibezerra.com/): serviços, problemas que resolvo, método, portfólio, trajetória, certificações, preço, perguntas frequentes e formulário de orçamento.
+- [Página inicial em Markdown](https://danibezerra.com/index.md): o mesmo conteúdo em texto simples, também servido em https://danibezerra.com/ com Accept: text/markdown.
+- [Sobre](https://danibezerra.com/about/): quem é Daniel Bezerra, como trabalha, trajetória, certificações e dados da empresa.
+- [Contato](https://danibezerra.com/contact/): WhatsApp, e-mail, redes, horário de atendimento e dados da empresa.
+- [Termos de uso](https://danibezerra.com/terms/): regras de uso do site, orçamentos e propriedade intelectual.
+- [Política de privacidade](https://danibezerra.com/privacidade/): dados coletados, uso, compartilhamento e direitos pela LGPD.
 
-- [Criação de Sites em Bom Jesus da Lapa](https://danibezerra.com/criacao-de-sites-em-bom-jesus-da-lapa/): Criação de sites em Bom Jesus da Lapa a partir de 12x de R$ 24,99, com SEO local para aparecer no Google e no Maps. Agende uma reunião na cidade.
+## Seções da página inicial
 
-## Conteúdo
+- [Serviços](https://danibezerra.com/#servicos): Google Ads e Meta Ads; landing pages e sites; GA4, dados e SEO.
+- [Método](https://danibezerra.com/#metodo): diagnóstico, mensuração, estrutura e página, campanhas no ar, otimização semanal, relatório e escala.
+- [Portfólio](https://danibezerra.com/#portfolio): sites para academia, clínicas, odontologia, hub de babás, personal trainer e gráfica.
+- [Preço](https://danibezerra.com/#preco): valor da gestão e o que está incluído.
+- [Perguntas frequentes](https://danibezerra.com/#faq): como funciona, quanto custa, verba mínima, contas no nome do cliente e garantias.
+- [Pedir orçamento](https://danibezerra.com/#contato): formulário com nome, e-mail, WhatsApp e serviço de interesse.
 
-- [Perguntas frequentes](https://danibezerra.com/faq/): respostas sobre prazos, preços, contratação e resultados de cada serviço.
-- [Engenharia de demanda 2026](https://danibezerra.com/engenharia-de-demanda-2026/): infográfico gratuito (acesso por cadastro) com benchmarks de conversão por canal, CPL por vertical, compliance OAB/CFM, GEO/AEO, WhatsApp Flows, SDR de IA e comparativo de CRMs para PMEs que investem de R$ 1 mil a R$ 10 mil/mês.
-- [Academy](https://danibezerra.com/academy/): base de conhecimento com definições de [SEO](https://danibezerra.com/academy/#seo), [AEO](https://danibezerra.com/academy/#aeo), [GEO](https://danibezerra.com/academy/#geo), [AXO](https://danibezerra.com/academy/#axo), [Dados estruturados](https://danibezerra.com/academy/#dados-estruturados), [Core Web Vitals](https://danibezerra.com/academy/#core-web-vitals), [SEO local](https://danibezerra.com/academy/#seo-local), [Google Search Console](https://danibezerra.com/academy/#search-console), [llms.txt](https://danibezerra.com/academy/#llms-txt), [Rede de Pesquisa](https://danibezerra.com/academy/#rede-de-pesquisa), [Performance Max](https://danibezerra.com/academy/#performance-max), [Palavras-chave negativas](https://danibezerra.com/academy/#palavras-chave-negativas), [Índice de qualidade](https://danibezerra.com/academy/#indice-de-qualidade), [Pixel e API de Conversões](https://danibezerra.com/academy/#pixel-e-api-de-conversoes), [Públicos semelhantes](https://danibezerra.com/academy/#publicos-semelhantes), [Remarketing](https://danibezerra.com/academy/#remarketing), [Formatos de anúncio no Instagram](https://danibezerra.com/academy/#formatos-de-anuncio-no-instagram), [Eventos e eventos-chave (GA4)](https://danibezerra.com/academy/#eventos-chave-ga4), [Google Tag Manager](https://danibezerra.com/academy/#google-tag-manager), [Parâmetros UTM](https://danibezerra.com/academy/#parametros-utm), [CAC e LTV](https://danibezerra.com/academy/#cac-e-ltv), [Renderização no servidor](https://danibezerra.com/academy/#renderizacao-no-servidor), [Site institucional ou landing page](https://danibezerra.com/academy/#site-institucional-ou-landing-page), [Catálogo online](https://danibezerra.com/academy/#catalogo-online).
+## Para agentes
 
-## Blog
+- [Servidor MCP](https://danibezerra.com/mcp): Streamable HTTP, só leitura e sem autenticação, com as ferramentas consultar_servicos, consultar_precos, perguntas_frequentes, sobre e contato.
+- [Server card do MCP](https://danibezerra.com/.well-known/mcp/server-card.json)
+- WebMCP: a página inicial registra consultar_servicos e solicitar_orcamento em navigator.modelContext.
 
-- [Todos os conteúdos](https://danibezerra.com/conteudos/): guias sobre sites, SEO, IA, anúncios e dados.
-- [Como gerar leads mais qualificados com tráfego pago e site](https://danibezerra.com/conteudos/geracao-de-leads-qualificados/): Lead qualificado é o contato que tem necessidade, orçamento e perfil para comprar de você. Para atrair mais deles, segmente os anúncios por intenção de compra, deixe claro na página para quem o serviço é e quanto custa, use um formulário que filtre e meça o que vira cliente, não só o que vira contato.
-- [Google Ads ou Meta Ads: qual escolher para a sua empresa?](https://danibezerra.com/conteudos/google-ads-ou-meta-ads/): Google Ads é melhor quando as pessoas já pesquisam pelo seu serviço, porque você aparece no momento da busca. Meta Ads (Facebook e Instagram) é melhor para apresentar algo a quem ainda não procura, com apelo visual. Para a maioria das empresas locais de serviço, o Google Ads é o primeiro passo.
-- [O que é GEO e como fazer sua empresa ser citada pelo ChatGPT](https://danibezerra.com/conteudos/o-que-e-geo/): GEO (Generative Engine Optimization) é o trabalho para a sua marca aparecer nas respostas de IAs como ChatGPT, Gemini e Perplexity. Na prática, significa ter um site que as IAs conseguem ler, com fatos claros sobre a empresa, e ser mencionado em fontes confiáveis.
-- [Quanto tempo um site novo leva para aparecer no Google?](https://danibezerra.com/conteudos/quanto-tempo-um-site-leva-para-aparecer-no-google/): Um site novo costuma entrar no índice do Google em poucos dias a algumas semanas, mais rápido se o sitemap for enviado pelo Search Console. Aparecer bem posicionado é outra etapa: em buscas com concorrência, leva em geral de 3 a 6 meses.
+## Materiais
+
+- [Guia rápido de engenharia de demanda 2026](https://danibezerra.com/engenharia-de-demanda-2026/guia-rapido-engenharia-de-demanda-2026.pdf): PDF com benchmarks de conversão por canal, CPL por vertical, GEO/AEO, WhatsApp Flows e comparativo de CRMs para PMEs.
 
 ## Opcional
 
-- [Página inicial](https://danibezerra.com/): visão geral da consultoria, portfólio e formulário de contato.
 - [Sitemap](https://danibezerra.com/sitemap.xml)

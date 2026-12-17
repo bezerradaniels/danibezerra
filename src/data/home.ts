@@ -62,10 +62,13 @@ export const SITE = {
   email: 'contato@danibezerra.com',
   instagramHandle: '@bezerradaniels',
   instagramUrl: 'https://www.instagram.com/bezerradaniels',
+  linkedinUrl: 'https://www.linkedin.com/in/bezerradaniels/',
   legal: {
     company: 'DSB Soluções em Publicidade Online Ltda',
     cnpj: 'CNPJ 59.747.553/0001-55',
+    taxId: '59.747.553/0001-55',
     address: 'SHCS CR Qd. 516, Bloco B, 69, Asa Sul, Brasília/DF',
+    street: 'SHCS CR Qd. 516, Bloco B, 69, Asa Sul',
     year: 2026,
   },
 } as const;
@@ -79,6 +82,14 @@ export const NAV_LINKS = [
   { label: 'Portfólio', href: '#portfolio' },
   { label: 'Sobre', href: '#sobre' },
   { label: 'FAQ', href: '#faq' },
+] as const;
+
+// Páginas institucionais. Os endereços em inglês são os que os agentes de IA reconhecem.
+export const COMPANY_LINKS = [
+  { label: 'Sobre', href: '/about/' },
+  { label: 'Contato', href: '/contact/' },
+  { label: 'Termos de uso', href: '/terms/' },
+  { label: 'Política de privacidade', href: '/privacidade/' },
 ] as const;
 
 export const CLIENTS: ClientLogo[] = [
@@ -337,3 +348,12 @@ export const SERVICE_OPTIONS = [
   'Catálogo digital',
   'SEO',
 ] as const;
+
+// Escopo da gestão, o mesmo descrito na primeira resposta do FAQ.
+export const PRICE_INCLUDES = [
+  'Conversões medidas no GA4 e no Tag Manager',
+  'Campanhas estruturadas por intenção de busca',
+  'Bloqueio semanal de buscas que não trazem cliente',
+  'Testes de criativos',
+  'Verba realocada para o que traz cliente',
+];

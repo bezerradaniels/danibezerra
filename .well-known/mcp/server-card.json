@@ -1,0 +1,39 @@
+{
+  "name": "danibezerra",
+  "title": "Daniel Bezerra",
+  "version": "1.0.0",
+  "description": "Informações públicas de Daniel Bezerra, especialista em tráfego pago e Google Ads: serviços, preços, perguntas frequentes, trajetória e contato. Somente leitura, sem autenticação.",
+  "serverInfo": {
+    "name": "danibezerra",
+    "title": "Daniel Bezerra",
+    "version": "1.0.0"
+  },
+  "protocolVersion": "2025-06-18",
+  "websiteUrl": "https://danibezerra.com/",
+  "documentationUrl": "https://danibezerra.com/llms.txt",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://danibezerra.com/mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://danibezerra.com/mcp"
+    }
+  ],
+  "authentication": {
+    "required": false
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    { "name": "consultar_servicos", "description": "Serviços e método de trabalho." },
+    { "name": "consultar_precos", "description": "Preço da gestão de Google Ads e Meta Ads e verba recomendada." },
+    { "name": "perguntas_frequentes", "description": "Perguntas frequentes, com busca opcional." },
+    { "name": "sobre", "description": "Trajetória, certificações e portfólio." },
+    { "name": "contato", "description": "Canais de contato, horário e dados da empresa." }
+  ]
+}

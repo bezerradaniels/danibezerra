@@ -1,0 +1,217 @@
+{
+  "name": "Daniel Bezerra",
+  "url": "https://danibezerra.com/",
+  "summary": "Especialista em tráfego pago e Google Ads para empresas de serviços, clínicas e PMEs. Gestão de campanhas no Google Ads e Meta Ads com mensuração real no GA4 para gerar leads todos os dias.",
+  "company": {
+    "legalName": "DSB Soluções em Publicidade Online Ltda",
+    "taxId": "59.747.553/0001-55",
+    "address": "SHCS CR Qd. 516, Bloco B, 69, Asa Sul, Brasília/DF"
+  },
+  "services": [
+    {
+      "name": "Google Ads e Meta Ads",
+      "description": "Campanhas estruturadas por intenção de compra no Google, Instagram e Facebook, com bloqueio semanal de buscas irrelevantes.",
+      "includes": [
+        "Pesquisa, Performance Max e YouTube focados em demanda quente",
+        "Criativos, públicos e API de Conversões no Instagram e Facebook",
+        "Otimização semanal orientada a custo por lead e ROI real"
+      ]
+    },
+    {
+      "name": "Landing pages e sites",
+      "description": "Páginas rápidas e próprias, pensadas para transformar o clique do anúncio em conversa no WhatsApp ou pedido de orçamento.",
+      "includes": [
+        "Landing pages de alta conversão para campanhas de mídia paga",
+        "Sites institucionais rápidos, responsivos e 100% no seu domínio",
+        "Oferta clara e caminho direto para o WhatsApp e formulário"
+      ]
+    },
+    {
+      "name": "GA4, dados e SEO",
+      "description": "Mensuração ponta a ponta para o algoritmo aprender quem realmente compra, combinada à presença orgânica no Google e em IAs.",
+      "includes": [
+        "GA4, Tag Manager, eventos de WhatsApp e API de Conversões",
+        "SEO técnico para aparecer nas buscas orgânicas do seu segmento",
+        "AEO e GEO para sua marca ser citada em respostas de IA"
+      ]
+    }
+  ],
+  "pricing": {
+    "currency": "BRL",
+    "introPrice": 400,
+    "introMonths": 6,
+    "regularPrice": 800,
+    "text": "Gestão de Google Ads e Meta Ads a partir de R$ 400 por mês nos 6 primeiros meses (50% de desconto) e a partir de R$ 800 por mês do 7º mês em diante, com as duas plataformas juntas.",
+    "mediaBudget": "A verba dos anúncios é separada e paga direto ao Google e à Meta. Recomendo a partir de R$ 1.500 a R$ 3.000 por mês em mídia.",
+    "includes": [
+      "Conversões medidas no GA4 e no Tag Manager",
+      "Campanhas estruturadas por intenção de busca",
+      "Bloqueio semanal de buscas que não trazem cliente",
+      "Testes de criativos",
+      "Verba realocada para o que traz cliente"
+    ]
+  },
+  "method": [
+    {
+      "title": "Diagnóstico",
+      "description": "Entendo o negócio, a verba de mídia, a oferta e qual meta precisa melhorar."
+    },
+    {
+      "title": "Mensuração",
+      "description": "Configuro GA4, Tag Manager, eventos de WhatsApp e API de Conversões."
+    },
+    {
+      "title": "Estrutura e página",
+      "description": "Organizo campanhas por intenção e ajusto a página de destino para converter."
+    },
+    {
+      "title": "Campanhas no ar",
+      "description": "Subo Google Ads e Meta Ads com segmentação, criativos e palavras-chave negativas."
+    },
+    {
+      "title": "Otimização semanal",
+      "description": "Corto desperdícios, testo anúncios e realoco verba para o que gera lead qualificado."
+    },
+    {
+      "title": "Relatório e escala",
+      "description": "Você acompanha custo por lead e retorno real, com acesso total às suas contas."
+    }
+  ],
+  "portfolio": [
+    {
+      "name": "Hazak Fit",
+      "category": "Academia",
+      "description": "O site vende a matrícula: planos, estrutura e o botão de assinar ficam sempre à vista.",
+      "url": "https://hazakfit.com.br"
+    },
+    {
+      "name": "Clínica Sim",
+      "category": "Centro clínico",
+      "description": "Apresenta as especialidades e leva o paciente direto para o agendamento pelo WhatsApp.",
+      "url": "https://simbjl.com.br"
+    },
+    {
+      "name": "Dra. Ane Elise",
+      "category": "Odontologia",
+      "description": "Une estética e acolhimento: tratamentos explicados, resultados e avaliação em um clique.",
+      "url": "https://draaneelise.com.br"
+    },
+    {
+      "name": "Casa e Bebê",
+      "category": "Hub de babás",
+      "description": "Página clara para famílias encontrarem atendimento confiável com contato imediato.",
+      "url": ""
+    },
+    {
+      "name": "Personal Juninho",
+      "category": "Personal trainer",
+      "description": "Estrutura focada em planos de treino, autoridade e conversão rápida via WhatsApp.",
+      "url": ""
+    },
+    {
+      "name": "Inova Print",
+      "category": "Gráfica",
+      "description": "Catálogo direto de serviços gráficos pensado para captar pedidos de orçamento.",
+      "url": ""
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Google Ads Search",
+      "url": "https://skillshop.credential.net/dac9bde9-d83c-40e5-bae5-a534e06f9832"
+    },
+    {
+      "name": "Rede de Pesquisa",
+      "url": "https://skillshop.credential.net/eebbe24b-c6e9-4b38-b9a2-0b1d799c055a"
+    },
+    {
+      "name": "IA e Performance",
+      "url": "https://skillshop.credential.net/0c0c2225-514b-49e4-a440-7cbe1f3a8eff"
+    },
+    {
+      "name": "Google Ads Display",
+      "url": "https://skillshop.credential.net/d9572d01-1f96-49ab-b251-c47576086ba1"
+    },
+    {
+      "name": "Mensuração",
+      "url": "https://skillshop.credential.net/aad2aa2c-19ba-4de0-9ab8-aa4f01064631"
+    }
+  ],
+  "career": [
+    {
+      "period": "Jun/2025 até hoje",
+      "company": "RediRedi"
+    },
+    {
+      "period": "Ago/2024 a Mai/2025",
+      "company": "Agência Storica"
+    },
+    {
+      "period": "Fev/2024 a Jul/2024",
+      "company": "Full Cycle"
+    },
+    {
+      "period": "Set/2021 a Dez/2023",
+      "company": "Conta Azul"
+    },
+    {
+      "period": "Fev/2018 a Set/2021",
+      "company": "Fusão Online"
+    },
+    {
+      "period": "Out/2014 a Dez/2016",
+      "company": "Intuit / ZeroPaper"
+    },
+    {
+      "period": "2010 a 2014",
+      "company": "LinkBiz, 7 Pontos e Brasília Mídia"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Como funciona a gestão de Google Ads e Meta Ads?",
+      "answer": "Primeiro, garanto que a conversão está medida no GA4 e no Tag Manager. Depois, o trabalho é contínuo: estruturação por intenção, bloqueio semanal de buscas que não trazem cliente, testes de criativos e verba realocada para o que traz cliente."
+    },
+    {
+      "question": "Quanto custa a gestão de Google Ads e Meta Ads?",
+      "answer": "A partir de R$ 800 por mês, com as duas plataformas juntas. Nos 6 primeiros meses há 50% de desconto, então começa em R$ 400 por mês. A verba dos anúncios é separada e paga direto ao Google e à Meta."
+    },
+    {
+      "question": "Qual é a verba mínima recomendada para anunciar?",
+      "answer": "Para a maioria das empresas de serviços, clínicas e negócios locais, recomendo a partir de R$ 1.500 a R$ 3.000/mês em mídia para gerar volume suficiente de cliques, dados e aprendizado do algoritmo."
+    },
+    {
+      "question": "As contas de anúncio ficam no meu nome?",
+      "answer": "Sim, sempre. Google Ads, Meta Ads, GA4, Tag Manager, domínio e site ficam 100% no seu nome e CNPJ. Você acompanha tudo em tempo real, sem dependência."
+    },
+    {
+      "question": "Já anuncio ou tenho um site que não converte. Você ajuda?",
+      "answer": "Sim. Audito suas campanhas atuais, a medição de conversões e a página de destino para identificar onde a verba está vazando e o que precisa ser ajustado antes de escalar."
+    },
+    {
+      "question": "Preciso contratar um site ou landing page antes de anunciar?",
+      "answer": "Se você já tem uma página rápida e clara, começamos por ela. Se a página atual derruba a conversão, também posso criar uma landing page otimizada para os anúncios."
+    },
+    {
+      "question": "Você garante quantidade de vendas ou ROAS fixo?",
+      "answer": "Não, e desconfie de quem promete. Resultado depende de oferta, concorrência e atendimento comercial. Eu garanto método técnico, otimização semanal e medição honesta dos números."
+    }
+  ],
+  "contact": {
+    "whatsapp": "+5577992116008",
+    "whatsappUrl": "https://wa.me/5577992116008?text=Ol%C3%A1%2C%20Daniel!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20gest%C3%A3o%20de%20tr%C3%A1fego%20pago.",
+    "email": "contato@danibezerra.com",
+    "instagram": "https://www.instagram.com/bezerradaniels",
+    "linkedin": "https://www.linkedin.com/in/bezerradaniels/",
+    "form": "https://danibezerra.com/#contato",
+    "hours": "Segunda a sexta, das 9h às 20h (horário de Brasília), exceto feriados nacionais.",
+    "responseTime": "Respondo pessoalmente em até 1 dia útil."
+  },
+  "pages": {
+    "about": "https://danibezerra.com/about/",
+    "contact": "https://danibezerra.com/contact/",
+    "terms": "https://danibezerra.com/terms/",
+    "privacy": "https://danibezerra.com/privacidade/",
+    "llms": "https://danibezerra.com/llms.txt"
+  }
+}

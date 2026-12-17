@@ -37,6 +37,17 @@ export function Header() {
           <span className="brand-word">{SITE.name}</span>
         </a>
 
+        <a
+          className="header-wa"
+          href={getWhatsAppUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Falar no WhatsApp"
+          onClick={() => setMenuOpen(false)}
+        >
+          <WhatsAppIcon />
+        </a>
+
         <button
           className="nav-toggle"
           type="button"
