@@ -33,14 +33,11 @@
   <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png" />
   <meta name="theme-color" content="#0b0d12" />
 
-  <link rel="preload" as="image" href="/assets/hero-bg.webp" fetchpriority="high" />
+  <!-- O hero no celular usa um recorte menor da mesma foto (ver <picture> em src/App.tsx). -->
+  <link rel="preload" as="image" href="/assets/hero-bg-mobile.webp" media="(max-width: 480px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="/assets/hero-bg.webp" media="(min-width: 481px)" fetchpriority="high" />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/tiktok-sans-latin.woff2" crossorigin />
   <link rel="preconnect" href="https://www.googletagmanager.com" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wght@12..36,400..800&display=swap"
-    rel="stylesheet"
-  />
 
   <script>
     // Quem pausou as animações não deve vê-las rodando enquanto o JS do site carrega.

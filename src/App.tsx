@@ -192,13 +192,17 @@ export function App() {
       <main id="conteudo">
         {/* Hero full-bleed com foto de background */}
         <section className="hero" id="topo" aria-label="Apresentação">
-          <img
-            className="hero-bg"
-            src="/assets/hero-bg.webp"
-            alt="Daniel Bezerra tomando café enquanto trabalha no notebook em um ambiente moderno"
-            fetchPriority="high"
-            decoding="async"
-          />
+          <picture>
+            {/* No celular o hero mostra só o centro da foto: um recorte com metade do peso. */}
+            <source media="(max-width: 480px)" srcSet="/assets/hero-bg-mobile.webp" />
+            <img
+              className="hero-bg"
+              src="/assets/hero-bg.webp"
+              alt="Daniel Bezerra tomando café enquanto trabalha no notebook em um ambiente moderno"
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
           <div className="hero-inner">
             <div className="hero-copy">
               <h1>
