@@ -3,12 +3,14 @@
 # que o .htaccess da raiz escolhe pelo cabeçalho Accept.
 <IfModule mod_mime.c>
     AddType text/markdown .md
-    AddCharset utf-8 .md
 </IfModule>
+# O Markdown não tem <meta charset>: o charset vai no Content-Type de tudo que é texto aqui.
+AddDefaultCharset utf-8
 
 <IfModule mod_headers.c>
     <FilesMatch "^index\.(html|md)$">
-        Header set Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\""
+        # Aspas simples por fora: a hospedagem não tira a barra de \" e o cabeçalho sai inválido.
+        Header set Link '</index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"'
         Header merge Vary "Accept"
     </FilesMatch>
 
