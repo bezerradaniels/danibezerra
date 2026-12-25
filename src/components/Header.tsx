@@ -1,10 +1,39 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { NAV_LINKS, SITE, getWhatsAppUrl } from '../data/home';
 import { BrandSymbol, WhatsAppIcon } from './Icons';
 
-export function Header() {
+interface HeaderProps {
+  links?: readonly { label: string; href: string }[];
+  homeHref?: string;
+  whatsappMessage?: string;
+}
+
+export function Header({ links = NAV_LINKS, homeHref = '#topo', whatsappMessage }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [current, setCurrent] = useState('');
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  // A seção no meio da tela é a atual; fora de todas (hero, contato), nenhuma fica marcada.
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const visible = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(`#${entry.target.id}`);
+          else visible.delete(`#${entry.target.id}`);
+        }
+        setCurrent(links.find((item) => visible.has(item.href))?.href ?? '');
+      },
+      { rootMargin: '-45% 0px -54% 0px' },
+    );
+    for (const item of links) {
+      const section = item.href.startsWith('#') && document.getElementById(item.href.slice(1));
+      if (section) observer.observe(section);
+    }
+    return () => observer.disconnect();
+  }, [links]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -16,7 +45,9 @@ export function Header() {
   useEffect(() => {
     if (!menuOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMenuOpen(false);
+      if (event.key !== 'Escape') return;
+      setMenuOpen(false);
+      toggleRef.current?.focus();
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
@@ -27,7 +58,7 @@ export function Header() {
       <div className={`header-pill${scrolled ? ' is-scrolled' : ''}`}>
         <a
           className="brand-link"
-          href="#topo"
+          href={homeHref}
           aria-label={`${SITE.name}, voltar ao início`}
           onClick={() => setMenuOpen(false)}
         >
@@ -39,7 +70,7 @@ export function Header() {
 
         <a
           className="header-wa"
-          href={getWhatsAppUrl()}
+          href={getWhatsAppUrl(whatsappMessage)}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Falar no WhatsApp"
@@ -49,6 +80,7 @@ export function Header() {
         </a>
 
         <button
+          ref={toggleRef}
           className="nav-toggle"
           type="button"
           aria-expanded={menuOpen}
@@ -66,14 +98,19 @@ export function Header() {
           aria-label="Navegação principal"
           className={`site-nav${menuOpen ? ' is-open' : ''}`}
         >
-          {NAV_LINKS.map((item) => (
-            <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
+          {links.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              aria-current={current === item.href ? 'true' : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
               {item.label}
             </a>
           ))}
           <a
             className="nav-cta"
-            href={getWhatsAppUrl()}
+            href={getWhatsAppUrl(whatsappMessage)}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setMenuOpen(false)}

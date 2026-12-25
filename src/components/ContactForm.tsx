@@ -1,3 +1,4 @@
+import { readDraft, saveDraft } from '../draft';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { SERVICE_OPTIONS, getWhatsAppUrl } from '../data/home';
@@ -117,7 +118,25 @@ interface FormErrors {
   servicos?: string;
 }
 
-export function ContactForm({ preselectedService }: { preselectedService?: string }) {
+interface ContactFormProps {
+  preselectedService?: string;
+  /** Lembrete de preço abaixo do botão; muda conforme a página. */
+  note?: string;
+  submitLabel?: string;
+  /** Como o pedido é chamado na mensagem de WhatsApp depois do envio. */
+  requestName?: string;
+  messageLabel?: string;
+  messagePlaceholder?: string;
+}
+
+export function ContactForm({
+  preselectedService,
+  note = 'Gestão a partir de R$ 800/mês com 50% de desconto nos 6 primeiros meses.',
+  submitLabel = 'Quero meu orçamento',
+  requestName = 'pedido de orçamento',
+  messageLabel = 'Contexto do projeto (opcional)',
+  messagePlaceholder = 'Qual o seu segmento e a principal meta para os próximos meses?',
+}: ContactFormProps) {
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
   const [telefone, setTelefone] = useState('');
@@ -144,11 +163,21 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
       telefone: read('contato-telefone'),
       mensagem: read('contato-mensagem'),
     };
+    const draft = readDraft();
+    typed.nome ||= draft.nome ?? '';
+    typed.email ||= draft.email ?? '';
+    typed.telefone ||= draft.telefone ?? '';
+    typed.mensagem ||= draft.mensagem ?? '';
     if (typed.nome) setNome(typed.nome);
     if (typed.email) setEmail(sanitizeEmailInput(typed.email));
     if (typed.telefone) setTelefone(formatPhone(extractPhoneDigits(typed.telefone)));
     if (typed.mensagem) setMensagem(typed.mensagem);
   }, []);
+
+  useEffect(() => {
+    if (submitted) saveDraft(null);
+    else if (nome || email || telefone || mensagem) saveDraft({ nome, email, telefone, mensagem });
+  }, [nome, email, telefone, mensagem, submitted]);
 
   useEffect(() => {
     if (!dropdownOpen) return;
@@ -262,7 +291,7 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
 
   if (submitted) {
     const firstName = nome.trim().split(/\s+/)[0] || '';
-    const waText = `Olá, Daniel! Acabei de enviar o pedido de orçamento pelo site (${servicos.join(', ')}).`;
+    const waText = `Olá, Daniel! Acabei de enviar o ${requestName} pelo site (${servicos.join(', ')}).`;
     return (
       <div className="form-card">
         <div className="form-success" role="status">
@@ -466,26 +495,35 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
         </fieldset>
 
         <div className="field">
-          <label htmlFor="contato-mensagem">Contexto do projeto (opcional)</label>
+          <label htmlFor="contato-mensagem">{messageLabel}</label>
           <textarea
             id="contato-mensagem"
             name="mensagem"
             rows={3}
-            placeholder="Qual o seu segmento e a principal meta para os próximos meses?"
+            placeholder={messagePlaceholder}
             value={mensagem}
             onChange={(e) => setMensagem(e.target.value)}
           />
         </div>
 
         {submitError && (
-          <p className="form-error" role="alert">
-            {submitError}
-          </p>
+          <div className="form-error" role="alert">
+            <p>{submitError}</p>
+            <a
+              href={getWhatsAppUrl(
+                `Olá, Daniel! Sou ${nome.trim()} e tentei enviar o ${requestName} pelo site (${servicos.join(', ')}).`,
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Enviar pelo WhatsApp
+            </a>
+          </div>
         )}
 
         <button className="btn btn--block" type="submit" disabled={!hydrated || submitting}>
           <span className="btn-in">
-            {submitting ? 'Enviando...' : 'Quero meu orçamento'}
+            {submitting ? 'Enviando...' : submitLabel}
             {!submitting && (
               <span className="btn-arrow" aria-hidden="true">
                 →
@@ -495,8 +533,7 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
         </button>
 
         <p className="form-note">
-          Resposta em até 1 dia útil, direto comigo. Gestão a partir de R$ 800/mês com 50% de
-          desconto nos 6 primeiros meses. Veja como seus dados são usados na{' '}
+          Resposta em até 1 dia útil, direto comigo. {note} Veja como seus dados são usados na{' '}
           <a href="/privacidade/" target="_blank" rel="noopener">
             política de privacidade
           </a>

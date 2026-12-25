@@ -45,10 +45,6 @@
     0 0 44px -10px rgba(76, 141, 246, 0.45),
     16px 10px 48px -16px rgba(240, 98, 154, 0.35),
     -16px 10px 48px -16px rgba(126, 217, 87, 0.35);
-  --glow-btn:
-    0 0 28px -6px rgba(76, 141, 246, 0.75),
-    12px 6px 34px -10px rgba(240, 98, 154, 0.6),
-    -12px 6px 34px -10px rgba(126, 217, 87, 0.6);
   --shadow-card: 0 16px 40px -20px rgba(11, 13, 18, 0.14);
 
   /* Strict 3-size body scale (Hero H1 and Navbar wordmark exempt) */
@@ -290,17 +286,11 @@ button {
   background: var(--grad);
   text-decoration: none;
   cursor: pointer;
-  transition: box-shadow 0.24s var(--ease-out), transform 0.2s var(--ease-out);
+  transition: transform 0.2s var(--ease-out);
 }
 
 .btn:active {
   transform: scale(0.985);
-}
-
-@media (hover: hover) {
-  .btn:hover {
-    box-shadow: var(--glow-btn);
-  }
 }
 
 .btn-in {
@@ -557,6 +547,11 @@ button {
   transition: transform 0.24s var(--ease-out);
 }
 
+.site-nav a[aria-current]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
 @media (hover: hover) {
   .site-nav a:not(.nav-cta):hover {
     color: #fff;
@@ -597,12 +592,6 @@ button {
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   animation: prism-spin 4s linear infinite;
   pointer-events: none;
-}
-
-@media (hover: hover) {
-  .site-nav a.nav-cta:hover {
-    box-shadow: var(--glow-btn);
-  }
 }
 
 /* Atalho de contato no header do celular; no desktop o CTA já está no menu. */
@@ -2285,6 +2274,15 @@ button {
   font-weight: 500;
 }
 
+.form-error a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
 .form-success {
   display: flex;
   flex-direction: column;
@@ -2593,11 +2591,16 @@ button {
   .site-nav a:not(.nav-cta) {
     padding: 14px 0;
     color: var(--ink);
+    text-shadow: none;
     border-bottom: 1px solid var(--line);
   }
 
   .site-nav a:not(.nav-cta)::after {
     display: none;
+  }
+
+  .site-nav a[aria-current] {
+    font-weight: 700;
   }
 
   .site-nav a.nav-cta {

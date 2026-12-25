@@ -1,0 +1,6 @@
+# O cabeçalho Link de ../.htaccess aponta para o Markdown da página inicial: não vale aqui.
+<IfModule mod_headers.c>
+    <FilesMatch "^index\.html$">
+        Header unset Link
+    </FilesMatch>
+</IfModule>

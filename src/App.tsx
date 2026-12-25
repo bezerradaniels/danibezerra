@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { buildStructuredData } from './agent';
 import { ContactForm } from './components/ContactForm';
+import { Footer } from './components/Footer';
 import { Header } from './components/Header';
-import { BrandSymbol, LineIcon, WhatsAppIcon } from './components/Icons';
+import { LineIcon, WhatsAppIcon } from './components/Icons';
 import { MotionToggle } from './components/MotionToggle';
 import { ServiceStage } from './components/ServiceStage';
 import { isOnlineHours } from './onlineHours';
@@ -14,10 +15,8 @@ import {
   CAREER,
   CERTIFICATIONS,
   CLIENTS,
-  COMPANY_LINKS,
   FAQS,
   METHOD_STEPS,
-  NAV_LINKS,
   PORTFOLIO,
   PRICE_INCLUDES,
   PROBLEMS,
@@ -715,68 +714,7 @@ export function App() {
         </section>
       </main>
 
-      {/* Footer escuro no estilo Mintcode */}
-      <footer className="site-footer">
-        <div className="footer-in">
-          <div className="footer-grid">
-            <div className="footer-brand">
-              <a className="brand-link" href="#topo" aria-label={`${SITE.name}, voltar ao topo`}>
-                <span className="brand-badge">
-                  <BrandSymbol width={22} height={22} />
-                </span>
-                <span className="brand-word">{SITE.name}</span>
-              </a>
-              <p>
-                Especialista em tráfego pago e Google Ads. Campanhas mensuradas, páginas de
-                conversão e dados integrados.
-              </p>
-            </div>
-
-            <div className="footer-col">
-              <h3>Navegação</h3>
-              {NAV_LINKS.map((item) => (
-                <a key={item.href} href={item.href}>
-                  <span className="footer-link">{item.label}</span>
-                </a>
-              ))}
-            </div>
-
-            <div className="footer-col">
-              <h3>Contato</h3>
-              <a href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
-                <span className="footer-link">WhatsApp · {SITE.whatsappDisplay}</span>
-              </a>
-              <a href={`mailto:${SITE.email}`}>
-                <span className="footer-link">{SITE.email}</span>
-              </a>
-              <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer">
-                <span className="footer-link">Instagram · {SITE.instagramHandle}</span>
-              </a>
-              <a href={SITE.linkedinUrl} target="_blank" rel="noopener noreferrer">
-                <span className="footer-link">LinkedIn</span>
-              </a>
-            </div>
-
-            <div className="footer-col">
-              <h3>Empresa</h3>
-              {COMPANY_LINKS.map((item) => (
-                <a key={item.href} href={item.href}>
-                  <span className="footer-link">{item.label}</span>
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div className="footer-rule" aria-hidden="true" />
-
-          <div className="footer-bottom">
-            <span>
-              © {SITE.legal.year} {SITE.name} · {SITE.legal.company} · {SITE.legal.cnpj}
-            </span>
-            <span>{SITE.legal.address}</span>
-          </div>
-        </div>
-      </footer>
+      <Footer />
 
       {/* Lightbox do portfólio */}
       <dialog

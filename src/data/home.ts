@@ -78,6 +78,7 @@ export const getWhatsAppUrl = (message: string = SITE.whatsappDefaultMessage): s
 
 export const NAV_LINKS = [
   { label: 'Serviços', href: '#servicos' },
+  { label: 'Catálogo', href: '/catalogo/' },
   { label: 'Método', href: '#metodo' },
   { label: 'Portfólio', href: '#portfolio' },
   { label: 'Sobre', href: '#sobre' },

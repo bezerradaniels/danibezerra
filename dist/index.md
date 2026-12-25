@@ -130,6 +130,7 @@ Não, e desconfie de quem promete. Resultado depende de oferta, concorrência e 
 
 DSB Soluções em Publicidade Online Ltda, CNPJ 59.747.553/0001-55. Sede: SHCS CR Qd. 516, Bloco B, 69, Asa Sul, Brasília/DF.
 
+- [Catálogo de produtos](https://danibezerra.com/catalogo/)
 - [Sobre](https://danibezerra.com/about/)
 - [Contato](https://danibezerra.com/contact/)
 - [Termos de uso](https://danibezerra.com/terms/)

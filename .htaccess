@@ -4,10 +4,12 @@
 # ----------------------------------------------------------------------
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    # A página antiga de catálogo tem substituta própria (a query segue junto).
+    RewriteRule ^criacao-de-catalogo-de-produtos(/(index\.html)?)?$ /catalogo/ [R=301,L]
     # Páginas do site antigo. Com query (gclid, utm), ela precisa vir antes do # da âncora.
     RewriteCond %{QUERY_STRING} .
-    RewriteRule ^(google-ads|meta-ads|trafego-pago|anuncios-no-instagram|seo|configuracao-google-analytics|criacao-de-blog|criacao-de-catalogo-de-produtos|criacao-de-sites|criacao-de-sites-para-clinicas|criacao-de-sites-em-bom-jesus-da-lapa)(/(index\.html)?)?$ /?%{QUERY_STRING}#servicos [R=301,NE,L]
-    RewriteRule ^(google-ads|meta-ads|trafego-pago|anuncios-no-instagram|seo|configuracao-google-analytics|criacao-de-blog|criacao-de-catalogo-de-produtos|criacao-de-sites|criacao-de-sites-para-clinicas|criacao-de-sites-em-bom-jesus-da-lapa)(/(index\.html)?)?$ /#servicos [R=301,NE,L]
+    RewriteRule ^(google-ads|meta-ads|trafego-pago|anuncios-no-instagram|seo|configuracao-google-analytics|criacao-de-blog|criacao-de-sites|criacao-de-sites-para-clinicas|criacao-de-sites-em-bom-jesus-da-lapa)(/(index\.html)?)?$ /?%{QUERY_STRING}#servicos [R=301,NE,L]
+    RewriteRule ^(google-ads|meta-ads|trafego-pago|anuncios-no-instagram|seo|configuracao-google-analytics|criacao-de-blog|criacao-de-sites|criacao-de-sites-para-clinicas|criacao-de-sites-em-bom-jesus-da-lapa)(/(index\.html)?)?$ /#servicos [R=301,NE,L]
     RewriteCond %{QUERY_STRING} .
     RewriteRule ^faq(/(index\.html)?)?$ /?%{QUERY_STRING}#faq [R=301,NE,L]
     RewriteRule ^faq(/(index\.html)?)?$ /#faq [R=301,NE,L]
@@ -25,6 +27,8 @@
     RewriteRule ^mcp/?$ api/mcp.php [L]
 
     RewriteRule ^(?:index\.html)?$ dist/index.html [L]
+    RewriteRule ^catalogo/(?:index\.html)?$ dist/catalogo/index.html [L]
+    RewriteRule ^catalogo/demonstracao/(?:index\.html)?$ dist/catalogo/demonstracao/index.html [L]
     RewriteRule ^assets/(.+)$ dist/assets/$1 [L]
 </IfModule>
 

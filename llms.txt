@@ -12,6 +12,7 @@ Preço: gestão de Google Ads e Meta Ads a partir de R$ 400 por mês nos 6 prime
 
 - [Página inicial](https://danibezerra.com/): serviços, problemas que resolvo, método, portfólio, trajetória, certificações, preço, perguntas frequentes e formulário de orçamento.
 - [Página inicial em Markdown](https://danibezerra.com/index.md): o mesmo conteúdo em texto simples, também servido em https://danibezerra.com/ com Accept: text/markdown.
+- [Catálogo de produtos](https://danibezerra.com/catalogo/): criação de catálogo com pedidos fechados pelo WhatsApp, sem checkout, com preço e perguntas frequentes.
 - [Sobre](https://danibezerra.com/about/): quem é Daniel Bezerra, como trabalha, trajetória, certificações e dados da empresa.
 - [Contato](https://danibezerra.com/contact/): WhatsApp, e-mail, redes, horário de atendimento e dados da empresa.
 - [Termos de uso](https://danibezerra.com/terms/): regras de uso do site, orçamentos e propriedade intelectual.
