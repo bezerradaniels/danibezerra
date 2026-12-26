@@ -1,6 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
-import { NAV_LINKS, SITE, getWhatsAppUrl } from '../data/home';
-import { BrandSymbol, WhatsAppIcon } from './Icons';
+import { SITE, getWhatsAppUrl } from '../data/home';
+import { isOnlineHours } from '../onlineHours';
+import { WhatsAppIcon } from './Icons';
+
+export const HOME_NAV_LINKS = [
+  { label: 'Serviços', href: '#servicos' },
+  { label: 'Método', href: '#metodo' },
+  { label: 'Portfólio', href: '#portfolio' },
+  { label: 'Sobre', href: '#sobre' },
+  { label: 'Preço', href: '#preco' },
+  { label: 'FAQ', href: '#faq' },
+] as const;
 
 interface HeaderProps {
   links?: readonly { label: string; href: string }[];
@@ -8,11 +18,25 @@ interface HeaderProps {
   whatsappMessage?: string;
 }
 
-export function Header({ links = NAV_LINKS, homeHref = '#topo', whatsappMessage }: HeaderProps) {
+export function Header({
+  links = HOME_NAV_LINKS,
+  homeHref = '#topo',
+  whatsappMessage,
+}: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [current, setCurrent] = useState('');
+  // Depende da hora da visita, então o HTML do build sai sempre offline para hidratar igual.
+  const [isOnline, setIsOnline] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    setIsOnline(isOnlineHours());
+    const timer = window.setInterval(() => {
+      setIsOnline(isOnlineHours());
+    }, 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   // A seção no meio da tela é a atual; fora de todas (hero, contato), nenhuma fica marcada.
   useEffect(() => {
@@ -36,7 +60,7 @@ export function Header({ links = NAV_LINKS, homeHref = '#topo', whatsappMessage 
   }, [links]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -54,18 +78,18 @@ export function Header({ links = NAV_LINKS, homeHref = '#topo', whatsappMessage 
   }, [menuOpen]);
 
   return (
-    <header className="site-header">
-      <div className={`header-pill${scrolled ? ' is-scrolled' : ''}`}>
+    <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
+      <div className="header-pill">
         <a
           className="brand-link"
           href={homeHref}
           aria-label={`${SITE.name}, voltar ao início`}
           onClick={() => setMenuOpen(false)}
         >
-          <span className="brand-badge">
-            <BrandSymbol width={22} height={22} />
+          <span className="brand-word">
+            Dani Bezerra
+            <span className="brand-dot" aria-hidden="true" />
           </span>
-          <span className="brand-word">{SITE.name}</span>
         </a>
 
         <a
@@ -73,7 +97,7 @@ export function Header({ links = NAV_LINKS, homeHref = '#topo', whatsappMessage 
           href={getWhatsAppUrl(whatsappMessage)}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Falar no WhatsApp"
+          aria-label={isOnline ? 'Falar no WhatsApp, online agora' : 'Falar no WhatsApp'}
           onClick={() => setMenuOpen(false)}
         >
           <WhatsAppIcon />
@@ -98,25 +122,28 @@ export function Header({ links = NAV_LINKS, homeHref = '#topo', whatsappMessage 
           aria-label="Navegação principal"
           className={`site-nav${menuOpen ? ' is-open' : ''}`}
         >
-          {links.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              aria-current={current === item.href ? 'true' : undefined}
-              onClick={() => setMenuOpen(false)}
-            >
-              {item.label}
-            </a>
-          ))}
+          <div className="nav-links">
+            {links.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={current === item.href ? 'true' : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
           <a
             className="nav-cta"
             href={getWhatsAppUrl(whatsappMessage)}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={isOnline ? 'Falar no WhatsApp, online agora' : 'Falar no WhatsApp'}
             onClick={() => setMenuOpen(false)}
           >
             <WhatsAppIcon />
-            WhatsApp
+            <span>{isOnline ? 'Online agora' : 'WhatsApp'}</span>
           </a>
         </nav>
       </div>

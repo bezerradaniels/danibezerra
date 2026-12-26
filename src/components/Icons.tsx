@@ -22,7 +22,7 @@ export function WhatsAppIcon({ className = 'btn-icon' }: { className?: string })
   return (
     <svg className={className} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <path
-        fill="#25d366"
+        fill="currentColor"
         d={WHATSAPP_PATH}
       />
     </svg>

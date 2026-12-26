@@ -1,5 +1,5 @@
-import { COMPANY_LINKS, NAV_LINKS, SITE, getWhatsAppUrl } from '../data/home';
-import { BrandSymbol } from './Icons';
+import { COMPANY_LINKS, SITE, getWhatsAppUrl } from '../data/home';
+import { HOME_NAV_LINKS } from './Header';
 
 interface FooterProps {
   links?: readonly { label: string; href: string }[];
@@ -7,17 +7,21 @@ interface FooterProps {
   whatsappMessage?: string;
 }
 
-export function Footer({ links = NAV_LINKS, homeHref = '#topo', whatsappMessage }: FooterProps) {
+export function Footer({
+  links = HOME_NAV_LINKS,
+  homeHref = '#topo',
+  whatsappMessage,
+}: FooterProps) {
   return (
     <footer className="site-footer">
       <div className="footer-in">
         <div className="footer-grid">
           <div className="footer-brand">
             <a className="brand-link" href={homeHref} aria-label={`${SITE.name}, voltar ao topo`}>
-              <span className="brand-badge">
-                <BrandSymbol width={22} height={22} />
+              <span className="brand-word">
+                Dani Bezerra
+                <span className="brand-dot" aria-hidden="true" />
               </span>
-              <span className="brand-word">{SITE.name}</span>
             </a>
             <p>
               Especialista em tráfego pago e Google Ads. Campanhas mensuradas, páginas de

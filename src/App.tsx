@@ -5,7 +5,6 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { LineIcon, WhatsAppIcon } from './components/Icons';
 import { MotionToggle } from './components/MotionToggle';
-import { ServiceStage } from './components/ServiceStage';
 import { isOnlineHours } from './onlineHours';
 import { useHydrated } from './useHydrated';
 import { useMediaQuery } from './useMediaQuery';
@@ -74,15 +73,15 @@ function ProblemVisual({ visual }: { visual: 'dark-funnel' | 'wasted-clicks' | '
             implante dentário preço
           </li>
           <li className="scene-query--bad">
-            <span style={{ color: '#f0629a' }}>×</span>
+            <span style={{ color: '#f28b82' }}>×</span>
             curso de implante
           </li>
           <li className="scene-query--bad">
-            <span style={{ color: '#f0629a' }}>×</span>
+            <span style={{ color: '#f28b82' }}>×</span>
             vaga de dentista
           </li>
           <li className="scene-query--bad">
-            <span style={{ color: '#f0629a' }}>×</span>
+            <span style={{ color: '#f28b82' }}>×</span>
             implante grátis
           </li>
         </ul>
@@ -109,6 +108,93 @@ function ProblemVisual({ visual }: { visual: 'dark-funnel' | 'wasted-clicks' | '
   );
 }
 
+function ServiceIcon({ variant }: { variant: 'ads' | 'web' | 'data' }) {
+  if (variant === 'ads') {
+    return (
+      <svg
+        viewBox="0 0 28 28"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <circle className="svc-anim-pulse" cx="14" cy="14" r="10.5" />
+        <circle cx="14" cy="14" r="6.5" />
+        <circle cx="14" cy="14" r="2.25" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+
+  if (variant === 'web') {
+    return (
+      <svg
+        viewBox="0 0 28 28"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <rect x="3" y="4.5" width="22" height="19" rx="3" />
+        <line x1="3" y1="10" x2="25" y2="10" />
+        <circle cx="6.5" cy="7.25" r="0.85" fill="currentColor" stroke="none" />
+        <circle cx="9.5" cy="7.25" r="0.85" fill="currentColor" stroke="none" />
+        <g className="svc-anim-slide">
+          <rect x="6.5" y="13.5" width="8.5" height="6.5" rx="1.25" />
+          <line x1="18" y1="15" x2="21.5" y2="15" />
+          <line x1="18" y1="18.5" x2="20.5" y2="18.5" />
+        </g>
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      viewBox="0 0 28 28"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <line x1="4" y1="23" x2="24" y2="23" />
+      <rect
+        className="svc-anim-bar-1"
+        x="6"
+        y="15"
+        width="3.5"
+        height="8"
+        rx="1"
+        fill="currentColor"
+        stroke="none"
+      />
+      <rect
+        className="svc-anim-bar-2"
+        x="12.25"
+        y="11"
+        width="3.5"
+        height="12"
+        rx="1"
+        fill="currentColor"
+        stroke="none"
+      />
+      <rect
+        className="svc-anim-bar-3"
+        x="18.5"
+        y="7"
+        width="3.5"
+        height="16"
+        rx="1"
+        fill="currentColor"
+        stroke="none"
+      />
+      <path d="M6 10.5L12 6.5L16.5 8.5L22.5 4" />
+      <path d="M19.5 4H22.5V7" />
+    </svg>
+  );
+}
+
 const CLIENT_GROUPS = [
   CLIENTS.slice(0, 4),
   CLIENTS.slice(4, 8),
@@ -119,9 +205,18 @@ const CLIENT_GROUPS = [
 // No desktop: duas fileiras de 7 que se revezam com o mesmo fade.
 const CLIENT_ROWS = [CLIENTS.slice(0, 7), CLIENTS.slice(7)];
 
+const HERO_WORDS = [
+  { text: 'mais clientes', colorClass: 'hero-word--blue' },
+  { text: 'mais vendas', colorClass: 'hero-word--green' },
+  { text: 'mais contatos', colorClass: 'hero-word--red' },
+  { text: 'mais visibilidade', colorClass: 'hero-word--yellow' },
+] as const;
+
 export function App() {
+  const [heroWordIdx, setHeroWordIdx] = useState(0);
   const [selectedService, setSelectedService] = useState<string | undefined>(undefined);
   const [lightboxItem, setLightboxItem] = useState<PortfolioItem | null>(null);
+  const [openFaqs, setOpenFaqs] = useState<boolean[]>(() => FAQS.map((_, idx) => idx === 0));
   // Depende da hora da visita, então o HTML do build sai sempre sem o selo.
   const [isOnline, setIsOnline] = useState(false);
   const hydrated = useHydrated();
@@ -148,6 +243,16 @@ export function App() {
   }, [clientsInRows]);
 
   useEffect(() => {
+    if (motion !== 'on') return;
+    if (document.documentElement.dataset.motion === 'off') return;
+    const timer = window.setInterval(() => {
+      if (document.documentElement.dataset.motion === 'off') return;
+      setHeroWordIdx((prev) => (prev + 1) % HERO_WORDS.length);
+    }, 2600);
+    return () => window.clearInterval(timer);
+  }, [motion]);
+
+  useEffect(() => {
     if (motion !== 'on' || !clientsVisible) return;
     const total = clientsInRows ? CLIENT_ROWS.length : CLIENT_GROUPS.length;
     const timer = window.setInterval(() => {
@@ -169,6 +274,12 @@ export function App() {
     }
   }, [lightboxItem]);
 
+  const activeWord = HERO_WORDS[heroWordIdx] ?? HERO_WORDS[0];
+  const allFaqsOpen = openFaqs.every(Boolean);
+  const toggleAllFaqs = () => {
+    setOpenFaqs(FAQS.map(() => !allFaqsOpen));
+  };
+
   const structuredData = buildStructuredData();
 
   return (
@@ -189,53 +300,52 @@ export function App() {
       )}
 
       <main id="conteudo">
-        {/* Hero full-bleed com foto de background */}
+        {/* Hero monumental centralizado com palco amplo abaixo */}
         <section className="hero" id="topo" aria-label="Apresentação">
-          <picture>
-            {/* No celular o hero mostra só o centro da foto: um recorte com metade do peso. */}
-            <source media="(max-width: 480px)" srcSet="/assets/hero-bg-mobile.webp" />
-            <img
-              className="hero-bg"
-              src="/assets/hero-bg.webp"
-              alt="Daniel Bezerra tomando café enquanto trabalha no notebook em um ambiente moderno"
-              fetchPriority="high"
-              decoding="async"
-            />
-          </picture>
-          <div className="hero-inner">
+          <div className="wrap hero-inner">
             <div className="hero-copy">
               <h1>
                 Tráfego pago para você conquistar{' '}
-                <span className="grad-brand">mais clientes</span>
+                <span className="hero-rotator" aria-live="polite">
+                  <span key={activeWord.text} className={`hero-word ${activeWord.colorClass}`}>
+                    {activeWord.text}
+                  </span>
+                </span>
               </h1>
               <p className="hero-sub">
-                Gestão de Google Ads e Meta Ads com mensuração real no GA4 para empresas de
-                serviços, clínicas e negócios locais gerarem leads todos os dias.
+                Gestão de Google Ads e Meta Ads com mensuração real no GA4 para sua empresa gerar
+                leads todos os dias.
               </p>
               <div className="hero-actions">
                 <a
-                  className="btn"
+                  className="btn btn--primary"
                   href={getWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={isOnline ? 'Falar no WhatsApp — Estou online agora' : 'Falar no WhatsApp'}
+                  aria-label={isOnline ? 'Falar no WhatsApp, online agora' : 'Falar no WhatsApp'}
                 >
                   <span className="btn-in">
                     <WhatsAppIcon className="btn-icon" />
-                    {isOnline ? (
-                      <span className="btn-flip" aria-hidden="true">
-                        <span className="btn-flip-item">Falar no WhatsApp</span>
-                        <span className="btn-flip-item">Estou online agora</span>
-                      </span>
-                    ) : (
-                      <span>Falar no WhatsApp</span>
-                    )}
+                    <span>Falar no WhatsApp</span>
                     <span className="btn-arrow" aria-hidden="true">
                       →
                     </span>
                   </span>
                 </a>
               </div>
+            </div>
+
+            <div className="hero-stage">
+              <picture>
+                <source media="(max-width: 480px)" srcSet="/assets/hero-bg-mobile.webp" />
+                <img
+                  className="hero-portrait"
+                  src="/assets/hero-bg.webp"
+                  alt="Daniel Bezerra tomando café enquanto trabalha no notebook em um ambiente moderno"
+                  fetchPriority="high"
+                  decoding="async"
+                />
+              </picture>
             </div>
           </div>
         </section>
@@ -290,9 +400,9 @@ export function App() {
         </section>
 
         {/* Serviços */}
-        <section className="section" id="servicos" aria-labelledby="servicos-title">
+        <section id="servicos" className="section section--slate" aria-labelledby="servicos-title">
           <div className="wrap stack-lg">
-            <div className="head">
+            <div className="head head--center">
               <h2 id="servicos-title" className="h2">
                 Tráfego pago no centro, com{' '}
                 <span className="grad-text">páginas e dados</span> no mesmo sistema
@@ -303,33 +413,27 @@ export function App() {
               </p>
             </div>
 
-            <div className="grid-3">
+            <div className="services-grid">
               {SERVICES.map((service) => (
-                <article className="card-g" key={service.key}>
-                  <div className="card-g-in">
-                    <ServiceStage variant={service.key} />
-                    <div className="service-copy">
-                      <h3 className="h3">{service.name}</h3>
-                      <p className="body-copy">{service.description}</p>
-                    </div>
-                    <ul className="bullets">
-                      {service.bullets.map((bullet) => (
-                        <li key={bullet.text}>
-                          <span className="bullet-icon" aria-hidden="true">
-                            <LineIcon name={bullet.icon} />
-                          </span>
-                          <span>{bullet.text}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <a
-                      className="card-link"
-                      href="#contato"
-                      onClick={() => setSelectedService(service.serviceValue)}
-                    >
-                      {service.ctaLabel} →
-                    </a>
+                <article key={service.key} className="service-card">
+                  <div className="service-icon" aria-hidden="true">
+                    <ServiceIcon variant={service.key} />
                   </div>
+                  <h3 className="service-card-title">{service.name}</h3>
+                  <p className="service-card-desc">{service.description}</p>
+                  <ul className="service-points">
+                    {service.bullets.map((bullet) => (
+                      <li key={bullet.text}>{bullet.text}</li>
+                    ))}
+                  </ul>
+                  <a
+                    href="#contato"
+                    className="service-link"
+                    onClick={() => setSelectedService(service.serviceValue)}
+                  >
+                    Solicitar este serviço
+                    <span aria-hidden="true">→</span>
+                  </a>
                 </article>
               ))}
             </div>
@@ -340,7 +444,7 @@ export function App() {
         <section className="section section--night" aria-labelledby="problema-title">
           <div className="wrap problems-layout">
             <div className="problems-sticky">
-              <h2 id="problema-title" className="h2">
+              <h2 id="problema-title" className="h2 h2--feature">
                 Três erros fazem empresas{' '}
                 <span className="grad-brand">queimarem verba</span> em anúncios
               </h2>
@@ -348,7 +452,7 @@ export function App() {
                 Nenhum deles é culpa da plataforma. É falta de estrutura, mensuração e página
                 preparada para converter.
               </p>
-              <a className="btn" href="#contato">
+              <a className="btn btn--primary" href="#contato">
                 <span className="btn-in">
                   Auditar minhas campanhas
                   <span className="btn-arrow" aria-hidden="true">
@@ -376,7 +480,7 @@ export function App() {
         <section className="section section--soft" id="metodo" aria-labelledby="metodo-title">
           <div className="wrap stack-lg">
             <div className="head">
-              <h2 id="metodo-title" className="h2">
+              <h2 id="metodo-title" className="h2 h2--feature">
                 Seis etapas, <span className="grad-text">nenhuma surpresa</span> no caminho
               </h2>
               <p className="body-copy">
@@ -386,12 +490,14 @@ export function App() {
             </div>
 
             <ol className="steps">
-              {METHOD_STEPS.map((step) => (
+              {METHOD_STEPS.map((step, idx) => (
                 <li key={step.title}>
                   <div className="step-bar-track" aria-hidden="true">
                     <span className="step-bar" style={{ width: `${step.progress}%` }} />
                   </div>
-                  <h3 className="h3">{step.title}</h3>
+                  <h3 className="h3">
+                    {idx + 1}. {step.title}
+                  </h3>
                   <p className="body-copy">{step.description}</p>
                 </li>
               ))}
@@ -399,7 +505,7 @@ export function App() {
 
             <div className="method-foot">
               <a
-                className="btn"
+                className="btn btn--primary"
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -417,7 +523,7 @@ export function App() {
         <section className="section section--night" id="portfolio" aria-labelledby="portfolio-title">
           <div className="wrap stack-lg">
             <div className="head head--center">
-              <h2 id="portfolio-title" className="h2">
+              <h2 id="portfolio-title" className="h2 h2--feature">
                 Sites que criei, em <span className="grad-brand">segmentos diferentes</span>
               </h2>
               <p className="body-copy body-copy--night">
@@ -480,7 +586,7 @@ export function App() {
           <div className="wrap stack-lg">
             <div className="about-grid">
               <div className="about-media">
-                <h2 id="sobre-title" className="h2">
+                <h2 id="sobre-title" className="h2 h2--feature">
                   Prazer, eu sou o <span className="grad-text">Daniel Bezerra</span>
                 </h2>
                 <figure className="about-portrait">
@@ -528,7 +634,7 @@ export function App() {
                   </li>
                 </ul>
                 <div>
-                  <a className="btn" href="#contato">
+                  <a className="btn btn--primary" href="#contato">
                     <span className="btn-in">
                       Conversar sobre o meu projeto
                       <span className="btn-arrow" aria-hidden="true">
@@ -542,11 +648,14 @@ export function App() {
 
             <div className="career-block">
               <h3 className="h3">Trajetória profissional</h3>
-              <ol className="career-list">
-                {CAREER.map((item) => (
-                  <li key={item.company}>
+              <ol className="career-timeline">
+                {CAREER.map((item, index) => (
+                  <li
+                    key={item.period}
+                    className={index === 0 ? 'career-row is-current' : 'career-row'}
+                  >
                     <span className="career-period">{item.period}</span>
-                    <span className="career-company">{item.company}</span>
+                    <strong className="career-company">{item.company}</strong>
                   </li>
                 ))}
               </ol>
@@ -584,18 +693,18 @@ export function App() {
         </section>
 
         {/* Preço */}
-        <section className="section section--night" id="preco" aria-labelledby="preco-title">
+        <section className="section" id="preco" aria-labelledby="preco-title">
           <div className="wrap price-grid">
-            <div className="price-offer">
-              <h2 id="preco-title" className="h2">
+            <div className="price-offer price-card--featured">
+              <h2 id="preco-title" className="h2 h2--feature">
                 Google Ads e Meta Ads a partir de{' '}
                 <span className="grad-brand">R$&nbsp;400 por mês</span>
               </h2>
-              <p className="body-copy body-copy--night">
+              <p className="body-copy">
                 É o valor nos 6 primeiros meses, com 50% de desconto. Do 7º mês em diante, a partir
                 de R$&nbsp;800 por mês, com as duas plataformas juntas.
               </p>
-              <a className="btn" href="#contato">
+              <a className="btn btn--primary" href="#contato">
                 <span className="btn-in">
                   Quero meu orçamento
                   <span className="btn-arrow" aria-hidden="true">
@@ -624,21 +733,37 @@ export function App() {
         </section>
 
         {/* FAQ */}
-        <section className="section" id="faq" aria-labelledby="faq-title">
+        <section className="section section--soft" id="faq" aria-labelledby="faq-title">
           <div className="wrap faq-grid">
-            <div className="head">
-              <h2 id="faq-title" className="h2">
+            <div className="head faq-head">
+              <h2 id="faq-title" className="h2 h2--feature">
                 As perguntas <span className="grad-text">antes de fechar</span>
               </h2>
               <p className="body-copy">
                 Investimento na gestão, verba mínima recomendada, página de destino e autonomia
                 total nas suas contas de anúncio.
               </p>
+              <button
+                type="button"
+                className="faq-toggle-all"
+                onClick={toggleAllFaqs}
+                aria-expanded={allFaqsOpen}
+              >
+                {allFaqsOpen ? 'Fechar tudo' : 'Abrir tudo'}
+              </button>
             </div>
 
             <div className="faq">
               {FAQS.map((item, idx) => (
-                <details className="faq-item" name="faq" key={item.question} open={idx === 0}>
+                <details
+                  className="faq-item"
+                  key={item.question}
+                  open={openFaqs[idx]}
+                  onToggle={(event) => {
+                    const isOpen = event.currentTarget.open;
+                    setOpenFaqs((prev) => prev.map((val, i) => (i === idx ? isOpen : val)));
+                  }}
+                >
                   <summary>
                     <span>{item.question}</span>
                     <i className="faq-icon" aria-hidden="true" />
@@ -651,10 +776,10 @@ export function App() {
         </section>
 
         {/* Contato */}
-        <section className="section section--soft" id="contato" aria-labelledby="contato-title">
+        <section className="section" id="contato" aria-labelledby="contato-title">
           <div className="wrap contact-grid">
             <div className="stack-md">
-              <h2 id="contato-title" className="h2">
+              <h2 id="contato-title" className="h2 h2--feature">
                 Vamos colocar seus anúncios para <span className="grad-text">gerar clientes</span>
               </h2>
               <p className="body-copy">

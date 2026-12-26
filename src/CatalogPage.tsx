@@ -68,6 +68,9 @@ export function CatalogPage() {
   const [promo, setPromo] = useState(PROMO_AT_BUILD);
   // Quem deu nome à loja na demonstração é recebido com ele no contato.
   const [storeName, setStoreName] = useState('');
+  const [openQuestions, setOpenQuestions] = useState<Set<string>>(() =>
+    CATALOG_FAQS[0] ? new Set([CATALOG_FAQS[0].question]) : new Set(),
+  );
   useOffscreenPause();
 
   useEffect(() => {
@@ -77,6 +80,7 @@ export function CatalogPage() {
 
   const whatsapp = getWhatsAppUrl(promo ? CATALOG_PROMO_MESSAGE : CATALOG_MESSAGE);
   const faqs = CATALOG_FAQS.filter((item) => promo || !item.promoOnly);
+  const allFaqsOpen = faqs.length > 0 && faqs.every((item) => openQuestions.has(item.question));
 
   return (
     <>
@@ -99,9 +103,8 @@ export function CatalogPage() {
                 Catálogo de produtos que vende pelo <span className="grad-brand">WhatsApp</span>
               </h1>
               <p className="hero-sub">
-                Tão eficiente quanto uma loja virtual para mostrar e divulgar seus produtos, e bem
-                mais simples de gerenciar. Sem checkout, a página de pagamento online: o pedido chega
-                no seu WhatsApp e você fecha a venda.
+                Mostre seus produtos como em uma loja virtual, sem checkout. O pedido chega no seu
+                WhatsApp e você fecha a venda.
               </p>
               <div className="hero-actions">
                 <a className="btn" href={whatsapp} target="_blank" rel="noopener noreferrer">
@@ -112,9 +115,6 @@ export function CatalogPage() {
                       →
                     </span>
                   </span>
-                </a>
-                <a className="cat-demo-link" href={CATALOG_DEMO_URL}>
-                  Abrir um catálogo de exemplo
                 </a>
               </div>
               <p className="cat-hero-price">
@@ -130,7 +130,9 @@ export function CatalogPage() {
               </p>
             </div>
             <div className="cat-stage-wrap">
-              <CatalogStage />
+              <div className="cat-stage-frame">
+                <CatalogStage />
+              </div>
               {hydrated && motion !== 'reduced' && (
                 <MotionToggle paused={motion === 'paused'} onToggle={togglePaused} />
               )}
@@ -187,6 +189,12 @@ export function CatalogPage() {
                   </li>
                 ))}
               </ul>
+            </div>
+
+            <div>
+              <a className="cat-demo-link" href={CATALOG_DEMO_URL}>
+                Abrir um catálogo de exemplo
+              </a>
             </div>
           </div>
         </section>
@@ -251,9 +259,9 @@ export function CatalogPage() {
           </div>
         </section>
 
-        <section className="section section--night" id="preco" aria-labelledby="preco-title">
+        <section className="section" id="preco" aria-labelledby="preco-title">
           <div className="wrap price-grid">
-            <div className="price-offer">
+            <div className="price-offer price-card price-card--featured">
               <h2 id="preco-title" className="h2">
                 {promo ? (
                   <>
@@ -267,7 +275,7 @@ export function CatalogPage() {
                   </>
                 )}
               </h2>
-              <p className="body-copy body-copy--night">
+              <p className="body-copy">
                 {promo
                   ? 'Valor promocional para quem chamar no WhatsApp ou enviar o formulário até 31 de dezembro de 2026.'
                   : 'Valor com 20% de desconto no pagamento à vista.'}
@@ -283,7 +291,7 @@ export function CatalogPage() {
               </a>
             </div>
 
-            <div className="price-scope">
+            <div className="price-scope price-card">
               <h3 className="h3">{promo ? 'A partir de 1º de janeiro' : 'Formas de pagamento'}</h3>
               <dl className="cat-prices">
                 <div>
@@ -303,7 +311,7 @@ export function CatalogPage() {
           </div>
         </section>
 
-        <section className="section" aria-labelledby="depois-title">
+        <section className="section section--soft" aria-labelledby="depois-title">
           <div className="wrap stack-lg">
             <div className="head">
               <h2 id="depois-title" className="h2">
@@ -324,17 +332,43 @@ export function CatalogPage() {
           </div>
         </section>
 
-        <section className="section section--soft" id="duvidas" aria-labelledby="duvidas-title">
+        <section className="section" id="duvidas" aria-labelledby="duvidas-title">
           <div className="wrap faq-grid">
-            <div className="head">
+            <div className="head faq-head">
               <h2 id="duvidas-title" className="h2">
                 Dúvidas sobre o catálogo
               </h2>
+              <button
+                type="button"
+                className="faq-toggle-all"
+                aria-expanded={allFaqsOpen}
+                onClick={() =>
+                  setOpenQuestions(
+                    allFaqsOpen ? new Set() : new Set(faqs.map((item) => item.question)),
+                  )
+                }
+              >
+                {allFaqsOpen ? 'Fechar tudo' : 'Abrir tudo'}
+              </button>
             </div>
             <div className="faq">
-              {faqs.map((item, idx) => (
-                <details className="faq-item" name="faq" key={item.question} open={idx === 0}>
-                  <summary>
+              {faqs.map((item) => (
+                <details
+                  className="faq-item"
+                  key={item.question}
+                  open={openQuestions.has(item.question)}
+                >
+                  <summary
+                    onClick={(event) => {
+                      event.preventDefault();
+                      setOpenQuestions((prev) => {
+                        const next = new Set(prev);
+                        if (next.has(item.question)) next.delete(item.question);
+                        else next.add(item.question);
+                        return next;
+                      });
+                    }}
+                  >
                     <span>{item.question}</span>
                     <i className="faq-icon" aria-hidden="true" />
                   </summary>
@@ -345,7 +379,7 @@ export function CatalogPage() {
           </div>
         </section>
 
-        <section className="section" id="contato" aria-labelledby="contato-title">
+        <section className="section section--soft" id="contato" aria-labelledby="contato-title">
           <div className="wrap contact-grid">
             <div className="stack-md">
               <h2 id="contato-title" className="h2">
