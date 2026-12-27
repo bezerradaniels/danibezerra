@@ -107,7 +107,7 @@ export function CatalogPage() {
                 WhatsApp e você fecha a venda.
               </p>
               <div className="hero-actions">
-                <a className="btn" href={whatsapp} target="_blank" rel="noopener noreferrer">
+                <a className="btn" data-cta="whatsapp_catalogo_hero" href={whatsapp} target="_blank" rel="noopener noreferrer">
                   <span className="btn-in">
                     <WhatsAppIcon />
                     Quero meu catálogo
@@ -283,7 +283,7 @@ export function CatalogPage() {
               <p className="cat-price-kind">
                 Pagamento único pela criação. Domínio e hospedagem à parte.
               </p>
-              <a className="btn" href={whatsapp} target="_blank" rel="noopener noreferrer">
+              <a className="btn" data-cta="whatsapp_catalogo_preco" href={whatsapp} target="_blank" rel="noopener noreferrer">
                 <span className="btn-in">
                   <WhatsAppIcon />
                   {promo ? 'Garantir o valor promocional' : 'Quero meu catálogo'}
@@ -391,7 +391,7 @@ export function CatalogPage() {
                 Preencha os dados ou chame direto no WhatsApp. Eu respondo pessoalmente em até 1 dia
                 útil.
               </p>
-              <a className="btn" href={whatsapp} target="_blank" rel="noopener noreferrer">
+              <a className="btn" data-cta="whatsapp_catalogo_contato" href={whatsapp} target="_blank" rel="noopener noreferrer">
                 <span className="btn-in">
                   <WhatsAppIcon />
                   Conversar no WhatsApp

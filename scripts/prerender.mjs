@@ -5,7 +5,7 @@ import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const file = new URL('../dist/index.html', import.meta.url);
 const ssrDir = new URL('../dist-ssr/', import.meta.url);
-const { render, renderCatalog, renderDemo, buildMarkdown, buildAgentData } = await import(new URL('entry-server.js', ssrDir));
+const { render, renderCatalog, renderDemo, renderLp, buildMarkdown, buildAgentData } = await import(new URL('entry-server.js', ssrDir));
 
 // O React antepõe preloads das imagens; o hero já tem o seu no <head>.
 const html = render().replace(/^(?:<link[^>]*\/>)+/, '');
@@ -29,6 +29,14 @@ const demoFile = new URL('../dist/catalogo/demonstracao/index.html', import.meta
 const demoTemplate = readFileSync(demoFile, 'utf8');
 if (!demoTemplate.includes(empty)) throw new Error(`${empty} não encontrado em dist/catalogo/demonstracao/index.html`);
 writeFileSync(demoFile, demoTemplate.replace(empty, () => `<div id="root">${renderDemo()}</div>`));
+
+// Landing page de campanha (/lp/).
+const lpFile = new URL('../dist/lp/index.html', import.meta.url);
+const lpHtml = renderLp().replace(/^(?:<link[^>]*\/>)+/, '');
+const lpTemplate = readFileSync(lpFile, 'utf8');
+if (!lpTemplate.includes(empty)) throw new Error(`${empty} não encontrado em dist/lp/index.html`);
+if (!lpHtml.includes('wa.me')) throw new Error('O HTML da landing page está incompleto');
+writeFileSync(lpFile, lpTemplate.replace(empty, () => `<div id="root">${lpHtml}</div>`));
 
 // Versão em Markdown, servida a quem pede Accept: text/markdown (ver dist/.htaccess),
 // e os dados que o servidor MCP (api/mcp.php) responde.

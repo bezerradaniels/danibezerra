@@ -94,6 +94,7 @@ export function Header({
 
         <a
           className="header-wa"
+          data-cta="whatsapp_topo"
           href={getWhatsAppUrl(whatsappMessage)}
           target="_blank"
           rel="noopener noreferrer"
@@ -136,6 +137,7 @@ export function Header({
           </div>
           <a
             className="nav-cta"
+            data-cta="whatsapp_menu"
             href={getWhatsAppUrl(whatsappMessage)}
             target="_blank"
             rel="noopener noreferrer"

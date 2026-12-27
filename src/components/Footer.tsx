@@ -40,7 +40,7 @@ export function Footer({
 
           <div className="footer-col">
             <h3>Contato</h3>
-            <a href={getWhatsAppUrl(whatsappMessage)} target="_blank" rel="noopener noreferrer">
+            <a data-cta="whatsapp_rodape" href={getWhatsAppUrl(whatsappMessage)} target="_blank" rel="noopener noreferrer">
               <span className="footer-link">WhatsApp · {SITE.whatsappDisplay}</span>
             </a>
             <a href={`mailto:${SITE.email}`}>

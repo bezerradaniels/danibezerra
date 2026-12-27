@@ -305,6 +305,7 @@ export function ContactForm({
           </p>
           <a
             className="btn"
+            data-cta="whatsapp_form_sucesso"
             href={getWhatsAppUrl(waText)}
             target="_blank"
             rel="noopener noreferrer"
@@ -510,6 +511,7 @@ export function ContactForm({
           <div className="form-error" role="alert">
             <p>{submitError}</p>
             <a
+              data-cta="whatsapp_form_erro"
               href={getWhatsAppUrl(
                 `Olá, Daniel! Sou ${nome.trim()} e tentei enviar o ${requestName} pelo site (${servicos.join(', ')}).`,
               )}

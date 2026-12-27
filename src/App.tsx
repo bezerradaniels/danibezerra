@@ -319,6 +319,7 @@ export function App() {
               <div className="hero-actions">
                 <a
                   className="btn btn--primary"
+                  data-cta="whatsapp_hero"
                   href={getWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -506,6 +507,7 @@ export function App() {
             <div className="method-foot">
               <a
                 className="btn btn--primary"
+                data-cta="whatsapp_metodo"
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -791,6 +793,7 @@ export function App() {
                 <li>
                   <a
                     className="channel"
+                    data-cta="whatsapp_contato"
                     href={getWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"

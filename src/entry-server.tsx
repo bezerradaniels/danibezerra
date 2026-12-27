@@ -2,6 +2,7 @@ import { renderToString } from 'react-dom/server';
 import { App } from './App';
 import { CatalogPage } from './CatalogPage';
 import { DemoPage } from './DemoPage';
+import { LpPage } from './LpPage';
 
 export { buildAgentData, buildMarkdown } from './agent';
 
@@ -15,4 +16,8 @@ export function renderCatalog(): string {
 
 export function renderDemo(): string {
   return renderToString(<DemoPage />);
+}
+
+export function renderLp(): string {
+  return renderToString(<LpPage />);
 }

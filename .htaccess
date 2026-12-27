@@ -29,6 +29,7 @@
     RewriteRule ^(?:index\.html)?$ dist/index.html [L]
     RewriteRule ^catalogo/(?:index\.html)?$ dist/catalogo/index.html [L]
     RewriteRule ^catalogo/demonstracao/(?:index\.html)?$ dist/catalogo/demonstracao/index.html [L]
+    RewriteRule ^lp/(?:index\.html)?$ dist/lp/index.html [L]
     RewriteRule ^assets/(.+)$ dist/assets/$1 [L]
 </IfModule>
 
