@@ -14,7 +14,7 @@ export default defineConfig({
         main: 'index.html',
         catalogo: 'catalogo/index.html',
         demonstracao: 'catalogo/demonstracao/index.html',
-        lp: 'lp/index.html',
+        lp: 'gestao-de-trafego-pago/index.html',
       },
     },
   },

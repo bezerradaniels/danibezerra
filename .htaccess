@@ -6,6 +6,8 @@
     RewriteEngine On
     # A página antiga de catálogo tem substituta própria (a query segue junto).
     RewriteRule ^criacao-de-catalogo-de-produtos(/(index\.html)?)?$ /catalogo/ [R=301,L]
+    # Primeiro endereço da landing page de campanha (gclid e utm seguem junto).
+    RewriteRule ^lp(/(index\.html)?)?$ /gestao-de-trafego-pago/ [R=301,L]
     # Páginas do site antigo. Com query (gclid, utm), ela precisa vir antes do # da âncora.
     RewriteCond %{QUERY_STRING} .
     RewriteRule ^(google-ads|meta-ads|trafego-pago|anuncios-no-instagram|seo|configuracao-google-analytics|criacao-de-blog|criacao-de-sites|criacao-de-sites-para-clinicas|criacao-de-sites-em-bom-jesus-da-lapa)(/(index\.html)?)?$ /?%{QUERY_STRING}#servicos [R=301,NE,L]
@@ -29,7 +31,7 @@
     RewriteRule ^(?:index\.html)?$ dist/index.html [L]
     RewriteRule ^catalogo/(?:index\.html)?$ dist/catalogo/index.html [L]
     RewriteRule ^catalogo/demonstracao/(?:index\.html)?$ dist/catalogo/demonstracao/index.html [L]
-    RewriteRule ^lp/(?:index\.html)?$ dist/lp/index.html [L]
+    RewriteRule ^gestao-de-trafego-pago/(?:index\.html)?$ dist/gestao-de-trafego-pago/index.html [L]
     RewriteRule ^assets/(.+)$ dist/assets/$1 [L]
 </IfModule>
 

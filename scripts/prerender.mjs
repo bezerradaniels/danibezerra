@@ -30,11 +30,11 @@ const demoTemplate = readFileSync(demoFile, 'utf8');
 if (!demoTemplate.includes(empty)) throw new Error(`${empty} não encontrado em dist/catalogo/demonstracao/index.html`);
 writeFileSync(demoFile, demoTemplate.replace(empty, () => `<div id="root">${renderDemo()}</div>`));
 
-// Landing page de campanha (/lp/).
-const lpFile = new URL('../dist/lp/index.html', import.meta.url);
+// Landing page de campanha (/gestao-de-trafego-pago/).
+const lpFile = new URL('../dist/gestao-de-trafego-pago/index.html', import.meta.url);
 const lpHtml = renderLp().replace(/^(?:<link[^>]*\/>)+/, '');
 const lpTemplate = readFileSync(lpFile, 'utf8');
-if (!lpTemplate.includes(empty)) throw new Error(`${empty} não encontrado em dist/lp/index.html`);
+if (!lpTemplate.includes(empty)) throw new Error(`${empty} não encontrado em dist/gestao-de-trafego-pago/index.html`);
 if (!lpHtml.includes('wa.me')) throw new Error('O HTML da landing page está incompleto');
 writeFileSync(lpFile, lpTemplate.replace(empty, () => `<div id="root">${lpHtml}</div>`));
 

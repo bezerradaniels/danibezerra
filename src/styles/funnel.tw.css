@@ -1,0 +1,37 @@
+/* Fonte de funnel.css. O site não usa Tailwind: só as classes do FunnelMotionHero são
+   geradas, dentro de .funnel, com as cores do site. Se mudar classes no componente, rode:
+   npx -p tailwindcss@4 -p @tailwindcss/cli@4 tailwindcss -i src/styles/funnel.tw.css -o src/styles/funnel.css */
+@import "tailwindcss/theme.css";
+@source "../components/FunnelMotionHero.tsx";
+
+@theme {
+  --color-blue-50: #e8f0fe;
+  --color-blue-500: #1a73e8;
+  --color-blue-600: #1a73e8;
+  --color-blue-700: #174ea6;
+  --color-emerald-50: #e6f4ea;
+  --color-emerald-600: #188038;
+  --color-emerald-700: #137333;
+  --color-slate-50: #f8f9fa;
+  --color-slate-100: #f1f3f4;
+  --color-slate-200: #dadce0;
+  --color-slate-500: #5f6368;
+  --color-slate-600: #3c4043;
+  --color-slate-900: #202124;
+}
+
+.funnel {
+  *,
+  ::before,
+  ::after {
+    border: 0 solid;
+  }
+
+  button {
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  @tailwind utilities;
+}
