@@ -7,6 +7,8 @@
   /* Ritmo: folga entre assuntos e folga entre o título e o que ele apresenta. */
   --lp-section: clamp(64px, 7vw, 104px);
   --lp-head: clamp(24px, 2.8vw, 40px);
+  /* Slate 50: fundo da primeira dobra, da animação até a oferta. */
+  --lp-hero-bg: #f8fafc;
   position: relative;
   min-height: 100dvh;
   background: var(--bg);
@@ -15,7 +17,11 @@
   flex-direction: column;
 }
 
+/* Fixo no topo: o botão do WhatsApp acompanha a página inteira. */
 .lp-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   width: 100%;
   flex-shrink: 0;
   padding-block: 16px;
@@ -66,8 +72,8 @@
 }
 
 .lp-wa-btn--lg {
-  height: 60px;
-  padding: 0 32px;
+  height: 52px;
+  padding: 0 28px;
   font-size: var(--text-body);
 }
 
@@ -128,7 +134,12 @@
   outline-color: #ffffff;
 }
 
-/* A faixa azul termina atrás da animação, que avança sobre o branco. */
+/* Animação em cima e texto embaixo; a partir de 960px, texto à esquerda e animação à direita. */
+.lp-hero {
+  background: var(--lp-hero-bg);
+}
+
+/* A faixa azul termina atrás da animação, que avança sobre o slate. */
 .lp-stage {
   position: relative;
   display: grid;
@@ -143,7 +154,7 @@
   background: var(--blue);
 }
 
-/* A largura segue a altura da tela, para título e botão caberem na primeira dobra. */
+/* Empilhada, a largura segue a altura da tela, para o botão caber na primeira dobra. */
 .lp-funnel {
   position: relative;
   width: min(100%, clamp(480px, 80dvh, 1040px));
@@ -234,23 +245,49 @@
 
 .lp-pitch {
   display: grid;
-  grid-template-columns: var(--lp-columns);
-  align-items: start;
-  gap: 24px var(--lp-gap);
-  width: 100%;
-  max-width: 1440px;
-  margin-inline: auto;
-  padding: 20px var(--lp-pad) 40px;
+  gap: 16px;
+  padding: 16px var(--lp-pad) 40px;
 }
 
-/* Título à esquerda, ação a partir da 8ª coluna: vale para o topo, o preço e o rodapé. */
-.lp-pitch > :first-child,
+@media (min-width: 960px) {
+  .lp-hero {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(24px, 4vw, 64px);
+    max-width: 1440px;
+    margin-inline: auto;
+    padding: clamp(40px, 5vw, 80px) var(--lp-pad);
+    box-shadow: 0 0 0 100vmax var(--lp-hero-bg);
+    clip-path: inset(0 -100vmax);
+  }
+
+  .lp-pitch {
+    grid-area: 1 / 1;
+    gap: 24px;
+    padding: 0;
+  }
+
+  .lp-stage {
+    grid-area: 1 / 2;
+    padding: 0;
+  }
+
+  .lp-stage::before {
+    content: none;
+  }
+
+  .lp-hero .lp-funnel {
+    width: 100%;
+  }
+}
+
+/* Título à esquerda, ação a partir da 8ª coluna: vale para o preço e o rodapé. */
 .lp-close-in > :first-child,
 .lp-footer-in > :first-child {
   grid-column: 1 / span 7;
 }
 
-.lp-pitch > :nth-child(2),
 .lp-close-in > :nth-child(2),
 .lp-footer-in > :nth-child(2) {
   grid-column: 8 / -1;
@@ -263,7 +300,7 @@
 .lp-h1 {
   margin: 0;
   max-width: 8.6em;
-  font-size: clamp(44px, min(5vw, 8.4vh), 84px);
+  font-size: clamp(40px, min(4.7vw, 9vh), 72px);
   font-weight: 600;
   line-height: 0.98;
   letter-spacing: -0.04em;
@@ -305,25 +342,24 @@
 
 /* Carrossel contínuo: a trilha tem duas listas iguais e anda exatamente uma delas. */
 .lp-clients {
-  padding-block: 16px 0;
+  padding-block: clamp(28px, 3vw, 40px) 16px;
 }
 
 .lp-clients-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 24px;
   max-width: 1440px;
-  margin: 0 auto 8px;
+  margin: 0 auto 12px;
   padding-inline: var(--lp-pad);
 }
 
 .lp-clients-title {
   margin: 0;
-  font-size: var(--text-body);
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--muted);
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink);
 }
 
 .lp-marquee {
@@ -381,58 +417,25 @@ html:is([data-motion='paused'], [data-motion='reduced']) .lp-logos[aria-hidden] 
   display: none;
 }
 
-.lp-motion {
-  display: flex;
-  align-items: center;
-  position: relative;
-  flex-shrink: 0;
-  gap: 8px;
-  min-height: 44px;
-  /* O texto encosta na margem da página; a área de toque passa dela. */
-  margin-right: -16px;
-  padding: 0 16px;
-  border: 0;
-  border-radius: 1000px;
-  background: transparent;
-  color: var(--muted);
-  font-size: var(--text-sm);
-  cursor: pointer;
-  transition:
-    color 180ms var(--ease-out),
-    background-color 180ms var(--ease-out);
-}
-
-.lp-motion svg {
-  width: 18px;
-  height: 18px;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.lp-motion:hover {
-  background: var(--track);
-  color: var(--ink);
-}
-
-/* Quem pediu menos movimento no aparelho não precisa do controle. */
-@media (prefers-reduced-motion: reduce) {
-  .lp-motion {
-    display: none;
-  }
-}
-
 .lp-included {
   display: grid;
   gap: var(--lp-head);
   width: 100%;
   max-width: 1440px;
   margin-inline: auto;
-  padding: var(--lp-section) var(--lp-pad);
+  padding: clamp(40px, 5vw, 72px) var(--lp-pad);
+  /* Azul claro de ponta a ponta, entre o branco dos clientes e o cinza da apresentação. */
+  background: var(--blue-tint);
+  box-shadow: 0 0 0 100vmax var(--blue-tint);
+  clip-path: inset(0 -100vmax);
 }
 
 .lp-included .lp-h2 {
   max-width: none;
+}
+
+.lp-included-cta {
+  justify-self: center;
 }
 
 .lp-h2 {
@@ -463,14 +466,14 @@ html:is([data-motion='paused'], [data-motion='reduced']) .lp-logos[aria-hidden] 
   grid-column: span 4;
   padding: clamp(20px, 2vw, 28px);
   border-radius: 20px;
-  background: var(--soft);
+  background: #ffffff;
 }
 
 .lp-include-icon {
   flex-shrink: 0;
-  width: 72px;
-  height: 72px;
-  margin-left: -3px;
+  width: 50px;
+  height: 50px;
+  margin-left: -2px;
   color: var(--blue);
 }
 
@@ -696,31 +699,108 @@ html:is([data-motion='paused'], [data-motion='reduced']) .lp-logos[aria-hidden] 
   color: var(--ink);
 }
 
+/* Selo pequeno e nome ao lado, um por linha. */
 .lp-certs {
-  /* Os cinco selos numa linha só. */
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 88px));
-  gap: clamp(8px, 1vw, 12px);
-  margin-top: 12px;
+  justify-items: start;
+  gap: 4px;
+  margin-top: 8px;
 }
 
 .lp-certs a {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
   border-radius: 12px;
+  color: var(--ink-2);
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
 }
 
 .lp-certs img {
-  width: 100%;
-  height: auto;
+  width: 44px;
+  height: 44px;
   /* O arquivo do selo tem fundo branco. */
   mix-blend-mode: multiply;
-  transition: transform 180ms var(--ease-out);
 }
 
 @media (hover: hover) {
-  .lp-certs a:hover img {
-    transform: translateY(-2px);
+  .lp-certs a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
+}
+
+/* Título à esquerda e perguntas a partir da 6ª coluna. */
+.lp-faq {
+  display: grid;
+  grid-template-columns: var(--lp-columns);
+  align-items: start;
+  gap: var(--lp-head) var(--lp-gap);
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: var(--lp-section) var(--lp-pad);
+}
+
+.lp-faq .lp-h2 {
+  grid-column: 1 / span 4;
+}
+
+.lp-faq-list {
+  grid-column: 6 / -1;
+  border-top: 1px solid var(--line);
+}
+
+.lp-faq details {
+  border-bottom: 1px solid var(--line);
+}
+
+.lp-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding-block: 16px;
+  font-size: clamp(17px, 1.4vw, 19px);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.lp-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.lp-faq summary::after {
+  content: '';
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  margin: 0 4px 5px 0;
+  border: solid var(--blue);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.lp-faq details[open] summary::after {
+  margin-bottom: -5px;
+  transform: rotate(225deg);
+}
+
+.lp-faq details p {
+  max-width: 62ch;
+  padding-bottom: 20px;
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--ink-2);
 }
 
 /* O fechamento retoma o azul do topo. */
@@ -818,12 +898,6 @@ html:is([data-motion='paused'], [data-motion='reduced']) .lp-logos[aria-hidden] 
 }
 
 @media (max-width: 959px) {
-  .lp-pitch {
-    gap: 16px;
-    padding-top: 16px;
-  }
-
-  .lp-pitch > :nth-child(n),
   .lp-close-in > :nth-child(n),
   .lp-footer-in > :nth-child(n) {
     grid-column: 1 / -1;
@@ -835,6 +909,10 @@ html:is([data-motion='paused'], [data-motion='reduced']) .lp-logos[aria-hidden] 
 
   .lp-includes li:nth-child(n) {
     grid-column: span 6;
+  }
+
+  .lp-faq > :nth-child(n) {
+    grid-column: 1 / -1;
   }
 
   .lp-portrait {
@@ -852,35 +930,23 @@ html:is([data-motion='paused'], [data-motion='reduced']) .lp-logos[aria-hidden] 
 }
 
 @media (max-width: 639px) {
+  .lp-header {
+    padding-block: 8px;
+  }
+
   .lp-stage {
     padding-inline: 16px;
   }
 
+  /* Em telas baixas a animação encolhe, para o botão principal caber na primeira dobra. */
   .lp-funnel {
-    width: 100%;
+    width: min(100%, max(240px, 40svh));
     aspect-ratio: 3 / 2;
   }
 
   .lp-about-in > :nth-child(n) {
     grid-column: 1 / -1;
     padding-left: 0;
-  }
-
-  /* Só o ícone, na linha do título; o nome continua para o leitor de tela. */
-  .lp-motion {
-    justify-content: center;
-    width: 44px;
-    margin-right: -13px;
-    padding: 0;
-  }
-
-  .lp-motion span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
   }
 
   .lp-includes li:nth-child(n) {
@@ -891,8 +957,8 @@ html:is([data-motion='paused'], [data-motion='reduced']) .lp-logos[aria-hidden] 
   }
 
   .lp-include-icon {
-    width: 56px;
-    height: 56px;
+    width: 39px;
+    height: 39px;
   }
 
   .lp-logos img {

@@ -10,7 +10,7 @@ import {
   ReportIcon,
 } from './components/LpIncludeIcons';
 import { LpPoster } from './components/LpPoster';
-import { CERTIFICATIONS, CLIENTS, SITE, getWhatsAppUrl } from './data/home';
+import { CERTIFICATIONS, CLIENTS, FAQS, SITE, getWhatsAppUrl } from './data/home';
 import type { LpFunnelProps } from './LpFunnel';
 import { useMotion } from './useMotion';
 
@@ -53,6 +53,22 @@ const LP_INCLUDES = [
     detail: 'Você acompanha seus resultados em tempo real.',
   },
 ] as const;
+
+/** As perguntas da home, mais duas sobre o atendimento, que é o que esta página promete. */
+const LP_FAQS = [
+  ...FAQS.slice(0, 1),
+  {
+    question: 'Quem vai cuidar das minhas campanhas?',
+    answer:
+      'Eu mesmo. Planejo as campanhas, configuro as conversões, faço os ajustes e explico os números. Você fala direto comigo, sem intermediários.',
+  },
+  {
+    question: 'Como acompanho os resultados?',
+    answer:
+      'Você tem um dashboard exclusivo, com os resultados em tempo real, e relatórios personalizados, explicados por quem cuida das suas campanhas.',
+  },
+  ...FAQS.slice(1),
+];
 
 /** Liga o gesto do ícone deste item; `stopIcon` desliga no fim, para poder tocar de novo. */
 const playIcon = (item: Element) => item.setAttribute('data-play', '');
@@ -142,61 +158,53 @@ export function LpPage() {
       </header>
 
       <main className="lp-main">
-        <div className="lp-stage">
-          <div className="lp-funnel">
-            {!Funnel && <LpPoster />}
-            {Funnel && <Funnel paused={motion === 'paused'} onPausedChange={togglePaused} />}
-          </div>
-          <p className="lp-funnel-note">Exemplo ilustrativo</p>
-        </div>
-
-        <section className="lp-pitch" aria-label="Gestão de tráfego pago">
-          <h1 className="lp-h1">
-            Tráfego pago para você conquistar{' '}
-            <span className="hero-rotator">
-              <span key={activeWord.text} className={`hero-word ${activeWord.colorClass}`}>
-                {activeWord.text}
-              </span>
-            </span>
-          </h1>
-
-          <div className="lp-offer">
-            <p className="lp-sub">
-              Gestão de Google Ads e Meta Ads para sua empresa aparecer para quem está pronto para
-              comprar. E você vê quais anúncios trouxeram contatos.
-            </p>
-
-            <div className="lp-cta-wrap">
-              <a
-                data-cta="whatsapp_lp_principal"
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="lp-wa-btn lp-wa-btn--lg"
-              >
-                <WhatsAppIcon />
-                <span>Falar no WhatsApp</span>
-              </a>
-              <p className="lp-cta-note">Você fala direto comigo, sem intermediários.</p>
+        <div className="lp-hero">
+          <div className="lp-stage">
+            <div className="lp-funnel">
+              {!Funnel && <LpPoster />}
+              {Funnel && <Funnel paused={motion === 'paused'} onPausedChange={togglePaused} />}
             </div>
+            <p className="lp-funnel-note">Exemplo ilustrativo</p>
           </div>
-        </section>
+
+          <section className="lp-pitch" aria-label="Gestão de tráfego pago">
+            <h1 className="lp-h1">
+              Tráfego pago para você conquistar{' '}
+              <span className="hero-rotator">
+                <span key={activeWord.text} className={`hero-word ${activeWord.colorClass}`}>
+                  {activeWord.text}
+                </span>
+              </span>
+            </h1>
+
+            <div className="lp-offer">
+              <p className="lp-sub">
+                Gestão de Google Ads e Meta Ads para sua empresa aparecer para quem está pronto para
+                comprar. E você vê quais anúncios trouxeram contatos.
+              </p>
+
+              <div className="lp-cta-wrap">
+                <a
+                  data-cta="whatsapp_lp_principal"
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="lp-wa-btn lp-wa-btn--lg"
+                >
+                  <WhatsAppIcon />
+                  <span>Falar no WhatsApp</span>
+                </a>
+                <p className="lp-cta-note">Você fala direto comigo, sem intermediários.</p>
+              </div>
+            </div>
+          </section>
+        </div>
 
         <section className="lp-clients" aria-labelledby="lp-clientes">
           <div className="lp-clients-head">
             <h2 id="lp-clientes" className="lp-clients-title">
               Clientes que já confiaram no meu trabalho
             </h2>
-            <button type="button" className="lp-motion" onClick={togglePaused}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-                {motion === 'paused' ? (
-                  <path d="M8 5.5v13l10.5-6.5z" />
-                ) : (
-                  <path d="M9 6v12M15 6v12" />
-                )}
-              </svg>
-              <span>{motion === 'paused' ? 'Retomar movimento' : 'Pausar movimento'}</span>
-            </button>
           </div>
           {/* A segunda lista é só a emenda do carrossel: o leitor de tela lê a primeira. */}
           <div className="lp-marquee">
@@ -243,6 +251,16 @@ export function LpPage() {
               </li>
             ))}
           </ul>
+          <a
+            data-cta="whatsapp_lp_incluido"
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="lp-wa-btn lp-wa-btn--lg lp-included-cta"
+          >
+            <WhatsAppIcon />
+            <span>Falar no WhatsApp</span>
+          </a>
         </section>
 
         <section className="lp-about" aria-labelledby="lp-sobre">
@@ -268,20 +286,40 @@ export function LpPage() {
               <ul className="lp-certs" aria-labelledby="lp-certificados">
                 {CERTIFICATIONS.map((cert) => (
                   <li key={cert.url}>
-                    <a href={cert.url} target="_blank" rel="noopener noreferrer">
+                    <a
+                      href={cert.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${cert.name}: ver certificado`}
+                    >
                       <img
                         src={cert.img}
-                        alt={`${cert.name}: ver certificado`}
+                        alt=""
                         width={200}
                         height={200}
                         loading="lazy"
                         decoding="async"
                       />
+                      <span>{cert.name}</span>
                     </a>
                   </li>
                 ))}
               </ul>
             </div>
+          </div>
+        </section>
+
+        <section className="lp-faq" aria-labelledby="lp-duvidas">
+          <h2 id="lp-duvidas" className="lp-h2">
+            Dúvidas frequentes
+          </h2>
+          <div className="lp-faq-list">
+            {LP_FAQS.map((item) => (
+              <details key={item.question}>
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
           </div>
         </section>
 
@@ -291,7 +329,10 @@ export function LpPage() {
               Gestão a partir de <span className="lp-price">R$&nbsp;400 por mês</span>
             </h2>
             <div className="lp-close-action">
-              <p>Valor dos 6 primeiros meses. A verba dos anúncios é à parte.</p>
+              <p>
+                Valor dos 6 primeiros meses, com 50% de desconto. Depois, a partir de
+                R$&nbsp;800 por mês. A verba dos anúncios é à parte.
+              </p>
               <a
                 data-cta="whatsapp_lp_final"
                 href={whatsappUrl}
