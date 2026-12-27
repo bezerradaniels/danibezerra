@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://danibezerra.com/</loc>
     <lastmod>2026-12-16</lastmod>
@@ -30,4 +30,25 @@
     <lastmod>2026-12-16</lastmod>
     <priority>0.3</priority>
   </url>
+  <!-- blog: gerado no build -->
+  <url>
+    <loc>https://danibezerra.com/blog/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://danibezerra.com/blog/quanto-custa-anunciar-no-google-ads/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://danibezerra.com/assets/blog/quanto-custa-anunciar-no-google-ads.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://danibezerra.com/blog/google-ads-ou-meta-ads/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://danibezerra.com/assets/blog/google-ads-ou-meta-ads.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://danibezerra.com/blog/como-aparecer-no-chatgpt-e-na-ia-do-google/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://danibezerra.com/assets/blog/como-aparecer-no-chatgpt-e-na-ia-do-google.jpg</image:loc></image:image>
+  </url>
+  <!-- /blog -->
 </urlset>

@@ -1,11 +1,11 @@
 // Escreve o HTML da página dentro do #root de dist/index.html, para quem não roda JS
 // (buscadores, rastreadores de IA) e para a página aparecer antes do bundle carregar.
 // Também gera dist/index.md e dist/dados.json para agentes de IA.
-import { readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const file = new URL('../dist/index.html', import.meta.url);
 const ssrDir = new URL('../dist-ssr/', import.meta.url);
-const { render, renderCatalog, renderDemo, renderLp, buildMarkdown, buildAgentData } = await import(new URL('entry-server.js', ssrDir));
+const { render, renderCatalog, renderDemo, renderLp, renderBlog, buildBlogFiles, buildMarkdown, buildAgentData } = await import(new URL('entry-server.js', ssrDir));
 
 // O React antepõe preloads das imagens; o hero já tem o seu no <head>.
 const html = render().replace(/^(?:<link[^>]*\/>)+/, '');
@@ -38,9 +38,33 @@ if (!lpTemplate.includes(empty)) throw new Error(`${empty} não encontrado em di
 if (!lpHtml.includes('wa.me')) throw new Error('O HTML da landing page está incompleto');
 writeFileSync(lpFile, lpTemplate.replace(empty, () => `<div id="root">${lpHtml}</div>`));
 
+// Blog: uma página e um .md por artigo de content/blog/, a lista e o RSS.
+const blogDir = new URL('../dist/blog/', import.meta.url);
+const blogTemplate = readFileSync(new URL('index.html', blogDir), 'utf8');
+const blog = buildBlogFiles();
+writeFileSync(new URL('index.html', blogDir), renderBlog(blogTemplate));
+for (const slug of blog.slugs) {
+  mkdirSync(new URL(`${slug}/`, blogDir), { recursive: true });
+  writeFileSync(new URL(`${slug}/index.html`, blogDir), renderBlog(blogTemplate, slug));
+}
+for (const [name, text] of Object.entries(blog.markdown)) writeFileSync(new URL(`${name}.md`, blogDir), text);
+writeFileSync(new URL('feed.xml', blogDir), blog.feed);
+
+// sitemap.xml e llms.txt ficam na raiz: só o trecho do blog é reescrito.
+function updateBlock(path, start, end, text) {
+  const target = new URL(path, import.meta.url);
+  const current = readFileSync(target, 'utf8').replace(/\r\n/g, '\n');
+  const from = current.indexOf(start);
+  const to = current.indexOf(end, from + start.length);
+  if (from < 0 || to < 0) throw new Error(`Trecho do blog não encontrado em ${path}`);
+  writeFileSync(target, `${current.slice(0, from + start.length)}\n${text}\n${current.slice(to)}`);
+}
+updateBlock('../sitemap.xml', '<!-- blog: gerado no build -->', '  <!-- /blog -->', blog.sitemap);
+updateBlock('../llms.txt', '## Blog\n', '\n## ', blog.llms);
+
 // Versão em Markdown, servida a quem pede Accept: text/markdown (ver dist/.htaccess),
 // e os dados que o servidor MCP (api/mcp.php) responde.
 writeFileSync(new URL('../dist/index.md', import.meta.url), buildMarkdown());
-writeFileSync(new URL('../dist/dados.json', import.meta.url), JSON.stringify(buildAgentData(), null, 2));
+writeFileSync(new URL('../dist/dados.json', import.meta.url), JSON.stringify({ ...buildAgentData(), blog: blog.data }, null, 2));
 rmSync(ssrDir, { recursive: true });
-console.log(`prerender: ${(html.length / 1024).toFixed(0)} KB em dist/index.html, mais dist/index.md e dist/dados.json`);
+console.log(`prerender: ${(html.length / 1024).toFixed(0)} KB em dist/index.html, mais dist/index.md, dist/dados.json e ${blog.slugs.length} artigos do blog`);

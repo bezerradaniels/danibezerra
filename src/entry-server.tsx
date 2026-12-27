@@ -4,6 +4,7 @@ import { CatalogPage } from './CatalogPage';
 import { DemoPage } from './DemoPage';
 import { LpPage } from './LpPage';
 
+export { buildBlogFiles, renderBlog } from './BlogPages';
 export { buildAgentData, buildMarkdown } from './agent';
 
 export function render(): string {

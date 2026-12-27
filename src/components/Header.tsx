@@ -10,17 +10,21 @@ export const HOME_NAV_LINKS = [
   { label: 'Sobre', href: '#sobre' },
   { label: 'Preço', href: '#preco' },
   { label: 'FAQ', href: '#faq' },
+  { label: 'Blog', href: '/blog/' },
 ] as const;
 
 interface HeaderProps {
   links?: readonly { label: string; href: string }[];
   homeHref?: string;
+  /** Link do menu que é a própria página, fora das seções. */
+  activeHref?: string;
   whatsappMessage?: string;
 }
 
 export function Header({
   links = HOME_NAV_LINKS,
   homeHref = '#topo',
+  activeHref,
   whatsappMessage,
 }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -128,7 +132,7 @@ export function Header({
               <a
                 key={item.href}
                 href={item.href}
-                aria-current={current === item.href ? 'true' : undefined}
+                aria-current={current === item.href || activeHref === item.href ? 'true' : undefined}
                 onClick={() => setMenuOpen(false)}
               >
                 {item.label}

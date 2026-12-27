@@ -18,6 +18,13 @@ Preço: gestão de Google Ads e Meta Ads a partir de R$ 400 por mês nos 6 prime
 - [Termos de uso](https://danibezerra.com/terms/): regras de uso do site, orçamentos e propriedade intelectual.
 - [Política de privacidade](https://danibezerra.com/privacidade/): dados coletados, uso, compartilhamento e direitos pela LGPD.
 
+## Blog
+
+- [Todos os artigos](https://danibezerra.com/blog/): cada artigo também existe em Markdown, trocando a barra final do endereço por .md.
+- [Quanto custa anunciar no Google Ads?](https://danibezerra.com/blog/quanto-custa-anunciar-no-google-ads/): Não há valor mínimo oficial, mas há um valor que faz sentido. Veja como calcular a verba, o custo da gestão e quanto cada cliente vai custar.
+- [Google Ads ou Meta Ads: qual escolher primeiro?](https://danibezerra.com/blog/google-ads-ou-meta-ads/): O Google encontra quem já procura. A Meta desperta quem ainda não procurava. Veja qual combina com o seu negócio e como dividir a verba.
+- [Como aparecer no ChatGPT e nas respostas de IA do Google](https://danibezerra.com/blog/como-aparecer-no-chatgpt-e-na-ia-do-google/): SEO, AEO, GEO e AXO em linguagem simples: o que muda, o que o Google confirma e o que fazer no seu site para ser citado pelas IAs.
+
 ## Seções da página inicial
 
 - [Serviços](https://danibezerra.com/#servicos): Google Ads e Meta Ads; landing pages e sites; GA4, dados e SEO.
@@ -29,7 +36,7 @@ Preço: gestão de Google Ads e Meta Ads a partir de R$ 400 por mês nos 6 prime
 
 ## Para agentes
 
-- [Servidor MCP](https://danibezerra.com/mcp): Streamable HTTP, só leitura e sem autenticação, com as ferramentas consultar_servicos, consultar_precos, perguntas_frequentes, sobre e contato.
+- [Servidor MCP](https://danibezerra.com/mcp): Streamable HTTP, só leitura e sem autenticação, com as ferramentas consultar_servicos, consultar_precos, perguntas_frequentes, artigos_do_blog, sobre e contato.
 - [Server card do MCP](https://danibezerra.com/.well-known/mcp/server-card.json)
 - WebMCP: a página inicial registra consultar_servicos e solicitar_orcamento em navigator.modelContext.
 

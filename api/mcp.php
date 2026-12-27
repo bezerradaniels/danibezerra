@@ -83,6 +83,18 @@ function ferramentas(): array
             'annotations' => $leitura,
         ],
         [
+            'name' => 'artigos_do_blog',
+            'title' => 'Artigos do blog',
+            'description' => 'Artigos de Daniel Bezerra sobre Google Ads, Meta Ads, SEO e presença em respostas de IA, com a resposta resumida e o link de cada um. Aceita um termo de busca opcional.',
+            'inputSchema' => [
+                'type' => 'object',
+                'properties' => [
+                    'busca' => ['type' => 'string', 'description' => 'Palavra para filtrar os artigos, ex.: "verba".'],
+                ],
+            ],
+            'annotations' => $leitura,
+        ],
+        [
             'name' => 'sobre',
             'title' => 'Sobre Daniel Bezerra',
             'description' => 'Resumo profissional, trajetória, certificações oficiais do Google Ads e portfólio de sites.',
@@ -120,6 +132,16 @@ function chamarFerramenta(string $nome, array $argumentos): ?array
                 }));
             }
             return ['perguntas' => $faq, 'pagina' => $d['url'] . '#faq'];
+        case 'artigos_do_blog':
+            $busca = mb_strtolower(trim((string) ($argumentos['busca'] ?? '')));
+            $artigos = $d['blog'] ?? [];
+            if ($busca !== '') {
+                $artigos = array_values(array_filter($artigos, function ($item) use ($busca) {
+                    $texto = implode(' ', [$item['title'], $item['description'], $item['answer'], implode(' ', $item['keywords'])]);
+                    return mb_strpos(mb_strtolower($texto), $busca) !== false;
+                }));
+            }
+            return ['artigos' => $artigos, 'pagina' => $d['pages']['blog']];
         case 'sobre':
             return [
                 'nome' => $d['name'],

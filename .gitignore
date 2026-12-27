@@ -3,3 +3,6 @@ dist-ssr/
 api/config.php
 *.tsbuildinfo
 .DS_Store
+
+# Capas geradas de content/blog/capas (scripts/blog-covers.mjs)
+public/assets/blog/

@@ -1,0 +1,11 @@
+# O cabeçalho Link de ../.htaccess aponta para o Markdown da página inicial: não vale aqui.
+# O endereço em Markdown de cada artigo está no <head> da página.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html|md)$">
+        Header unset Link
+        Header merge Vary "Accept"
+    </FilesMatch>
+</IfModule>
+<IfModule mod_mime.c>
+    AddType application/rss+xml .xml
+</IfModule>

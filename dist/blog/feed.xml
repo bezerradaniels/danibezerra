@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Blog de Daniel Bezerra</title>
+<link>https://danibezerra.com/blog/</link>
+<description>Guias diretos sobre Google Ads, Meta Ads, mensuração, SEO e presença nas respostas de IA, para empresas de serviços, clínicas e PMEs.</description>
+<language>pt-BR</language>
+<lastBuildDate>Sun, 27 Dec 2026 12:00:00 GMT</lastBuildDate>
+<atom:link href="https://danibezerra.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Quanto custa anunciar no Google Ads?</title>
+<link>https://danibezerra.com/blog/quanto-custa-anunciar-no-google-ads/</link>
+<guid isPermaLink="true">https://danibezerra.com/blog/quanto-custa-anunciar-no-google-ads/</guid>
+<pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
+<category>Google Ads</category>
+<description>Não há valor mínimo oficial, mas há um valor que faz sentido. Veja como calcular a verba, o custo da gestão e quanto cada cliente vai custar.</description>
+</item>
+<item>
+<title>Google Ads ou Meta Ads: qual escolher primeiro?</title>
+<link>https://danibezerra.com/blog/google-ads-ou-meta-ads/</link>
+<guid isPermaLink="true">https://danibezerra.com/blog/google-ads-ou-meta-ads/</guid>
+<pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
+<category>Estratégia</category>
+<description>O Google encontra quem já procura. A Meta desperta quem ainda não procurava. Veja qual combina com o seu negócio e como dividir a verba.</description>
+</item>
+<item>
+<title>Como aparecer no ChatGPT e nas respostas de IA do Google</title>
+<link>https://danibezerra.com/blog/como-aparecer-no-chatgpt-e-na-ia-do-google/</link>
+<guid isPermaLink="true">https://danibezerra.com/blog/como-aparecer-no-chatgpt-e-na-ia-do-google/</guid>
+<pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
+<category>SEO e IA</category>
+<description>SEO, AEO, GEO e AXO em linguagem simples: o que muda, o que o Google confirma e o que fazer no seu site para ser citado pelas IAs.</description>
+</item>
+</channel>
+</rss>

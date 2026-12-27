@@ -33,6 +33,7 @@
     { "name": "consultar_servicos", "description": "Serviços e método de trabalho." },
     { "name": "consultar_precos", "description": "Preço da gestão de Google Ads e Meta Ads e verba recomendada." },
     { "name": "perguntas_frequentes", "description": "Perguntas frequentes, com busca opcional." },
+    { "name": "artigos_do_blog", "description": "Artigos do blog com resposta resumida e link, com busca opcional." },
     { "name": "sobre", "description": "Trajetória, certificações e portfólio." },
     { "name": "contato", "description": "Canais de contato, horário e dados da empresa." }
   ]

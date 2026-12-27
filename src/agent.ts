@@ -213,6 +213,7 @@ export function buildAgentData() {
     contact: CONTACT,
     pages: {
       catalog: `${SITE.url}/catalogo/`,
+      blog: `${SITE.url}/blog/`,
       about: `${SITE.url}/about/`,
       contact: `${SITE.url}/contact/`,
       terms: `${SITE.url}/terms/`,
@@ -297,6 +298,7 @@ ${FAQS.map((item) => `### ${item.question}\n\n${item.answer}`).join('\n\n')}
 ${SITE.legal.company}, ${SITE.legal.cnpj}. Sede: ${SITE.legal.address}.
 
 - [Catálogo de produtos](${SITE.url}/catalogo/)
+- [Blog](${SITE.url}/blog/)
 - [Sobre](${SITE.url}/about/)
 - [Contato](${SITE.url}/contact/)
 - [Termos de uso](${SITE.url}/terms/)

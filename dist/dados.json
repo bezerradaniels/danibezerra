@@ -209,10 +209,62 @@
   },
   "pages": {
     "catalog": "https://danibezerra.com/catalogo/",
+    "blog": "https://danibezerra.com/blog/",
     "about": "https://danibezerra.com/about/",
     "contact": "https://danibezerra.com/contact/",
     "terms": "https://danibezerra.com/terms/",
     "privacy": "https://danibezerra.com/privacidade/",
     "llms": "https://danibezerra.com/llms.txt"
-  }
+  },
+  "blog": [
+    {
+      "title": "Quanto custa anunciar no Google Ads?",
+      "description": "Não há valor mínimo oficial, mas há um valor que faz sentido. Veja como calcular a verba, o custo da gestão e quanto cada cliente vai custar.",
+      "answer": "Anunciar no Google Ads custa o que você definir, porque a plataforma cobra por clique e não exige mensalidade. Para empresas de serviços, clínicas e negócios locais, recomendo começar com R$ 1.500 a R$ 3.000 por mês em anúncios. A gestão profissional é paga à parte e, no meu caso, começa em R$ 400 por mês.",
+      "category": "Google Ads",
+      "keywords": [
+        "quanto custa anunciar no Google Ads",
+        "verba Google Ads",
+        "custo por clique",
+        "gestão de Google Ads preço"
+      ],
+      "published": "2026-12-27",
+      "updated": "2026-12-27",
+      "url": "https://danibezerra.com/blog/quanto-custa-anunciar-no-google-ads/",
+      "markdown": "https://danibezerra.com/blog/quanto-custa-anunciar-no-google-ads.md"
+    },
+    {
+      "title": "Google Ads ou Meta Ads: qual escolher primeiro?",
+      "description": "O Google encontra quem já procura. A Meta desperta quem ainda não procurava. Veja qual combina com o seu negócio e como dividir a verba.",
+      "answer": "Comece pelo Google Ads se as pessoas já pesquisam pelo que você vende, como dentista, advogado ou assistência técnica. Comece pelo Meta Ads se o seu produto é visual, novo ou comprado por desejo. Com verba suficiente, use os dois: a Meta cria interesse e o Google captura quem decidiu procurar.",
+      "category": "Estratégia",
+      "keywords": [
+        "Google Ads ou Meta Ads",
+        "diferença entre Google Ads e Meta Ads",
+        "anunciar no Instagram ou Google"
+      ],
+      "published": "2026-12-27",
+      "updated": "2026-12-27",
+      "url": "https://danibezerra.com/blog/google-ads-ou-meta-ads/",
+      "markdown": "https://danibezerra.com/blog/google-ads-ou-meta-ads.md"
+    },
+    {
+      "title": "Como aparecer no ChatGPT e nas respostas de IA do Google",
+      "description": "SEO, AEO, GEO e AXO em linguagem simples: o que muda, o que o Google confirma e o que fazer no seu site para ser citado pelas IAs.",
+      "answer": "Para aparecer no ChatGPT e na IA do Google, seu site precisa ser acessível aos robôs de busca, estar indexado e responder perguntas de forma clara, com autor, dados e fontes. O Google afirma que não exige otimização especial para IA: a base continua sendo um bom SEO. Ninguém pode garantir a citação.",
+      "category": "SEO e IA",
+      "keywords": [
+        "como aparecer no ChatGPT",
+        "GEO",
+        "AEO",
+        "AXO",
+        "AI Overviews",
+        "SEO para IA"
+      ],
+      "published": "2026-12-27",
+      "updated": "2026-12-27",
+      "url": "https://danibezerra.com/blog/como-aparecer-no-chatgpt-e-na-ia-do-google/",
+      "markdown": "https://danibezerra.com/blog/como-aparecer-no-chatgpt-e-na-ia-do-google.md"
+    }
+  ]
 }

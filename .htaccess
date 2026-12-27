@@ -18,13 +18,22 @@
     # O infográfico é o link dos e-mails já enviados aos leads: vai para o guia em PDF.
     RewriteRule ^engenharia-de-demanda-2026/infografico(/(index\.html)?)?$ /engenharia-de-demanda-2026/guia-rapido-engenharia-de-demanda-2026.pdf [R=301,L]
     RewriteRule ^(academy|obrigado|engenharia-de-demanda-2026)(/(index\.html)?)?$ / [R=301,L]
-    RewriteRule ^conteudos(/.*)?$ / [R=301,L]
+    RewriteRule ^conteudos(/.*)?$ /blog/ [R=301,L]
+    # Endereço único dos artigos: sempre com a barra no fim.
+    RewriteRule ^blog$ /blog/ [R=301,L]
+    RewriteRule ^blog/([a-z0-9-]+)$ /blog/$1/ [R=301,L]
 
     # Agentes de IA: a página inicial em Markdown para quem pede Accept: text/markdown.
     # Link e Vary dessas respostas ficam em dist/.htaccess (vem de public/.htaccess).
     RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
     RewriteRule ^(?:index\.html)?$ dist/index.md [L]
     RewriteRule ^index\.md$ dist/index.md [L]
+    # O blog segue a mesma regra, com um .md por artigo.
+    RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+    RewriteRule ^blog/(?:index\.html)?$ dist/blog/index.md [L]
+    RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+    RewriteRule ^blog/([a-z0-9-]+)/(?:index\.html)?$ dist/blog/$1.md [L]
+    RewriteRule ^blog/([a-z0-9-]+\.md|feed\.xml)$ dist/blog/$1 [L]
     # Servidor MCP só de leitura, anunciado em /.well-known/mcp/server-card.json.
     RewriteRule ^mcp/?$ api/mcp.php [L]
 
@@ -32,6 +41,8 @@
     RewriteRule ^catalogo/(?:index\.html)?$ dist/catalogo/index.html [L]
     RewriteRule ^catalogo/demonstracao/(?:index\.html)?$ dist/catalogo/demonstracao/index.html [L]
     RewriteRule ^gestao-de-trafego-pago/(?:index\.html)?$ dist/gestao-de-trafego-pago/index.html [L]
+    RewriteRule ^blog/(?:index\.html)?$ dist/blog/index.html [L]
+    RewriteRule ^blog/([a-z0-9-]+)/(?:index\.html)?$ dist/blog/$1/index.html [L]
     RewriteRule ^assets/(.+)$ dist/assets/$1 [L]
 </IfModule>
 

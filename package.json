@@ -15,9 +15,13 @@
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
+    "@fontsource-variable/figtree": "^6.0.0",
+    "@fontsource-variable/inter-tight": "^6.0.1",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-react": "^4.4.1",
+    "marked": "^18.4.4",
+    "sharp": "^0.35.6",
     "typescript": "^5.8.2",
     "vite": "^6.2.6"
   }
