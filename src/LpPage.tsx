@@ -169,7 +169,7 @@ export function LpPage() {
 
           <section className="lp-pitch" aria-label="Gestão de tráfego pago">
             <h1 className="lp-h1">
-              Tráfego pago para você conquistar{' '}
+              Gestão de tráfego pago para você conquistar{' '}
               <span className="hero-rotator">
                 <span key={activeWord.text} className={`hero-word ${activeWord.colorClass}`}>
                   {activeWord.text}
