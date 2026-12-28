@@ -1,0 +1,568 @@
+/* Página de parceria white label: usa a base de lp.css e acrescenta o que é só dela. */
+.wl-hero,
+.wl-band {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--lp-pad);
+}
+
+.wl-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: 40px clamp(32px, 5vw, 80px);
+  padding-block: clamp(40px, 4.5vw, 72px);
+}
+
+.wl-pitch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 24px;
+}
+
+.wl-shell .lp-h1 {
+  max-width: 10em;
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.wl-shell .lp-h2 {
+  max-width: 15em;
+}
+
+/* ------------------------------------------- Foto com os cartões da experiência */
+.wl-collage {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 1 / 1.16;
+  justify-self: end;
+  font-family: var(--font-brand);
+}
+
+.wl-photo {
+  position: absolute;
+  top: 4%;
+  left: 26%;
+  width: 66%;
+  height: auto;
+  border-radius: 40px;
+  transform: rotate(-5deg);
+}
+
+.wl-chip,
+.wl-card {
+  position: absolute;
+  border: 2px solid var(--brand);
+  background: #fff;
+  color: var(--ink);
+}
+
+.wl-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px 9px 14px;
+  border-bottom-width: 5px;
+  border-radius: 1000px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.wl-chip svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.wl-chip--google {
+  top: 3%;
+  left: 17%;
+}
+
+.wl-chip--meta {
+  top: 15%;
+  left: 9%;
+}
+
+.wl-chip--ga4 {
+  top: 30%;
+  right: 0;
+}
+
+.wl-card {
+  border-bottom-width: 7px;
+  border-radius: 24px;
+}
+
+.wl-card--career {
+  bottom: 0;
+  left: 0;
+  min-width: 44%;
+  white-space: nowrap;
+  padding: 18px 22px 16px;
+}
+
+.wl-card--career p {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.wl-card--career ul {
+  display: grid;
+  gap: 5px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wl-card--career li {
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.wl-card--certs {
+  right: 0;
+  bottom: 14%;
+  width: 41%;
+  padding: 16px 20px 14px;
+  border-color: #c99bdd;
+  background: var(--brand);
+  color: #fff;
+}
+
+.wl-card--certs p {
+  text-wrap: balance;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.wl-card--certs div {
+  display: flex;
+  margin-top: 12px;
+}
+
+.wl-card--certs img {
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--brand);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.wl-card--certs img + img {
+  margin-left: -8px;
+}
+
+/* Entrada única: os cartões assentam sobre a foto, um depois do outro. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="paused"]) :is(.wl-chip, .wl-card) {
+    animation: wl-settle 520ms cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
+  }
+
+  html:not([data-motion="paused"]) .wl-chip--meta {
+    animation-delay: 90ms;
+  }
+
+  html:not([data-motion="paused"]) .wl-chip--ga4 {
+    animation-delay: 180ms;
+  }
+
+  html:not([data-motion="paused"]) .wl-card--career {
+    animation-delay: 270ms;
+  }
+
+  html:not([data-motion="paused"]) .wl-card--certs {
+    animation-delay: 360ms;
+  }
+}
+
+@keyframes wl-settle {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+  }
+}
+
+/* --------------------------------------------------------- Quem é e trajetória */
+.wl-about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 32px clamp(32px, 5vw, 80px);
+}
+
+.wl-about-text p {
+  max-width: 52ch;
+  margin-top: 20px;
+  font-family: "Inter Tight", var(--font-brand);
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.wl-about-text p + p {
+  margin-top: 12px;
+}
+
+/* Desfaz a coluna fixa que a outra landing usa neste bloco. */
+.wl-about .wl-certs {
+  grid-column: auto;
+  padding-left: 0;
+}
+
+.wl-certs > h3 {
+  margin-top: 8px;
+}
+
+.wl-career h3 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------ Faixas de seção */
+.wl-band {
+  display: grid;
+  gap: var(--lp-head);
+  padding-block: var(--lp-section);
+}
+
+.wl-about,
+.wl-modes {
+  background: var(--bg);
+  box-shadow: 0 0 0 100vmax var(--bg);
+  clip-path: inset(0 -100vmax);
+}
+
+/* Quem faz o quê: duas metades encostadas, um trabalho só. */
+.wl-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  overflow: hidden;
+  border: 2px solid var(--brand);
+  border-bottom-width: 8px;
+  border-radius: 32px;
+}
+
+.wl-side {
+  padding: clamp(24px, 3.2vw, 48px);
+  background: var(--brand-tint);
+  color: var(--ink);
+}
+
+.wl-side--me {
+  background: var(--brand);
+  color: #fff;
+}
+
+.wl-side h3 {
+  font-size: clamp(24px, 2.2vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: inherit;
+}
+
+.wl-side ul {
+  display: grid;
+  gap: 16px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wl-side li {
+  position: relative;
+  padding-left: 36px;
+  font-family: "Inter Tight", var(--font-brand);
+  font-size: 18px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.wl-side li::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 8px;
+  height: 14px;
+  border: solid #9602c7;
+  border-width: 0 3px 3px 0;
+  transform: rotate(42deg);
+}
+
+.wl-side--me li::before {
+  border-color: #dd9bf5;
+}
+
+/* Dois jeitos de atender, cada um com o desenho de quem fala com quem. */
+.wl-modes-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px clamp(32px, 5vw, 80px);
+}
+
+.wl-link {
+  display: flex;
+  align-items: center;
+  min-height: 112px;
+}
+
+.wl-link span {
+  flex: none;
+  padding: 10px 18px;
+  border: 2px solid var(--brand);
+  border-bottom-width: 5px;
+  border-radius: 1000px;
+  background: #fff;
+  color: var(--brand);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.wl-link i {
+  flex: 1 1 20px;
+  max-width: 72px;
+  height: 0;
+  border-top: 4px solid #c99bdd;
+}
+
+.wl-link i.is-hidden {
+  border-top-style: dotted;
+}
+
+.wl-link .is-agency {
+  background: var(--brand);
+  color: #fff;
+}
+
+.wl-link .is-me {
+  border-color: #00a36c;
+  background: #e0f8ef;
+  color: #00694a;
+}
+
+.wl-link .wl-team {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 14px 14px 22px;
+  background: var(--brand);
+  color: #fff;
+}
+
+.wl-modes h3 {
+  margin-top: 8px;
+  font-size: clamp(22px, 1.9vw, 26px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.wl-modes article p {
+  max-width: 46ch;
+  margin-top: 8px;
+  font-family: "Inter Tight", var(--font-brand);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.wl-pledge {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-top: 28px;
+  border-top: 2px solid var(--brand-mid);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.wl-pledge svg {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  color: #00a36c;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wl-pledge strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.wl-start > :is(.lp-h2, .lp-wa-btn) {
+  justify-self: center;
+  text-align: center;
+}
+
+.wl-start .journey-base {
+  margin-top: 0;
+}
+
+.wl-shell .lp-close-action p {
+  max-width: 40ch;
+}
+
+@media (max-width: 900px) {
+  .wl-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wl-collage {
+    justify-self: center;
+  }
+
+  .wl-about-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wl-split-grid,
+  .wl-modes-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wl-start > :is(.lp-h2, .lp-wa-btn) {
+    justify-self: start;
+    text-align: left;
+  }
+}
+
+/* Composição estreita (celular e janelas médias): cartões menores e mais abaixo. */
+@media (max-width: 520px), (min-width: 901px) and (max-width: 1240px) {
+  .wl-collage {
+    aspect-ratio: 1 / 1.42;
+  }
+}
+
+@media (min-width: 1060px) and (max-width: 1240px) {
+  .wl-collage {
+    aspect-ratio: 1 / 1.28;
+  }
+}
+
+@container (max-width: 500px) {
+  .wl-photo {
+    top: 4%;
+    left: 20%;
+    width: 76%;
+    border-radius: 28px;
+  }
+
+  .wl-chip {
+    gap: 7px;
+    padding: 6px 13px 6px 10px;
+    font-size: 15px;
+  }
+
+  .wl-chip svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .wl-chip--google {
+    top: 1%;
+    left: 8%;
+  }
+
+  .wl-chip--meta {
+    top: 12%;
+  }
+
+  .wl-chip--ga4 {
+    top: 34%;
+    right: 0;
+  }
+
+  .wl-card {
+    border-radius: 20px;
+  }
+
+  .wl-card--career {
+    min-width: 50%;
+    padding: 13px 15px 11px;
+  }
+
+  .wl-card--career p,
+  .wl-card--career li,
+  .wl-card--certs p {
+    font-size: 15px;
+  }
+
+  .wl-card--career ul {
+    gap: 2px;
+    margin-top: 5px;
+  }
+
+  .wl-card--certs {
+    bottom: 12%;
+    width: 44%;
+    padding: 13px 15px 11px;
+  }
+
+  .wl-card--certs img {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .wl-shell .lp-h1 {
+    font-size: clamp(34px, 11vw, 44px);
+  }
+
+
+  .wl-link {
+    min-height: 88px;
+  }
+
+  .wl-link span {
+    padding: 8px 12px;
+    font-size: 15px;
+  }
+
+  .wl-link .wl-team {
+    gap: 10px;
+    padding: 10px 10px 10px 16px;
+  }
+
+  .wl-pledge {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 360px) {
+  .wl-shell .lp-wa-btn--lg {
+    padding-inline: 18px;
+    font-size: 17px;
+  }
+
+  .wl-link span {
+    padding-inline: 9px;
+    font-size: 14px;
+  }
+
+  .wl-link i {
+    flex-basis: 10px;
+  }
+}

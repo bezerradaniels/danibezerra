@@ -3,6 +3,7 @@ import { App } from './App';
 import { CatalogPage } from './CatalogPage';
 import { DemoPage } from './DemoPage';
 import { LpPage } from './LpPage';
+import { WhiteLabelPage } from './WhiteLabelPage';
 
 export { buildBlogFiles, renderBlog } from './BlogPages';
 export { buildAgentData, buildMarkdown } from './agent';
@@ -21,4 +22,8 @@ export function renderDemo(): string {
 
 export function renderLp(): string {
   return renderToString(<LpPage />);
+}
+
+export function renderWhiteLabel(): string {
+  return renderToString(<WhiteLabelPage />);
 }

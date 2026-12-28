@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const file = new URL('../dist/index.html', import.meta.url);
 const ssrDir = new URL('../dist-ssr/', import.meta.url);
-const { render, renderCatalog, renderDemo, renderLp, renderBlog, buildBlogFiles, buildMarkdown, buildAgentData } = await import(new URL('entry-server.js', ssrDir));
+const { render, renderCatalog, renderDemo, renderLp, renderWhiteLabel, renderBlog, buildBlogFiles, buildMarkdown, buildAgentData } = await import(new URL('entry-server.js', ssrDir));
 
 // O React antepõe preloads das imagens; o hero já tem o seu no <head>.
 const html = render().replace(/^(?:<link[^>]*\/>)+/, '');
@@ -37,6 +37,14 @@ const lpTemplate = readFileSync(lpFile, 'utf8');
 if (!lpTemplate.includes(empty)) throw new Error(`${empty} não encontrado em dist/gestao-de-trafego-pago/index.html`);
 if (!lpHtml.includes('wa.me')) throw new Error('O HTML da landing page está incompleto');
 writeFileSync(lpFile, lpTemplate.replace(empty, () => `<div id="root">${lpHtml}</div>`));
+
+// Parceria com agências (/trafego-pago-white-label/).
+const wlFile = new URL('../dist/trafego-pago-white-label/index.html', import.meta.url);
+const wlHtml = renderWhiteLabel().replace(/^(?:<link[^>]*\/>)+/, '');
+const wlTemplate = readFileSync(wlFile, 'utf8');
+if (!wlTemplate.includes(empty)) throw new Error(`${empty} não encontrado em dist/trafego-pago-white-label/index.html`);
+if (!wlHtml.includes('wa.me')) throw new Error('O HTML da página white label está incompleto');
+writeFileSync(wlFile, wlTemplate.replace(empty, () => `<div id="root">${wlHtml}</div>`));
 
 // Blog: uma página e um .md por artigo de content/blog/, a lista e o RSS.
 const blogDir = new URL('../dist/blog/', import.meta.url);

@@ -97,6 +97,7 @@ export const NAV_LINKS = [
 // Páginas institucionais. Os endereços em inglês são os que os agentes de IA reconhecem.
 export const COMPANY_LINKS = [
   { label: 'Sobre', href: '/about/' },
+  { label: 'Parceria para agências', href: '/trafego-pago-white-label/' },
   { label: 'Contato', href: '/contact/' },
   { label: 'Termos de uso', href: '/terms/' },
   { label: 'Política de privacidade', href: '/privacidade/' },
