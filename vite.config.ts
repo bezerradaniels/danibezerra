@@ -31,10 +31,32 @@ function blog(): Plugin {
   };
 }
 
+// Páginas de serviço (src/data/servicos.ts): no dev, montadas na hora.
+function services(): Plugin {
+  return {
+    name: 'servicos',
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        const match = (req.url ?? '').match(/^\/((?:google-ads-para|(?:google-ads|trafego-pago|seo|criacao-de-sites)-em)-[a-z0-9-]+)\/(?:\?.*)?$/);
+        if (!match) return next();
+        try {
+          const { renderService } = await server.ssrLoadModule('/src/entry-server.tsx');
+          const html = renderService(readFileSync('servico/index.html', 'utf8'), match[1]);
+          if (!html) return next();
+          res.setHeader('Content-Type', 'text/html; charset=utf-8');
+          res.end(await server.transformIndexHtml(req.url!, html));
+        } catch (error) {
+          next(error);
+        }
+      });
+    },
+  };
+}
+
 export default defineConfig({
   // O HTML do build já sai com ou sem a promoção do catálogo (src/CatalogPage.tsx).
   define: { __BUILD_TIME__: JSON.stringify(Date.now()) },
-  plugins: [react(), blog()],
+  plugins: [react(), blog(), services()],
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
@@ -47,6 +69,7 @@ export default defineConfig({
         lp: 'gestao-de-trafego-pago/index.html',
         whitelabel: 'trafego-pago-white-label/index.html',
         blog: 'blog/index.html',
+        servico: 'servico/index.html',
       },
     },
   },

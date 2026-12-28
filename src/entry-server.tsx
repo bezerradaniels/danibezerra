@@ -6,6 +6,7 @@ import { LpPage } from './LpPage';
 import { WhiteLabelPage } from './WhiteLabelPage';
 
 export { buildBlogFiles, renderBlog } from './BlogPages';
+export { buildServiceFiles, renderService } from './ServicePages';
 export { buildAgentData, buildMarkdown } from './agent';
 
 export function render(): string {

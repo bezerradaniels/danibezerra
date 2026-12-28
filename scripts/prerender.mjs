@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const file = new URL('../dist/index.html', import.meta.url);
 const ssrDir = new URL('../dist-ssr/', import.meta.url);
-const { render, renderCatalog, renderDemo, renderLp, renderWhiteLabel, renderBlog, buildBlogFiles, buildMarkdown, buildAgentData } = await import(new URL('entry-server.js', ssrDir));
+const { render, renderCatalog, renderDemo, renderLp, renderWhiteLabel, renderBlog, buildBlogFiles, renderService, buildServiceFiles, buildMarkdown, buildAgentData } = await import(new URL('entry-server.js', ssrDir));
 
 // O React antepõe preloads das imagens; o hero já tem o seu no <head>.
 const html = render().replace(/^(?:<link[^>]*\/>)+/, '');
@@ -58,16 +58,27 @@ for (const slug of blog.slugs) {
 for (const [name, text] of Object.entries(blog.markdown)) writeFileSync(new URL(`${name}.md`, blogDir), text);
 writeFileSync(new URL('feed.xml', blogDir), blog.feed);
 
-// sitemap.xml e llms.txt ficam na raiz: só o trecho do blog é reescrito.
+// Páginas de serviço por nicho e cidade (src/data/servicos.ts). O molde não vai para o ar.
+const serviceDir = new URL('../dist/servico/', import.meta.url);
+const serviceTemplate = readFileSync(new URL('index.html', serviceDir), 'utf8');
+const services = buildServiceFiles();
+for (const slug of services.slugs) {
+  mkdirSync(new URL(`../dist/${slug}/`, import.meta.url), { recursive: true });
+  writeFileSync(new URL(`../dist/${slug}/index.html`, import.meta.url), renderService(serviceTemplate, slug));
+}
+rmSync(serviceDir, { recursive: true });
+
+// sitemap.xml e llms.txt ficam na raiz: só os trechos do blog e dos serviços são reescritos.
 function updateBlock(path, start, end, text) {
   const target = new URL(path, import.meta.url);
   const current = readFileSync(target, 'utf8').replace(/\r\n/g, '\n');
   const from = current.indexOf(start);
   const to = current.indexOf(end, from + start.length);
-  if (from < 0 || to < 0) throw new Error(`Trecho do blog não encontrado em ${path}`);
+  if (from < 0 || to < 0) throw new Error(`Trecho gerado não encontrado em ${path}`);
   writeFileSync(target, `${current.slice(0, from + start.length)}\n${text}\n${current.slice(to)}`);
 }
 updateBlock('../sitemap.xml', '<!-- blog: gerado no build -->', '  <!-- /blog -->', blog.sitemap);
+updateBlock('../sitemap.xml', '<!-- servicos: gerado no build -->', '  <!-- /servicos -->', services.sitemap);
 updateBlock('../llms.txt', '## Blog\n', '\n## ', blog.llms);
 
 // Versão em Markdown, servida a quem pede Accept: text/markdown (ver dist/.htaccess),
@@ -75,4 +86,4 @@ updateBlock('../llms.txt', '## Blog\n', '\n## ', blog.llms);
 writeFileSync(new URL('../dist/index.md', import.meta.url), buildMarkdown());
 writeFileSync(new URL('../dist/dados.json', import.meta.url), JSON.stringify({ ...buildAgentData(), blog: blog.data }, null, 2));
 rmSync(ssrDir, { recursive: true });
-console.log(`prerender: ${(html.length / 1024).toFixed(0)} KB em dist/index.html, mais dist/index.md, dist/dados.json e ${blog.slugs.length} artigos do blog`);
+console.log(`prerender: ${(html.length / 1024).toFixed(0)} KB em dist/index.html, mais dist/index.md, dist/dados.json e ${blog.slugs.length} artigos do blog e ${services.slugs.length} páginas de serviço`);

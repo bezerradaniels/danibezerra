@@ -56,4 +56,42 @@
     <image:image><image:loc>https://danibezerra.com/assets/blog/como-aparecer-no-chatgpt-e-na-ia-do-google.jpg</image:loc></image:image>
   </url>
   <!-- /blog -->
+  <!-- servicos: gerado no build -->
+  <url>
+    <loc>https://danibezerra.com/google-ads-para-advogados/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://danibezerra.com/google-ads-para-contabilidade/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://danibezerra.com/google-ads-para-clinicas/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://danibezerra.com/google-ads-para-dentistas/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://danibezerra.com/criacao-de-sites-em-vitoria-da-conquista/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://danibezerra.com/criacao-de-sites-em-brasilia/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://danibezerra.com/trafego-pago-em-brasilia/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://danibezerra.com/google-ads-em-brasilia/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://danibezerra.com/seo-em-brasilia/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <!-- /servicos -->
 </urlset>

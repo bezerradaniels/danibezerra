@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- Molde das páginas de serviço: o conteúdo vem de src/data/servicos.ts (src/ServicePages.tsx). -->
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!--servico:head-->
+
+  <link rel="icon" href="/assets/favicon/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/assets/favicon/icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png" />
+  <meta name="theme-color" content="#460062" />
+
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-tight-latin.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/figtree-latin.woff2" crossorigin />
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+
+  <script>
+    // Quem pausou as animações não deve vê-las rodando enquanto o JS do site carrega.
+    try {
+      if (localStorage.getItem('animacoes_pausadas') === '1') document.documentElement.dataset.motion = 'paused';
+    } catch (e) {}
+  </script>
+
+  <!-- Google Tag Manager -->
+  <script>
+    (function (w, d, s, l, i) {
+      w[l] = w[l] || [];
+      w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s),
+        dl = l != 'dataLayer' ? '&l=' + l : '';
+      j.async = true;
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-K7C2SK6F');
+  </script>
+  <!-- End Google Tag Manager -->
+</head>
+
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript>
+    <iframe
+      src="https://www.googletagmanager.com/ns.html?id=GTM-K7C2SK6F"
+      height="0"
+      width="0"
+      style="display: none; visibility: hidden"
+    ></iframe>
+  </noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!--servico:body-->
+  <script type="module" src="/src/servico.tsx"></script>
+</body>
+
+</html>

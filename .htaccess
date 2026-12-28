@@ -19,6 +19,9 @@
     RewriteRule ^engenharia-de-demanda-2026/infografico(/(index\.html)?)?$ /engenharia-de-demanda-2026/guia-rapido-engenharia-de-demanda-2026.pdf [R=301,L]
     RewriteRule ^(academy|obrigado|engenharia-de-demanda-2026)(/(index\.html)?)?$ / [R=301,L]
     RewriteRule ^conteudos(/.*)?$ /blog/ [R=301,L]
+    # Páginas de serviço (src/data/servicos.ts): "Conquista" e "Vitória da Conquista" são a mesma busca.
+    RewriteRule ^criacao-de-sites-em-conquista/?$ /criacao-de-sites-em-vitoria-da-conquista/ [R=301,L]
+    RewriteRule ^((?:google-ads-para|(?:google-ads|trafego-pago|seo|criacao-de-sites)-em)-[a-z0-9-]+)$ /$1/ [R=301,L]
     # Endereço único dos artigos: sempre com a barra no fim.
     RewriteRule ^blog$ /blog/ [R=301,L]
     RewriteRule ^blog/([a-z0-9-]+)$ /blog/$1/ [R=301,L]
@@ -42,6 +45,7 @@
     RewriteRule ^catalogo/demonstracao/(?:index\.html)?$ dist/catalogo/demonstracao/index.html [L]
     RewriteRule ^gestao-de-trafego-pago/(?:index\.html)?$ dist/gestao-de-trafego-pago/index.html [L]
     RewriteRule ^trafego-pago-white-label/(?:index\.html)?$ dist/trafego-pago-white-label/index.html [L]
+    RewriteRule ^((?:google-ads-para|(?:google-ads|trafego-pago|seo|criacao-de-sites)-em)-[a-z0-9-]+)/(?:index\.html)?$ dist/$1/index.html [L]
     RewriteRule ^blog/(?:index\.html)?$ dist/blog/index.html [L]
     RewriteRule ^blog/([a-z0-9-]+)/(?:index\.html)?$ dist/blog/$1/index.html [L]
     RewriteRule ^assets/(.+)$ dist/assets/$1 [L]
