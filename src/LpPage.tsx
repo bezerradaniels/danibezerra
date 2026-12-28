@@ -276,7 +276,7 @@ export function LpPage() {
             />
             <div className="lp-about-text">
               <h2 id="lp-sobre" className="lp-h2">
-                Prazer, eu sou o Daniel Bezerra
+                Prazer, eu sou o <span className="lp-accent">Daniel Bezerra</span>
               </h2>
               <p>
                 Há 16 anos trabalho com tráfego pago, páginas de conversão e dados. Quem planeja

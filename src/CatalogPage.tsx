@@ -95,7 +95,7 @@ export function CatalogPage() {
 
       <Header links={CATALOG_NAV} homeHref="/" whatsappMessage={CATALOG_MESSAGE} />
 
-      <main id="conteudo">
+      <main id="conteudo" className="cat-page">
         <section className="cat-hero" id="topo" aria-label="Apresentação">
           <div className="wrap cat-hero-grid">
             <div className="cat-hero-copy">
@@ -200,7 +200,7 @@ export function CatalogPage() {
         </section>
 
         <section
-          className="section section--night"
+          className="section cat-how"
           id="como-funciona"
           aria-labelledby="como-funciona-title"
         >
@@ -209,7 +209,7 @@ export function CatalogPage() {
               <h2 id="como-funciona-title" className="h2">
                 Feito para o comércio local, que vende conversando
               </h2>
-              <p className="body-copy body-copy--night">
+              <p className="body-copy">
                 Seu cliente quer perguntar o tamanho, combinar a entrega e saber se tem na loja. O
                 catálogo leva essa conversa para o WhatsApp já com os produtos escolhidos.
               </p>
@@ -221,7 +221,7 @@ export function CatalogPage() {
                     <span className="step-bar" style={{ width: `${(index + 1) * 25}%` }} />
                   </div>
                   <h3 className="h3">{step.title}</h3>
-                  <p className="body-copy body-copy--night">{step.description}</p>
+                  <p className="body-copy">{step.description}</p>
                 </li>
               ))}
             </ol>
@@ -238,7 +238,7 @@ export function CatalogPage() {
           </div>
         </section>
 
-        <section className="section section--soft" id="recursos" aria-labelledby="recursos-title">
+        <section className="section cat-beige" id="recursos" aria-labelledby="recursos-title">
           <div className="wrap cat-included">
             <div className="head">
               <h2 id="recursos-title" className="h2">
@@ -259,7 +259,7 @@ export function CatalogPage() {
           </div>
         </section>
 
-        <section className="section" id="preco" aria-labelledby="preco-title">
+        <section className="section pricing" id="preco" aria-labelledby="preco-title">
           <div className="wrap price-grid">
             <div className="price-offer price-card price-card--featured">
               <h2 id="preco-title" className="h2">
@@ -311,7 +311,7 @@ export function CatalogPage() {
           </div>
         </section>
 
-        <section className="section section--soft" aria-labelledby="depois-title">
+        <section className="section cat-beige" aria-labelledby="depois-title">
           <div className="wrap stack-lg">
             <div className="head">
               <h2 id="depois-title" className="h2">
@@ -332,7 +332,7 @@ export function CatalogPage() {
           </div>
         </section>
 
-        <section className="section" id="duvidas" aria-labelledby="duvidas-title">
+        <section className="section questions" id="duvidas" aria-labelledby="duvidas-title">
           <div className="wrap faq-grid">
             <div className="head faq-head">
               <h2 id="duvidas-title" className="h2">
@@ -379,7 +379,7 @@ export function CatalogPage() {
           </div>
         </section>
 
-        <section className="section section--soft" id="contato" aria-labelledby="contato-title">
+        <section className="section contact" id="contato" aria-labelledby="contato-title">
           <div className="wrap contact-grid">
             <div className="stack-md">
               <h2 id="contato-title" className="h2">

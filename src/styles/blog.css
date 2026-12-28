@@ -697,3 +697,131 @@
     transform: none;
   }
 }
+
+/* ------------------------------------------------------ Nova identidade */
+.blog {
+  --blue: #9602c7;
+  --blue-ink: var(--brand);
+  --blue-tint: var(--brand-tint);
+}
+
+.blog:has(.blog-index) {
+  background: var(--hero-bg);
+}
+
+.post-card-cover,
+.post-card:not(.post-card--featured) .post-card-cover {
+  border: 2px solid var(--brand);
+  border-bottom-width: 6px;
+  border-radius: 24px;
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.post-card--featured .post-card-cover {
+  border-bottom-width: 8px;
+  border-radius: 28px;
+}
+
+.post-card-cover img {
+  display: block;
+}
+
+.post-card-cover::after {
+  border: 2px solid var(--brand);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23460062' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .post-card:hover .post-card-cover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 0 var(--brand);
+  }
+}
+
+.post-category {
+  align-self: flex-start;
+  padding: 3px 14px;
+  border: 2px solid var(--brand);
+  border-bottom-width: 4px;
+  border-radius: 1000px;
+  background: var(--brand-tint);
+}
+
+.post-head h1 {
+  font-weight: 700;
+}
+
+.post-cover img {
+  display: block;
+  border: 2px solid var(--brand);
+  border-bottom-width: 8px;
+  border-radius: 28px;
+}
+
+.post-answer {
+  border: 2px solid var(--brand);
+  border-bottom-width: 6px;
+}
+
+.post-answer h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.toc {
+  border: 2px solid var(--brand-mid);
+  border-bottom-width: 5px;
+  border-radius: 20px;
+  background: var(--bg);
+}
+
+.toc summary {
+  font-family: var(--font-title);
+  font-weight: 700;
+}
+
+.post-cta {
+  border: 2px solid #c99bdd;
+  border-bottom-width: 6px;
+  border-radius: 24px;
+  background: var(--brand);
+  color: #e0cbea;
+}
+
+.table-scroll {
+  border: 2px solid var(--brand-mid);
+  border-bottom-width: 5px;
+  border-radius: 20px;
+}
+
+.prose th {
+  background: var(--brand-tint);
+  color: var(--brand);
+}
+
+.prose td {
+  border-top-color: var(--brand-mid);
+}
+
+.post-faq .faq-item .prose p {
+  padding: 0 24px 22px;
+}
+
+.byline img,
+.post-author img {
+  border: 2px solid var(--brand);
+}
+
+.post-author {
+  border-top: 2px solid var(--brand-mid);
+}
+
+.blog :focus-visible {
+  outline-color: var(--brand);
+}
+
+.post-cta :focus-visible {
+  outline-color: #fff;
+}

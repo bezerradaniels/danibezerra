@@ -6,7 +6,7 @@ resposta: Para aparecer no ChatGPT e na IA do Google, seu site precisa ser acess
 categoria: SEO e IA
 palavras_chave: como aparecer no ChatGPT, GEO, AEO, AXO, AI Overviews, SEO para IA
 data: 2026-12-27
-capa_alt: Balão de conversa branco com uma estrela azul no centro
+capa_alt: Balão de conversa branco com uma estrela roxa no centro
 ---
 
 Cada vez mais gente pergunta à IA antes de abrir um site. A boa notícia é que o trabalho para ser citado se parece muito com o de um site bem feito. A má notícia é que surgiram siglas demais. Vamos por partes.

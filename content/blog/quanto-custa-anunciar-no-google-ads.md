@@ -6,7 +6,7 @@ resposta: Anunciar no Google Ads custa o que você definir, porque a plataforma 
 categoria: Google Ads
 palavras_chave: quanto custa anunciar no Google Ads, verba Google Ads, custo por clique, gestão de Google Ads preço
 data: 2026-12-27
-capa_alt: Lupa azul com uma moeda no lugar da lente
+capa_alt: Lupa roxa com uma moeda no lugar da lente
 ---
 
 Quem pergunta quanto custa anunciar no Google quase sempre quer saber outra coisa: quanto preciso investir para isso trazer cliente? Dá para responder às duas com uma conta simples.

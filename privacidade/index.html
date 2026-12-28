@@ -7,7 +7,7 @@
   <meta name="description" content="Quais dados o site danibezerra.com coleta, para que são usados, com quem são compartilhados e como pedir cópia, correção ou exclusão." />
   <link rel="canonical" href="https://danibezerra.com/privacidade/" />
   <link rel="icon" href="/assets/favicon/favicon.svg" type="image/svg+xml" />
-  <meta name="theme-color" content="#06080d" />
+  <meta name="theme-color" content="#f8f6f2" />
   <style>
     @font-face {
       font-family: "Figtree";
@@ -18,12 +18,12 @@
       unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
     @font-face {
-      font-family: "Figtree";
+      font-family: "Inter Tight";
       font-style: normal;
-      font-weight: 300 900;
+      font-weight: 100 900;
       font-display: swap;
-      src: url("/assets/fonts/figtree-latin-ext.woff2") format("woff2");
-      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      src: url("/assets/fonts/inter-tight-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
     @font-face {
       font-family: "Inter Tight";
@@ -45,34 +45,48 @@
     h1, h2, h3, header a { font-family: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     body {
       margin: 0;
-      background: #fff;
-      color: #0b0d12;
+      background: #f8f6f2;
+      color: #202124;
       font: 400 17px/1.65 "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-underline-offset: 3px; }
-    a:focus-visible { outline: 3px solid #2f6feb; outline-offset: 3px; border-radius: 6px; }
-    header { background: #06080d; color: #fff; padding: 16px 20px; }
+    a:focus-visible { outline: 3px solid #460062; outline-offset: 3px; border-radius: 6px; }
+    header { padding: 16px 20px; }
     header div { max-width: 720px; margin: 0 auto; }
-    header a { display: inline-flex; align-items: center; min-height: 44px; font-size: 18px; font-weight: 700; letter-spacing: -0.03em; text-decoration: none; }
-    main { max-width: 760px; margin: 0 auto; padding: clamp(48px, 8vw, 88px) 20px 96px; overflow-wrap: break-word; }
-    h1 { margin: 0 0 12px; font-size: clamp(32px, 6vw, 56px); line-height: 1.04; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance; }
-    h2 { margin: 48px 0 12px; font-size: 22px; line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; }
-    h3 { margin: 28px 0 8px; font-size: 17px; font-weight: 600; }
+    header a { display: inline-flex; align-items: baseline; gap: 3px; padding: 8px 0; font: 700 21px/28px "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: -0.03em; text-decoration: none; }
+    header i { width: 7px; height: 7px; border-radius: 50%; background: #460062; }
+    main { max-width: 760px; margin: 0 auto; padding: clamp(32px, 6vw, 64px) 20px 96px; overflow-wrap: break-word; }
+    h1, h2, h3 { font-family: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 700; }
+    h1 { margin: 0 0 16px; font-size: clamp(36px, 6vw, 60px); line-height: 1.02; letter-spacing: -0.04em; text-wrap: balance; color: #460062; }
+    h2 { margin: 48px 0 12px; font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; }
+    h3 { margin: 28px 0 8px; font-size: 18px; }
     p, ul { margin: 0 0 16px; }
     ul { padding-left: 22px; }
     li { margin-bottom: 8px; }
-    main p, main li { color: #3d4654; text-wrap: pretty; }
-    main a { color: #1f57c9; }
-    .data { font-size: 14px; color: #566070; margin-bottom: 32px; }
-    footer { border-top: 1px solid #e6eaf0; padding: 24px 20px 40px; font-size: 14px; color: #566070; }
+    li::marker { color: #9602c7; }
+    main p, main li { color: #3c4043; text-wrap: pretty; }
+    main p a, main li a { color: #460062; font-weight: 500; }
+    .data { font-size: 15px; color: #5f6368; margin-bottom: 32px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 10px 26px; border: 2px solid #460062; border-bottom-width: 5px; border-radius: 1000px; background: #f4eaf8; color: #460062; font: 600 17px/1.3 "Figtree", system-ui, sans-serif; text-decoration: none; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .btn--go { border-color: #00a36c; background: #e0f8ef; color: #00694a; }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .btn:hover { transform: translateY(-3px); box-shadow: 0 3px 0 #460062; }
+      .btn--go:hover { box-shadow: 0 3px 0 #00a36c; }
+    }
+    .btn:active { border-bottom-width: 2px; transform: translateY(3px); box-shadow: none; }
+    footer { background: #460062; color: #e0cbea; padding: 32px 20px 48px; font-size: 15px; }
     footer div { max-width: 720px; margin: 0 auto; }
+    footer nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
     footer a { display: inline-flex; align-items: center; min-height: 44px; }
+    footer a:hover { color: #fff; }
+    footer a:focus-visible { outline-color: #fff; }
   </style>
 </head>
 <body>
   <header>
-    <div><a href="/">Daniel Bezerra</a></div>
+    <div><a href="/" aria-label="Dani Bezerra, página inicial">Dani Bezerra<i aria-hidden="true"></i></a></div>
   </header>
 
   <main>

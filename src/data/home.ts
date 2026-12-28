@@ -13,6 +13,16 @@ export interface ServiceCardData {
   serviceValue: string;
 }
 
+export interface ServiceHighlight {
+  icon: 'search' | 'heart' | 'page' | 'site' | 'chart' | 'rank' | 'spark' | 'catalog';
+  name: string;
+  description: string;
+  /** Opção de SERVICE_OPTIONS que já vai marcada no formulário. */
+  serviceValue?: (typeof SERVICE_OPTIONS)[number];
+  /** Serviço com página própria. */
+  href?: string;
+}
+
 export interface ProblemItem {
   title: string;
   description: string;
@@ -22,7 +32,6 @@ export interface ProblemItem {
 export interface MethodStep {
   title: string;
   description: string;
-  progress: number;
 }
 
 export interface PortfolioItem {
@@ -152,6 +161,58 @@ export const SERVICES: ServiceCardData[] = [
   },
 ];
 
+/** O que a home mostra. SERVICES, acima, continua sendo a fonte dos dados para buscadores e IAs. */
+export const SERVICE_HIGHLIGHTS: ServiceHighlight[] = [
+  {
+    icon: 'search',
+    name: 'Google Ads',
+    description: 'Pesquisa, Performance Max e YouTube para quem já procura o que você vende.',
+    serviceValue: 'Google Ads',
+  },
+  {
+    icon: 'heart',
+    name: 'Meta Ads',
+    description: 'Criativos e públicos no Instagram e no Facebook para despertar o interesse.',
+    serviceValue: 'Meta Ads',
+  },
+  {
+    icon: 'page',
+    name: 'Landing pages',
+    description: 'Páginas de campanha com oferta clara e caminho direto para o WhatsApp.',
+    serviceValue: 'Criação de sites',
+  },
+  {
+    icon: 'site',
+    name: 'Sites',
+    description: 'Sites rápidos, que funcionam bem no celular e ficam no seu domínio.',
+    serviceValue: 'Criação de sites',
+  },
+  {
+    icon: 'chart',
+    name: 'GA4 e mensuração',
+    description: 'GA4, Tag Manager e API de Conversões mostram qual anúncio trouxe o cliente.',
+    serviceValue: 'GA4 e mensuração',
+  },
+  {
+    icon: 'rank',
+    name: 'SEO',
+    description: 'Ajustes técnicos para aparecer nas buscas do seu segmento sem pagar por clique.',
+    serviceValue: 'SEO',
+  },
+  {
+    icon: 'spark',
+    name: 'Respostas de IA',
+    description: 'AEO e GEO para sua marca ser citada no ChatGPT e na IA do Google.',
+    serviceValue: 'SEO',
+  },
+  {
+    icon: 'catalog',
+    name: 'Catálogo digital',
+    description: 'Seus produtos em uma página, com o pedido chegando pelo WhatsApp.',
+    href: '/catalogo/',
+  },
+];
+
 export const PROBLEMS: ProblemItem[] = [
   {
     title: 'Campanhas no escuro, sem mensuração',
@@ -173,36 +234,33 @@ export const PROBLEMS: ProblemItem[] = [
   },
 ];
 
+/** As quatro primeiras são feitas uma vez; as outras se repetem toda semana. */
+export const METHOD_BASE_COUNT = 4;
+
 export const METHOD_STEPS: MethodStep[] = [
   {
     title: 'Diagnóstico',
     description: 'Entendo o negócio, a verba de mídia, a oferta e qual meta precisa melhorar.',
-    progress: 18,
   },
   {
     title: 'Mensuração',
     description: 'Configuro GA4, Tag Manager, eventos de WhatsApp e API de Conversões.',
-    progress: 34,
   },
   {
     title: 'Estrutura e página',
     description: 'Organizo campanhas por intenção e ajusto a página de destino para converter.',
-    progress: 50,
   },
   {
     title: 'Campanhas no ar',
     description: 'Subo Google Ads e Meta Ads com segmentação, criativos e palavras-chave negativas.',
-    progress: 68,
   },
   {
     title: 'Otimização semanal',
     description: 'Corto desperdícios, testo anúncios e realoco verba para o que gera lead qualificado.',
-    progress: 84,
   },
   {
     title: 'Relatório e escala',
     description: 'Você acompanha custo por lead e retorno real, com acesso total às suas contas.',
-    progress: 100,
   },
 ];
 

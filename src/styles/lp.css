@@ -978,3 +978,214 @@ html:is([data-motion='paused'], [data-motion='reduced']) .lp-logos[aria-hidden] 
     height: 80px;
   }
 }
+
+/* ------------------------------------------------------ Nova identidade */
+.lp-shell {
+  background: var(--hero-bg);
+  font-family: var(--font-brand);
+}
+
+.lp-sub,
+.lp-includes p,
+.lp-about-text > p,
+.lp-close-action p {
+  font-family: "Inter Tight", var(--font-brand);
+}
+
+.lp-shell :focus-visible {
+  outline-color: var(--brand);
+}
+
+.lp-header,
+.lp-stage::before {
+  background: var(--brand);
+}
+
+.lp-header .brand-dot {
+  background: #dd9bf5;
+}
+
+/* Todos os botões da página levam ao WhatsApp: verde claro, como na home. */
+.lp-shell .lp-wa-btn {
+  border: 2px solid #00a36c;
+  border-bottom-width: 5px;
+  background: #e0f8ef;
+  color: #00694a;
+  font-weight: 600;
+  transition:
+    background-color 180ms var(--ease-out),
+    transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lp-shell .lp-wa-btn svg,
+.lp-shell .lp-wa-btn svg path {
+  color: #00694a;
+  fill: #00694a;
+}
+
+.lp-shell .lp-wa-btn--lg {
+  font-size: 18px;
+}
+
+.lp-shell .lp-wa-btn--lg svg {
+  width: 24px;
+  height: 24px;
+}
+
+.lp-shell .lp-wa-btn:hover {
+  background: #c9f1e1;
+  transform: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lp-shell .lp-wa-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 0 #00a36c;
+  }
+
+  .lp-shell .lp-wa-btn--sm:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 0 #00a36c;
+  }
+}
+
+.lp-shell .lp-wa-btn:active {
+  border-bottom-width: 2px;
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+/* Animação: roxo no lugar do azul da interface. O logo do Google Ads mantém as cores dele. */
+.lp-funnel {
+  overflow: hidden;
+  border: 2px solid #c99bdd;
+  border-bottom-width: 8px;
+  border-radius: 28px;
+  box-shadow: none;
+}
+
+.funnel {
+  --color-blue-50: #f4eaf8;
+  --color-blue-500: #9602c7;
+  --color-blue-600: #9602c7;
+  --color-blue-700: #460062;
+}
+
+.funnel svg path[d='m12 5 7 13'] {
+  stroke: #1a73e8;
+}
+
+.lp-h1,
+.lp-h2 {
+  font-weight: 700;
+}
+
+.lp-h1 .hero-word,
+.lp-accent {
+  color: #9602c7;
+}
+
+.lp-sub {
+  font-size: 18px;
+}
+
+.lp-hero {
+  --lp-hero-bg: var(--hero-bg);
+}
+
+.lp-clients-title {
+  font-weight: 600;
+}
+
+.lp-clients,
+.lp-faq {
+  background: var(--bg);
+}
+
+.lp-faq {
+  box-shadow: 0 0 0 100vmax var(--bg);
+  clip-path: inset(0 -100vmax);
+}
+
+.lp-included {
+  background: var(--brand-tint);
+  box-shadow: 0 0 0 100vmax var(--brand-tint);
+}
+
+.lp-faq details p {
+  font-family: "Inter Tight", var(--font-brand);
+}
+
+.lp-faq summary::after {
+  border-color: #9602c7;
+}
+
+.lp-includes li {
+  border: 2px solid var(--brand);
+  border-bottom-width: 6px;
+  border-radius: 24px;
+  background: var(--bg);
+}
+
+.lp-include-icon {
+  color: #9602c7;
+}
+
+.lp-includes h3 {
+  font-weight: 700;
+}
+
+.lp-about {
+  background: var(--hero-bg);
+}
+
+.lp-portrait {
+  border: 2px solid var(--brand);
+  border-bottom-width: 8px;
+  border-radius: 40px;
+}
+
+.lp-about-text > h3 {
+  font-weight: 700;
+}
+
+/* Preço em cartão, para não encostar no rodapé da mesma cor. */
+.lp-close {
+  padding: var(--lp-section) var(--lp-pad);
+  background: var(--bg);
+}
+
+.lp-close-in {
+  align-items: center;
+  max-width: calc(1440px - 2 * var(--lp-pad));
+  padding: clamp(28px, 4.5vw, 64px);
+  border: 2px solid #c99bdd;
+  border-bottom-width: 8px;
+  border-radius: 32px;
+  background: var(--brand);
+}
+
+.lp-price {
+  color: #dd9bf5;
+}
+
+.lp-close-action p {
+  color: #e0cbea;
+}
+
+.lp-close :focus-visible,
+.lp-header :focus-visible,
+.lp-footer :focus-visible {
+  outline-color: #ffffff;
+}
+
+.lp-footer {
+  background: var(--brand);
+  color: #e0cbea;
+}
+
+.lp-footer-links a {
+  color: #e0cbea;
+  text-decoration-color: #c99bdd;
+}

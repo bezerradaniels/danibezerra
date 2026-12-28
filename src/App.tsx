@@ -3,7 +3,9 @@ import { buildStructuredData } from './agent';
 import { ContactForm } from './components/ContactForm';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { HeroAnimation } from './components/HeroAnimation';
 import { LineIcon, WhatsAppIcon } from './components/Icons';
+import { ServiceGlyph } from './components/ServiceGlyphs';
 import { MotionToggle } from './components/MotionToggle';
 import { isOnlineHours } from './onlineHours';
 import { useHydrated } from './useHydrated';
@@ -15,183 +17,122 @@ import {
   CERTIFICATIONS,
   CLIENTS,
   FAQS,
+  METHOD_BASE_COUNT,
   METHOD_STEPS,
   PORTFOLIO,
   PRICE_INCLUDES,
   PROBLEMS,
-  SERVICES,
+  SERVICE_HIGHLIGHTS,
   SITE,
   getWhatsAppUrl,
+  type MethodStep,
   type PortfolioItem,
 } from './data/home';
 
-function ProblemVisual({ visual }: { visual: 'dark-funnel' | 'wasted-clicks' | 'weak-page' }) {
-  if (visual === 'dark-funnel') {
-    return (
-      <div
-        className="problem-scene"
-        role="img"
-        aria-label="O clique no anúncio foi registrado, mas conversa e venda ficaram sem registro."
-      >
-        <div className="scene-funnel" aria-hidden="true">
-          <div className="scene-step">
-            <span className="scene-dot scene-dot--ok">✓</span>
-            <span>
-              Clique
-              <small>registrado</small>
-            </span>
-          </div>
-          <div className="scene-step">
-            <span className="scene-dot scene-dot--miss">?</span>
-            <span>
-              Conversa
-              <small>sem registro</small>
-            </span>
-          </div>
-          <div className="scene-step">
-            <span className="scene-dot scene-dot--miss">?</span>
-            <span>
-              Venda
-              <small>sem registro</small>
-            </span>
-          </div>
-        </div>
-      </div>
-    );
-  }
+type SceneRow = { mark: '✓' | '×' | '?'; text: string; note?: string };
 
-  if (visual === 'wasted-clicks') {
-    return (
-      <div
-        className="problem-scene"
-        role="img"
-        aria-label="Exemplo de cliques pagos por uma clínica: apenas buscas com intenção de compra trazem cliente."
-      >
-        <ul className="scene-queries" aria-hidden="true">
-          <li className="scene-query--ok">
-            <span style={{ color: 'var(--lime)' }}>✓</span>
-            implante dentário preço
-          </li>
-          <li className="scene-query--bad">
-            <span style={{ color: '#f28b82' }}>×</span>
-            curso de implante
-          </li>
-          <li className="scene-query--bad">
-            <span style={{ color: '#f28b82' }}>×</span>
-            vaga de dentista
-          </li>
-          <li className="scene-query--bad">
-            <span style={{ color: '#f28b82' }}>×</span>
-            implante grátis
-          </li>
-        </ul>
-      </div>
-    );
-  }
+/* Cada erro vira uma história de três passos: começo → o que deu errado → resultado. */
+const PROBLEM_SCENES: Record<
+  'dark-funnel' | 'wasted-clicks' | 'weak-page',
+  { label: string; start: string; title: string; site?: boolean; rows: SceneRow[]; end: string }
+> = {
+  'dark-funnel': {
+    label:
+      'Um cliente comprou, mas o relatório só registrou o clique no anúncio. A conversa no WhatsApp e a venda ficaram sem registro, e não dá para saber qual anúncio vendeu.',
+    start: 'Cliente comprou',
+    title: 'O que seu relatório mostra',
+    rows: [
+      { mark: '✓', text: 'Clicou no anúncio', note: 'Registrado' },
+      { mark: '?', text: 'Chamou no WhatsApp', note: 'Sem registro' },
+      { mark: '?', text: 'Fechou a compra', note: 'Sem registro' },
+    ],
+    end: 'Qual anúncio vendeu?',
+  },
+  'wasted-clicks': {
+    label:
+      'Exemplo de uma clínica que anuncia implante e paga por quatro cliques: um de quem quer comprar e três de quem procurava curso, emprego ou atendimento grátis.',
+    start: 'Você anuncia implante',
+    title: 'Quem clicou, e você pagou',
+    rows: [
+      { mark: '✓', text: 'implante dentário preço', note: 'Quer comprar' },
+      { mark: '×', text: 'curso de implante', note: 'Quer estudar' },
+      { mark: '×', text: 'vaga de dentista', note: 'Quer emprego' },
+      { mark: '×', text: 'implante grátis', note: 'Não quer pagar' },
+    ],
+    end: '3 de 4 cliques perdidos',
+  },
+  'weak-page': {
+    label:
+      'A pessoa clicou no anúncio, mas a página demora para abrir, não mostra a oferta e não tem botão de WhatsApp. O cliente foi embora.',
+    start: 'Clicou no anúncio',
+    title: 'suaempresa.com.br',
+    site: true,
+    rows: [
+      { mark: '×', text: 'Demora para abrir' },
+      { mark: '×', text: 'Não mostra a oferta' },
+      { mark: '×', text: 'Não tem botão de WhatsApp' },
+    ],
+    end: 'Cliente foi embora',
+  },
+};
 
+function ProblemVisual({ visual }: { visual: keyof typeof PROBLEM_SCENES }) {
+  const scene = PROBLEM_SCENES[visual];
   return (
-    <div
-      className="problem-scene"
-      role="img"
-      aria-label="Exemplo de página lenta, sem oferta clara e sem caminho direto para o WhatsApp."
-    >
-      <div className="scene-page" aria-hidden="true">
-        <span style={{ color: 'var(--night-3)' }}>suaempresa.com.br</span>
-        <div className="scene-progress">
-          <span />
+    <div className="problem-scene" role="img" aria-label={scene.label}>
+      <div className="scene-journey" aria-hidden="true">
+        <div className="scene-pill scene-pill--ok">
+          <span>✓</span>
+          {scene.start}
         </div>
-        <div className="scene-page-box">Imagem carregando...</div>
-        <strong style={{ color: '#fff', fontWeight: 500 }}>Bem-vindo ao nosso site</strong>
-        <div className="scene-page-cta">Cadê o WhatsApp?</div>
+        <div className="scene-browser">
+          <div className={`scene-browser-bar${scene.site ? '' : ' scene-browser-bar--title'}`}>
+            {scene.site && (
+              <>
+                <i />
+                <i />
+                <i />
+              </>
+            )}
+            {scene.title}
+          </div>
+          {scene.site && (
+            <div className="scene-loading">
+              <span />
+            </div>
+          )}
+          <ul>
+            {scene.rows.map((row) => (
+              <li key={row.text} className={row.mark === '✓' ? 'is-ok' : undefined}>
+                <span>{row.mark}</span>
+                <div>
+                  {row.text}
+                  {row.note && <small>{row.note}</small>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="scene-pill scene-pill--lost">
+          <span>{visual === 'dark-funnel' ? '?' : '×'}</span>
+          {scene.end}
+        </div>
       </div>
     </div>
   );
 }
 
-function ServiceIcon({ variant }: { variant: 'ads' | 'web' | 'data' }) {
-  if (variant === 'ads') {
-    return (
-      <svg
-        viewBox="0 0 28 28"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <circle className="svc-anim-pulse" cx="14" cy="14" r="10.5" />
-        <circle cx="14" cy="14" r="6.5" />
-        <circle cx="14" cy="14" r="2.25" fill="currentColor" stroke="none" />
-      </svg>
-    );
-  }
-
-  if (variant === 'web') {
-    return (
-      <svg
-        viewBox="0 0 28 28"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <rect x="3" y="4.5" width="22" height="19" rx="3" />
-        <line x1="3" y1="10" x2="25" y2="10" />
-        <circle cx="6.5" cy="7.25" r="0.85" fill="currentColor" stroke="none" />
-        <circle cx="9.5" cy="7.25" r="0.85" fill="currentColor" stroke="none" />
-        <g className="svc-anim-slide">
-          <rect x="6.5" y="13.5" width="8.5" height="6.5" rx="1.25" />
-          <line x1="18" y1="15" x2="21.5" y2="15" />
-          <line x1="18" y1="18.5" x2="20.5" y2="18.5" />
-        </g>
-      </svg>
-    );
-  }
-
+function JourneyStep({ number, step }: { number: number; step: MethodStep }) {
   return (
-    <svg
-      viewBox="0 0 28 28"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <line x1="4" y1="23" x2="24" y2="23" />
-      <rect
-        className="svc-anim-bar-1"
-        x="6"
-        y="15"
-        width="3.5"
-        height="8"
-        rx="1"
-        fill="currentColor"
-        stroke="none"
-      />
-      <rect
-        className="svc-anim-bar-2"
-        x="12.25"
-        y="11"
-        width="3.5"
-        height="12"
-        rx="1"
-        fill="currentColor"
-        stroke="none"
-      />
-      <rect
-        className="svc-anim-bar-3"
-        x="18.5"
-        y="7"
-        width="3.5"
-        height="16"
-        rx="1"
-        fill="currentColor"
-        stroke="none"
-      />
-      <path d="M6 10.5L12 6.5L16.5 8.5L22.5 4" />
-      <path d="M19.5 4H22.5V7" />
-    </svg>
+    <li>
+      <span className="journey-node" aria-hidden="true">
+        {number}
+      </span>
+      <div>
+        <h3>{step.title}</h3>
+        <p>{step.description}</p>
+      </div>
+    </li>
   );
 }
 
@@ -300,7 +241,7 @@ export function App() {
       )}
 
       <main id="conteudo">
-        {/* Hero monumental centralizado com palco amplo abaixo */}
+        {/* Hero em duas colunas: texto e animação */}
         <section className="hero" id="topo" aria-label="Apresentação">
           <div className="wrap hero-inner">
             <div className="hero-copy">
@@ -336,18 +277,7 @@ export function App() {
               </div>
             </div>
 
-            <div className="hero-stage">
-              <picture>
-                <source media="(max-width: 480px)" srcSet="/assets/hero-bg-mobile.webp" />
-                <img
-                  className="hero-portrait"
-                  src="/assets/hero-bg.webp"
-                  alt="Daniel Bezerra tomando café enquanto trabalha no notebook em um ambiente moderno"
-                  fetchPriority="high"
-                  decoding="async"
-                />
-              </picture>
-            </div>
+            <HeroAnimation motion={motion} />
           </div>
         </section>
 
@@ -401,7 +331,7 @@ export function App() {
         </section>
 
         {/* Serviços */}
-        <section id="servicos" className="section section--slate" aria-labelledby="servicos-title">
+        <section id="servicos" className="section section--slate services" aria-labelledby="servicos-title">
           <div className="wrap stack-lg">
             <div className="head head--center">
               <h2 id="servicos-title" className="h2">
@@ -414,35 +344,45 @@ export function App() {
               </p>
             </div>
 
-            <div className="services-grid">
-              {SERVICES.map((service) => (
-                <article key={service.key} className="service-card">
-                  <div className="service-icon" aria-hidden="true">
-                    <ServiceIcon variant={service.key} />
-                  </div>
-                  <h3 className="service-card-title">{service.name}</h3>
-                  <p className="service-card-desc">{service.description}</p>
-                  <ul className="service-points">
-                    {service.bullets.map((bullet) => (
-                      <li key={bullet.text}>{bullet.text}</li>
-                    ))}
-                  </ul>
-                  <a
-                    href="#contato"
-                    className="service-link"
-                    onClick={() => setSelectedService(service.serviceValue)}
-                  >
-                    Solicitar este serviço
-                    <span aria-hidden="true">→</span>
-                  </a>
-                </article>
+            <ul className="services-list">
+              {SERVICE_HIGHLIGHTS.map((service) => (
+                <li key={service.name}>
+                  <ServiceGlyph icon={service.icon} />
+                  <h3>
+                    <a
+                      href={service.href ?? '#contato'}
+                      onClick={() => service.serviceValue && setSelectedService(service.serviceValue)}
+                    >
+                      {service.name}
+                    </a>
+                  </h3>
+                  <p>{service.description}</p>
+                </li>
               ))}
+            </ul>
+
+            <div className="section-cta">
+              <a
+                className="btn btn--primary"
+                data-cta="whatsapp_servicos"
+                href={getWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="btn-in">
+                  <WhatsAppIcon className="btn-icon" />
+                  <span>Falar no WhatsApp</span>
+                  <span className="btn-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </span>
+              </a>
             </div>
           </div>
         </section>
 
         {/* Os 3 erros (faixa escura) */}
-        <section className="section section--night" aria-labelledby="problema-title">
+        <section className="section section--night problems" aria-labelledby="problema-title">
           <div className="wrap problems-layout">
             <div className="problems-sticky">
               <h2 id="problema-title" className="h2 h2--feature">
@@ -478,9 +418,9 @@ export function App() {
         </section>
 
         {/* Método */}
-        <section className="section section--soft" id="metodo" aria-labelledby="metodo-title">
+        <section className="section method" id="metodo" aria-labelledby="metodo-title">
           <div className="wrap stack-lg">
-            <div className="head">
+            <div className="head method-head">
               <h2 id="metodo-title" className="h2 h2--feature">
                 Seis etapas, <span className="grad-text">nenhuma surpresa</span> no caminho
               </h2>
@@ -490,19 +430,31 @@ export function App() {
               </p>
             </div>
 
-            <ol className="steps">
-              {METHOD_STEPS.map((step, idx) => (
-                <li key={step.title}>
-                  <div className="step-bar-track" aria-hidden="true">
-                    <span className="step-bar" style={{ width: `${step.progress}%` }} />
-                  </div>
-                  <h3 className="h3">
-                    {idx + 1}. {step.title}
-                  </h3>
-                  <p className="body-copy">{step.description}</p>
-                </li>
-              ))}
-            </ol>
+            <div className="journey">
+              <p className="journey-tag">Montagem da base</p>
+              <ol className="journey-base">
+                {METHOD_STEPS.slice(0, METHOD_BASE_COUNT).map((step, idx) => (
+                  <JourneyStep key={step.title} number={idx + 1} step={step} />
+                ))}
+              </ol>
+              <span className="journey-down" aria-hidden="true">
+                ↓
+              </span>
+              <div className="journey-loop">
+                <i className="journey-dot" aria-hidden="true" />
+                <ol start={METHOD_BASE_COUNT + 1}>
+                  {METHOD_STEPS.slice(METHOD_BASE_COUNT).map((step, idx) => (
+                    <JourneyStep key={step.title} number={METHOD_BASE_COUNT + idx + 1} step={step} />
+                  ))}
+                </ol>
+                <p className="journey-tag journey-tag--loop">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                    <path d="M20 11a8 8 0 0 0-14.5-3.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14.5 3.5L20 15M20 20v-5h-5" />
+                  </svg>
+                  Repete toda semana
+                </p>
+              </div>
+            </div>
 
             <div className="method-foot">
               <a
@@ -522,13 +474,13 @@ export function App() {
         </section>
 
         {/* Portfólio */}
-        <section className="section section--night" id="portfolio" aria-labelledby="portfolio-title">
+        <section className="section portfolio" id="portfolio" aria-labelledby="portfolio-title">
           <div className="wrap stack-lg">
             <div className="head head--center">
               <h2 id="portfolio-title" className="h2 h2--feature">
-                Sites que criei, em <span className="grad-brand">segmentos diferentes</span>
+                Sites que criei, em <span className="grad-text">segmentos diferentes</span>
               </h2>
-              <p className="body-copy body-copy--night">
+              <p className="body-copy">
                 Páginas rápidas, pensadas para transformar o clique do Google e do Instagram em
                 contato qualificado.
               </p>
@@ -580,11 +532,29 @@ export function App() {
                 </article>
               ))}
             </div>
+
+            <div className="section-cta">
+              <a
+                className="btn btn--primary"
+                data-cta="whatsapp_portfolio"
+                href={getWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="btn-in">
+                  <WhatsAppIcon className="btn-icon" />
+                  <span>Falar no WhatsApp</span>
+                  <span className="btn-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </span>
+              </a>
+            </div>
           </div>
         </section>
 
         {/* Sobre, trajetória e certificações */}
-        <section className="section section--soft" id="sobre" aria-labelledby="sobre-title">
+        <section className="section about" id="sobre" aria-labelledby="sobre-title">
           <div className="wrap stack-lg">
             <div className="about-grid">
               <div className="about-media">
@@ -650,12 +620,9 @@ export function App() {
 
             <div className="career-block">
               <h3 className="h3">Trajetória profissional</h3>
-              <ol className="career-timeline">
+              <ol className="career-grid">
                 {CAREER.map((item, index) => (
-                  <li
-                    key={item.period}
-                    className={index === 0 ? 'career-row is-current' : 'career-row'}
-                  >
+                  <li key={item.period} className={index === 0 ? 'is-current' : undefined}>
                     <span className="career-period">{item.period}</span>
                     <strong className="career-company">{item.company}</strong>
                   </li>
@@ -695,7 +662,7 @@ export function App() {
         </section>
 
         {/* Preço */}
-        <section className="section" id="preco" aria-labelledby="preco-title">
+        <section className="section pricing" id="preco" aria-labelledby="preco-title">
           <div className="wrap price-grid">
             <div className="price-offer price-card--featured">
               <h2 id="preco-title" className="h2 h2--feature">
@@ -735,7 +702,7 @@ export function App() {
         </section>
 
         {/* FAQ */}
-        <section className="section section--soft" id="faq" aria-labelledby="faq-title">
+        <section className="section questions" id="faq" aria-labelledby="faq-title">
           <div className="wrap faq-grid">
             <div className="head faq-head">
               <h2 id="faq-title" className="h2 h2--feature">
@@ -778,7 +745,7 @@ export function App() {
         </section>
 
         {/* Contato */}
-        <section className="section" id="contato" aria-labelledby="contato-title">
+        <section className="section contact" id="contato" aria-labelledby="contato-title">
           <div className="wrap contact-grid">
             <div className="stack-md">
               <h2 id="contato-title" className="h2 h2--feature">

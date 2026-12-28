@@ -6,7 +6,7 @@ resposta: Comece pelo Google Ads se as pessoas já pesquisam pelo que você vend
 categoria: Estratégia
 palavras_chave: Google Ads ou Meta Ads, diferença entre Google Ads e Meta Ads, anunciar no Instagram ou Google
 data: 2026-12-27
-capa_alt: Uma lupa azul ao lado de um coração vermelho
+capa_alt: Uma lupa roxa ao lado de um coração lilás
 ---
 
 Não existe plataforma melhor para todo mundo. Existe a que combina com o jeito como o seu cliente compra. A pergunta que resolve quase tudo é: **ele já procura pelo que eu vendo?**
