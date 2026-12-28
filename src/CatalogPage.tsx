@@ -35,6 +35,9 @@ const CONTACT_CLIENTS = CLIENTS.filter((client) =>
   ['Gráfica Inova Print', 'Casa e Bebê', 'Academia Hazak Fit', 'Solar Haus'].includes(client.name),
 );
 
+// A primeira é a que vai no HTML do build e a que fica sem animação.
+const HERO_CHANNELS = ['WhatsApp', 'Instagram', 'TikTok'];
+
 const url = `${SITE.url}/catalogo/`;
 
 const structuredData = {
@@ -71,13 +74,24 @@ export function CatalogPage() {
   const [openQuestions, setOpenQuestions] = useState<Set<string>>(() =>
     CATALOG_FAQS[0] ? new Set([CATALOG_FAQS[0].question]) : new Set(),
   );
+  const [channelIndex, setChannelIndex] = useState(0);
   useOffscreenPause();
+
+  useEffect(() => {
+    if (motion !== 'on') return;
+    const timer = window.setInterval(() => {
+      if (document.documentElement.dataset.motion === 'off') return;
+      setChannelIndex((prev) => (prev + 1) % HERO_CHANNELS.length);
+    }, 2600);
+    return () => window.clearInterval(timer);
+  }, [motion]);
 
   useEffect(() => {
     setPromo(isPromoOn(Date.now()));
     setStoreName(readStoreName());
   }, []);
 
+  const channel = HERO_CHANNELS[channelIndex] ?? HERO_CHANNELS[0];
   const whatsapp = getWhatsAppUrl(promo ? CATALOG_PROMO_MESSAGE : CATALOG_MESSAGE);
   const faqs = CATALOG_FAQS.filter((item) => promo || !item.promoOnly);
   const allFaqsOpen = faqs.length > 0 && faqs.every((item) => openQuestions.has(item.question));
@@ -100,7 +114,15 @@ export function CatalogPage() {
           <div className="wrap cat-hero-grid">
             <div className="cat-hero-copy">
               <h1>
-                Catálogo de produtos que vende pelo <span className="grad-brand">WhatsApp</span>
+                Catálogo de produtos que vende{' '}
+                <span className="cat-hero-line">
+                  pelo{' '}
+                  <span className="hero-rotator">
+                    <span key={channel} className="hero-word grad-brand">
+                      {channel}
+                    </span>
+                  </span>
+                </span>
               </h1>
               <p className="hero-sub">
                 Mostre seus produtos como em uma loja virtual, sem checkout. O pedido chega no seu
