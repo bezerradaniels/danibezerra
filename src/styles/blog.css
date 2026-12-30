@@ -578,7 +578,8 @@
       "head"
       "toc"
       "main"
-      "cta";
+      "cta"
+      "wl";
     grid-template-columns: minmax(0, 760px);
     justify-content: center;
     gap: 28px;
@@ -824,6 +825,140 @@
 
 .post-cta :focus-visible {
   outline-color: #fff;
+}
+
+/* Convite para agências: mais claro que o convite principal, para não disputar com ele. */
+.post-wl {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 24px;
+  border: 2px solid var(--brand);
+  border-bottom-width: 6px;
+  border-radius: 24px;
+  background: var(--brand-tint);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-decoration: none;
+  text-wrap: pretty;
+}
+
+.post-wl strong {
+  font-family: var(--font-title);
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--brand);
+}
+
+.post-wl-more {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-family: var(--font-title);
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.post-wl-more::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23460062' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (hover: hover) {
+  .post-wl:hover .post-wl-more {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .post-wl:hover .post-wl-more::after {
+    transform: translateX(4px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .post-wl {
+    grid-area: wl;
+    margin-top: -12px;
+  }
+}
+
+/* Notebook com tela baixa: só título e link, para sobrar espaço ao sumário. */
+@media (min-width: 1025px) and (max-height: 780px) {
+  .post-wl {
+    padding-block: 14px;
+  }
+
+  .post-wl > span:not(.post-wl-more) {
+    display: none;
+  }
+}
+
+/* Selos do Google Ads sobrepostos, com o "+" que leva à lista completa. */
+.author-certs {
+  display: flex;
+  margin-top: 16px;
+}
+
+.author-certs li + li {
+  margin-left: -9px;
+}
+
+.author-certs a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--brand);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px #fff;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.author-certs img {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.author-certs a.author-certs-more {
+  background: var(--brand-tint);
+}
+
+.author-certs-more span {
+  width: 18px;
+  height: 18px;
+  background:
+    linear-gradient(var(--brand), var(--brand)) center / 100% 3px no-repeat,
+    linear-gradient(var(--brand), var(--brand)) center / 3px 100% no-repeat;
+}
+
+.author-certs a:focus-visible {
+  z-index: 1;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .author-certs a:hover {
+    z-index: 1;
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 345px) {
+  .author-certs li + li {
+    margin-left: -20px;
+  }
 }
 
 /* ------------------------------------- Barra do WhatsApp (só no celular) */

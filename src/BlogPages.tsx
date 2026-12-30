@@ -6,13 +6,17 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { WhatsAppIcon } from './components/Icons';
 import { POSTS, formatDate, relatedPosts, slugify, type Post } from './data/blog';
-import { SITE, getWhatsAppUrl } from './data/home';
+import { CERTIFICATIONS, SITE, getWhatsAppUrl } from './data/home';
+import { WL_PATH } from './data/whitelabel';
 
 const BLOG_URL = `${SITE.url}/blog/`;
 const BLOG_TITLE = 'Blog de tráfego pago, Google Ads e SEO | Daniel Bezerra';
 const BLOG_DESCRIPTION =
   'Guias diretos sobre Google Ads, Meta Ads, mensuração, SEO e presença nas respostas de IA, para empresas de serviços, clínicas e PMEs.';
 const AVATAR = '/assets/daniel-bezerra-avatar.webp';
+
+// A certificação de Pesquisa em português usa o mesmo selo da versão em inglês: aqui entra uma só.
+const AUTHOR_CERTS = CERTIFICATIONS.filter((cert) => !cert.img.includes('ptbr'));
 
 const cover = (post: Post) => ({
   large: `/assets/blog/${post.slug}.webp`,
@@ -215,6 +219,12 @@ function BlogPost({ post }: { post: Post }) {
                 </span>
               </a>
             </section>
+            {/* Sem data-cta: no GTM, todo clique em data-cta conta como conversão no Google Ads. */}
+            <a className="post-wl" href={WL_PATH}>
+              <strong>Tem uma agência?</strong>
+              <span>Eu cuido do Google Ads e do Meta Ads dos seus clientes, com a sua marca.</span>
+              <span className="post-wl-more">Conhecer o white label</span>
+            </a>
           </div>
         </aside>
 
@@ -258,6 +268,26 @@ function BlogPost({ post }: { post: Post }) {
                 Trabalho há 16 anos com tráfego pago, páginas de conversão e dados. Sou certificado pelo Google
                 Ads e opero pessoalmente as campanhas dos meus clientes. <a href="/about/">Conheça meu trabalho</a>
               </p>
+              <ul className="author-certs" aria-label="Certificações oficiais Google Ads">
+                {AUTHOR_CERTS.map((cert) => (
+                  <li key={cert.url}>
+                    <a
+                      href={cert.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={cert.name}
+                      aria-label={`${cert.name}: ver certificado`}
+                    >
+                      <img src={cert.img} width={52} height={52} alt="" loading="lazy" decoding="async" />
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <a className="author-certs-more" href="/#certificacoes" title="Ver todas" aria-label="Ver todas as certificações">
+                    <span aria-hidden="true" />
+                  </a>
+                </li>
+              </ul>
             </div>
           </section>
         </div>
