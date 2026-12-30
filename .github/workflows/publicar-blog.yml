@@ -1,0 +1,51 @@
+# Vai em .github/workflows/publicar-blog.yml no repositório do site.
+# Quando um artigo muda, monta o site e envia a pasta dist, que a Hostinger publica.
+name: Publicar blog
+on:
+  push:
+    branches: [main]
+    paths: ['content/blog/**']
+  workflow_dispatch:
+    inputs:
+      conferir:
+        description: Só montar e guardar o resultado, sem publicar
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: publicar-blog
+  cancel-in-progress: false
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - name: Conferir sem publicar
+        if: github.event_name == 'workflow_dispatch' && inputs.conferir
+        run: |
+          npm run build
+          git add -A dist sitemap.xml llms.txt
+          git diff --cached --stat
+      - name: Guardar o resultado
+        if: github.event_name == 'workflow_dispatch' && inputs.conferir
+        uses: actions/upload-artifact@v7
+        with: { name: dist, path: dist, retention-days: 1, include-hidden-files: true }
+      - name: Montar e enviar
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.conferir) }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            npm run build
+            git add -A dist sitemap.xml llms.txt
+            git diff --cached --quiet && { echo "Nada mudou no site"; exit 0; }
+            git commit -q -m "Monta o site com as mudanças do blog"
+            git push -q origin HEAD:main && exit 0
+          done
+          exit 1
