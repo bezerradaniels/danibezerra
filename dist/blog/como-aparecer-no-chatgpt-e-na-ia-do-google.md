@@ -94,5 +94,4 @@ Não há prazo garantido. A OpenAI informa que mudanças no robots.txt levam cer
 
 - [Guia de otimização para recursos de IA generativa na Busca, Google Search Central](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
 - [Overview of OpenAI Crawlers, OpenAI](https://developers.openai.com/api/docs/bots)
-- [Publishers and Developers FAQ, OpenAI](https://help.openai.com/en/articles/12627856)
 - [GEO: Generative Engine Optimization, Aggarwal et al., KDD 2024](https://arxiv.org/abs/2311.09735)
