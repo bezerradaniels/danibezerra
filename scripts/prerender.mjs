@@ -1,6 +1,7 @@
 // Escreve o HTML da página dentro do #root de dist/index.html, para quem não roda JS
 // (buscadores, rastreadores de IA) e para a página aparecer antes do bundle carregar.
 // Também gera dist/index.md e dist/dados.json para agentes de IA.
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const file = new URL('../dist/index.html', import.meta.url);
@@ -58,7 +59,7 @@ for (const slug of blog.slugs) {
 for (const [name, text] of Object.entries(blog.markdown)) writeFileSync(new URL(`${name}.md`, blogDir), text);
 writeFileSync(new URL('feed.xml', blogDir), blog.feed);
 
-// Páginas de serviço por nicho e cidade (src/data/servicos.ts). O molde não vai para o ar.
+// Páginas de serviço por nicho e cidade (content/servicos.json). O molde não vai para o ar.
 const serviceDir = new URL('../dist/servico/', import.meta.url);
 const serviceTemplate = readFileSync(new URL('index.html', serviceDir), 'utf8');
 const services = buildServiceFiles();
@@ -106,6 +107,9 @@ writeFileSync(llmsFile, llms);
 // Versão em Markdown, servida a quem pede Accept: text/markdown (ver dist/.htaccess),
 // e os dados que o servidor MCP (api/mcp.php) responde.
 writeFileSync(new URL('../dist/index.md', import.meta.url), buildMarkdown());
-writeFileSync(new URL('../dist/dados.json', import.meta.url), JSON.stringify({ ...buildAgentData(), blog: blog.data }, null, 2));
+// O painel confere por aqui se as páginas de serviço no ar já são as que ele enviou (mesma conta do git).
+const servicos = Buffer.from(readFileSync(new URL('../content/servicos.json', import.meta.url), 'utf8').replace(/\r\n/g, '\n'));
+const versao = createHash('sha1').update(`blob ${servicos.length}\0`).update(servicos).digest('hex');
+writeFileSync(new URL('../dist/dados.json', import.meta.url), JSON.stringify({ ...buildAgentData(), blog: blog.data, servicos: versao }, null, 2));
 rmSync(ssrDir, { recursive: true });
 console.log(`prerender: ${(html.length / 1024).toFixed(0)} KB em dist/index.html, mais dist/index.md, dist/dados.json e ${blog.slugs.length} artigos do blog e ${services.slugs.length} páginas de serviço`);

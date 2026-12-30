@@ -244,7 +244,7 @@ function ServicePage({ page }: { page: ServicePageData }) {
     <div className="lp-shell sv-shell">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(page)) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(page)).replace(/</g, '\\u003c') }}
       />
       <a className="skip-link" href="#conteudo">
         Pular para o conteúdo
@@ -501,7 +501,7 @@ export function buildServiceFiles() {
       throw new Error(`Slug "${slug}" fora do padrão aceito pelo .htaccess`);
     }
   }
-  if (new Set(slugs).size !== slugs.length) throw new Error('Há slugs repetidos em src/data/servicos.ts');
+  if (new Set(slugs).size !== slugs.length) throw new Error('Há slugs repetidos em content/servicos.json');
   return {
     slugs,
     sitemap: SERVICE_PAGES.map(
