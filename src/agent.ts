@@ -12,6 +12,7 @@ import {
   SITE,
   getWhatsAppUrl,
 } from './data/home';
+import trabalhos from '../content/trabalhos.json';
 import { DADOS, HORARIO, PRECO, temDesconto, valorInicial } from './data/dados';
 
 const PAGE_TITLE = 'Daniel Bezerra | Especialista em Tráfego Pago e Google Ads';
@@ -200,6 +201,7 @@ export function buildAgentData() {
   return {
     // O painel compara com o que publicou para saber que o site já mudou.
     site: DADOS,
+    trabalhos,
     name: SITE.name,
     url: `${SITE.url}/`,
     summary: SUMMARY,

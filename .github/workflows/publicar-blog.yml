@@ -1,10 +1,10 @@
 # Vai em .github/workflows/publicar-blog.yml no repositório do site.
-# Quando um artigo, o contato ou os preços mudam, monta o site e envia a pasta dist, que a Hostinger publica.
+# Quando um artigo, os dados ou os trabalhos mudam, monta o site e envia a pasta dist, que a Hostinger publica.
 name: Publicar blog
 on:
   push:
     branches: [main]
-    paths: ['content/blog/**', 'content/site.json']
+    paths: ['content/**']
   workflow_dispatch:
     inputs:
       conferir:

@@ -32,9 +32,7 @@ import { useOffscreenPause } from './useOffscreenPause';
 // O mesmo valor no HTML do build e na hidratação; depois o navegador confere a data real.
 const PROMO_AT_BUILD = isPromoOn(__BUILD_TIME__);
 
-const CONTACT_CLIENTS = CLIENTS.filter((client) =>
-  ['Gráfica Inova Print', 'Casa e Bebê', 'Academia Hazak Fit', 'Solar Haus'].includes(client.name),
-);
+const CONTACT_CLIENTS = CLIENTS.filter((client) => client.catalog);
 
 // A primeira é a que vai no HTML do build e a que fica sem animação.
 const HERO_CHANNELS = ['WhatsApp', 'Instagram', 'TikTok'];
@@ -435,23 +433,25 @@ export function CatalogPage() {
                   Ads. <a href="/about/">Conheça meu trabalho</a>
                 </p>
               </div>
-              <div className="cat-clients">
-                <p>Algumas empresas que já atendi</p>
-                <ul>
-                  {CONTACT_CLIENTS.map((client) => (
-                    <li key={client.name}>
-                      <img
-                        src={client.src}
-                        alt={client.name}
-                        width={384}
-                        height={384}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {CONTACT_CLIENTS.length > 0 && (
+                <div className="cat-clients">
+                  <p>Algumas empresas que já atendi</p>
+                  <ul>
+                    {CONTACT_CLIENTS.map((client) => (
+                      <li key={client.name}>
+                        <img
+                          src={client.src}
+                          alt={client.name}
+                          width={384}
+                          height={384}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
             <ContactForm
               preselectedService={CATALOG_SERVICE}

@@ -4971,18 +4971,18 @@ html[data-motion="reduced"] .clients-group {
 }
 
 /* ------------------------------------------- Clientes: duas fileiras no desktop */
-/* Até 1024px giram 4 grupos (4, 4, 3, 3); no desktop, duas fileiras de 7 com o mesmo fade.
+/* Até 1024px giram grupos de até 4; no desktop, fileiras de até 7 com o mesmo fade.
    Imagens dentro de display: none com loading="lazy" não são baixadas. */
 .clients-stage--rows {
   display: none;
 }
 
-.clients-group--7 {
+.clients-stage--rows .clients-group {
   gap: clamp(16px, 2.6vw, 48px);
 }
 
-.clients-group--7 li,
-.clients-group--7 img {
+.clients-stage--rows .clients-group li,
+.clients-stage--rows .clients-group img {
   height: 92px;
 }
 

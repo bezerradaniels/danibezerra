@@ -1,0 +1,158 @@
+{
+  "portfolio": [
+    {
+      "id": "hazak-fit",
+      "nome": "Hazak Fit",
+      "categoria": "Academia",
+      "descricao": "O site vende a matrícula: planos, estrutura e o botão de assinar ficam sempre à vista.",
+      "url": "hazakfit.com.br",
+      "imagem": "/assets/portfolio/academia-hazak-fit.webp",
+      "alt": "Site da Hazak Fit exibido no computador e no celular"
+    },
+    {
+      "id": "clinica-sim",
+      "nome": "Clínica Sim",
+      "categoria": "Centro clínico",
+      "descricao": "Apresenta as especialidades e leva o paciente direto para o agendamento pelo WhatsApp.",
+      "url": "simbjl.com.br",
+      "imagem": "/assets/portfolio/clinica-SIM.webp",
+      "alt": "Site da Clínica Sim exibido no computador e no celular"
+    },
+    {
+      "id": "dra-ane-elise",
+      "nome": "Dra. Ane Elise",
+      "categoria": "Odontologia",
+      "descricao": "Une estética e acolhimento: tratamentos explicados, resultados e avaliação em um clique.",
+      "url": "draaneelise.com.br",
+      "imagem": "/assets/portfolio/dra-ane-elise.webp",
+      "alt": "Site da Dra. Ane Elise exibido no computador e no celular"
+    },
+    {
+      "id": "casa-e-bebe",
+      "nome": "Casa e Bebê",
+      "categoria": "Hub de babás",
+      "descricao": "Página clara para famílias encontrarem atendimento confiável com contato imediato.",
+      "url": "",
+      "imagem": "/assets/portfolio/casa-e-bebe.webp",
+      "alt": "Site da Casa e Bebê exibido no computador e no celular"
+    },
+    {
+      "id": "personal-juninho",
+      "nome": "Personal Juninho",
+      "categoria": "Personal trainer",
+      "descricao": "Estrutura focada em planos de treino, autoridade e conversão rápida via WhatsApp.",
+      "url": "",
+      "imagem": "/assets/portfolio/juninho-personal.webp",
+      "alt": "Site do Personal Juninho exibido no computador e no celular"
+    },
+    {
+      "id": "inova-print",
+      "nome": "Inova Print",
+      "categoria": "Gráfica",
+      "descricao": "Catálogo direto de serviços gráficos pensado para captar pedidos de orçamento.",
+      "url": "",
+      "imagem": "/assets/portfolio/grafica-inovaprint.webp",
+      "alt": "Site da Inova Print exibido no computador e no celular"
+    }
+  ],
+  "clientes": [
+    {
+      "id": "academia-hazak-fit",
+      "nome": "Academia Hazak Fit",
+      "imagem": "/assets/clientes/academia-hazak-fit.webp",
+      "tamanho": 100,
+      "catalogo": true
+    },
+    {
+      "id": "benu-erp",
+      "nome": "Benu ERP",
+      "imagem": "/assets/clientes/benu-erp.webp",
+      "tamanho": 100,
+      "catalogo": false
+    },
+    {
+      "id": "faculdade-jk",
+      "nome": "Faculdade JK",
+      "imagem": "/assets/clientes/faculdade-jk.webp",
+      "tamanho": 100,
+      "catalogo": false
+    },
+    {
+      "id": "moura-advocacia",
+      "nome": "Moura Advocacia",
+      "imagem": "/assets/clientes/moura-advocacia.webp",
+      "tamanho": 100,
+      "catalogo": false
+    },
+    {
+      "id": "neurob",
+      "nome": "Neurob",
+      "imagem": "/assets/clientes/neurob.webp",
+      "tamanho": 100,
+      "catalogo": false
+    },
+    {
+      "id": "solar-haus",
+      "nome": "Solar Haus",
+      "imagem": "/assets/clientes/solar-haus.webp",
+      "tamanho": 100,
+      "catalogo": true
+    },
+    {
+      "id": "grafica-inova-print",
+      "nome": "Gráfica Inova Print",
+      "imagem": "/assets/clientes/grafica-inova-print.webp",
+      "tamanho": 100,
+      "catalogo": true
+    },
+    {
+      "id": "casa-e-bebe",
+      "nome": "Casa e Bebê",
+      "imagem": "/assets/clientes/casa-e-bebe.webp",
+      "tamanho": 100,
+      "catalogo": true
+    },
+    {
+      "id": "amenities-web",
+      "nome": "Amenities Web",
+      "imagem": "/assets/clientes/amenities-web.webp",
+      "tamanho": 100,
+      "catalogo": false
+    },
+    {
+      "id": "bike-registrada",
+      "nome": "Bike Registrada",
+      "imagem": "/assets/clientes/bike-registrada.webp",
+      "tamanho": 135,
+      "catalogo": false
+    },
+    {
+      "id": "divs-seguranca",
+      "nome": "DIVS Segurança",
+      "imagem": "/assets/clientes/divs-seguranca.webp",
+      "tamanho": 100,
+      "catalogo": false
+    },
+    {
+      "id": "hvb",
+      "nome": "HVB",
+      "imagem": "/assets/clientes/hvb.webp",
+      "tamanho": 100,
+      "catalogo": false
+    },
+    {
+      "id": "igreja-comunidade-das-nacoes",
+      "nome": "Igreja Comunidade das Nações",
+      "imagem": "/assets/clientes/igreja-comunidade-das-nacoes.webp",
+      "tamanho": 100,
+      "catalogo": false
+    },
+    {
+      "id": "juninho-personal",
+      "nome": "Juninho Personal",
+      "imagem": "/assets/clientes/juninho-personal.webp",
+      "tamanho": 140,
+      "catalogo": false
+    }
+  ]
+}

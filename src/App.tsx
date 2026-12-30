@@ -137,15 +137,19 @@ function JourneyStep({ number, step }: { number: number; step: MethodStep }) {
   );
 }
 
-const CLIENT_GROUPS = [
-  CLIENTS.slice(0, 4),
-  CLIENTS.slice(4, 8),
-  CLIENTS.slice(8, 11),
-  CLIENTS.slice(11),
-];
-
-// No desktop: duas fileiras de 7 que se revezam com o mesmo fade.
-const CLIENT_ROWS = [CLIENTS.slice(0, 7), CLIENTS.slice(7)];
+/** Reparte em grupos de até `max`, sem deixar um grupo quase vazio no fim. */
+const split = (max: number) => {
+  const total = Math.ceil(CLIENTS.length / max);
+  const small = Math.floor(CLIENTS.length / total);
+  const bigger = CLIENTS.length % total;
+  return Array.from({ length: total }, (_, i) => {
+    const start = i * small + Math.min(i, bigger);
+    return CLIENTS.slice(start, start + small + (i < bigger ? 1 : 0));
+  });
+};
+const CLIENT_GROUPS = split(4);
+// No desktop: fileiras de até 7 que se revezam com o mesmo fade.
+const CLIENT_ROWS = split(7);
 
 const HERO_WORDS = [
   'mais clientes',
@@ -197,6 +201,7 @@ export function App() {
   useEffect(() => {
     if (motion !== 'on' || !clientsVisible) return;
     const total = clientsInRows ? CLIENT_ROWS.length : CLIENT_GROUPS.length;
+    if (total < 2) return;
     const timer = window.setInterval(() => {
       setClientGroup((prev) => {
         setLeavingGroup(prev);
@@ -309,7 +314,7 @@ export function App() {
                       : '';
                 return (
                   <ul
-                    className={`clients-group clients-group--${group.length}${stateClass}`}
+                    className={`clients-group clients-group--${Math.max(3, group.length)}${stateClass}`}
                     key={groupIndex}
                   >
                     {group.map((client) => (
@@ -490,7 +495,7 @@ export function App() {
 
             <div className="pf-showcase">
               {PORTFOLIO.map((item) => (
-                <article className="pf-item" key={item.name}>
+                <article className="pf-item" key={item.id}>
                   <div className="pf-media">
                     <button
                       className="pf-frame"
@@ -508,17 +513,14 @@ export function App() {
                           <span className="pf-url">{item.url ?? `${item.category}`}</span>
                         </div>
                         <div className="pf-viewport">
-                          <picture>
-                            <source srcSet={item.webp} type="image/webp" />
-                            <img
-                              src={item.png}
-                              alt={item.alt}
-                              width={1080}
-                              height={600}
-                              loading="lazy"
-                              decoding="async"
-                            />
-                          </picture>
+                          <img
+                            src={item.image}
+                            alt={item.alt}
+                            width={1080}
+                            height={600}
+                            loading="lazy"
+                            decoding="async"
+                          />
                         </div>
                       </div>
                     </button>
@@ -848,16 +850,13 @@ export function App() {
                 ×
               </button>
             </div>
-            <picture>
-              <source srcSet={lightboxItem.webp} type="image/webp" />
-              <img
-                className="pf-modal-img"
-                src={lightboxItem.png}
-                alt={lightboxItem.alt}
-                width={1080}
-                height={600}
-              />
-            </picture>
+            <img
+              className="pf-modal-img"
+              src={lightboxItem.image}
+              alt={lightboxItem.alt}
+              width={1080}
+              height={600}
+            />
           </>
         )}
       </dialog>

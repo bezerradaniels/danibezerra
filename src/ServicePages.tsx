@@ -9,7 +9,7 @@ import {
   ReportIcon,
 } from './components/LpIncludeIcons';
 import { PRECO, colado } from './data/dados';
-import { CERTIFICATIONS, PORTFOLIO, SITE, getWhatsAppUrl } from './data/home';
+import { CERTIFICATIONS, PORTFOLIO, SITE, getWhatsAppUrl, type PortfolioItem } from './data/home';
 import { SERVICE_PAGES, type ServicePageData } from './data/servicos';
 
 // Estas páginas são só HTML: nada aqui roda no navegador (ver src/servico.tsx).
@@ -209,17 +209,10 @@ function ChannelsVisual({ channels }: { channels: NonNullable<ServicePageData['c
   );
 }
 
-const findWork = (name: string) => {
-  const item = PORTFOLIO.find((work) => work.name === name);
-  if (!item) throw new Error(`"${name}" não existe em PORTFOLIO (src/data/home.ts)`);
-  return item;
-};
-
-function SiteVisual({ name }: { name: string }) {
-  const item = findWork(name);
+function SiteVisual({ item }: { item: PortfolioItem }) {
   return (
     <figure className="sv-frame">
-      <img src={item.webp} alt={item.alt} width={1080} height={600} />
+      <img src={item.image} alt={item.alt} width={1080} height={600} />
       <figcaption>
         {item.name}, {item.category.toLowerCase()}
       </figcaption>
@@ -242,8 +235,10 @@ function ServicePage({ page }: { page: ServicePageData }) {
       <span>{label}</span>
     </a>
   );
+  // Um projeto tirado do portfólio pelo painel também sai daqui.
+  const found = (page.work?.ids ?? []).flatMap((id) => PORTFOLIO.filter((item) => item.id === id));
   // O primeiro site já aparece no topo das páginas de criação de sites.
-  const works = page.work?.names.slice(page.kind === 'site' ? 1 : 0).map(findWork) ?? [];
+  const works = page.kind === 'site' ? found.slice(1) : found;
 
   return (
     <div className="lp-shell sv-shell">
@@ -289,7 +284,7 @@ function ServicePage({ page }: { page: ServicePageData }) {
           ) : page.channels ? (
             <ChannelsVisual channels={page.channels} />
           ) : (
-            page.work && <SiteVisual name={page.work.names[0]} />
+            <SiteVisual item={found[0] ?? PORTFOLIO[0]} />
           )}
         </section>
 
@@ -380,8 +375,8 @@ function ServicePage({ page }: { page: ServicePageData }) {
             </h2>
             <ul className={`sv-works${works.length === 1 ? ' sv-works--one' : ''}`}>
               {works.map((item) => (
-                <li key={item.name}>
-                  <img src={item.webp} alt={item.alt} width={1080} height={600} loading="lazy" decoding="async" />
+                <li key={item.id}>
+                  <img src={item.image} alt={item.alt} width={1080} height={600} loading="lazy" decoding="async" />
                   <div>
                     <h3>{item.name}</h3>
                     <p>{item.description}</p>

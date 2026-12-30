@@ -15,6 +15,9 @@ import { CERTIFICATIONS, CLIENTS, FAQS, SITE, getWhatsAppUrl } from './data/home
 import type { LpFunnelProps } from './LpFunnel';
 import { useMotion } from './useMotion';
 
+// Com poucos logos, repete a lista para a faixa não ficar com um vazio em telas largas.
+const MARQUEE_COPIES = 2 * Math.ceil(14 / CLIENTS.length);
+
 const HERO_WORDS = [
   'mais clientes',
   'mais vendas',
@@ -217,11 +220,11 @@ export function LpPage() {
               Clientes que já confiaram no meu trabalho
             </h2>
           </div>
-          {/* A segunda lista é só a emenda do carrossel: o leitor de tela lê a primeira. */}
+          {/* A partir da segunda, as listas são só a emenda do carrossel: o leitor de tela lê a primeira. */}
           <div className="lp-marquee">
             <div className="lp-marquee-track">
-              {[false, true].map((copy) => (
-                <ul key={String(copy)} className="lp-logos" aria-hidden={copy || undefined}>
+              {Array.from({ length: MARQUEE_COPIES }, (_, i) => i > 0).map((copy, i) => (
+                <ul key={i} className="lp-logos" aria-hidden={copy || undefined}>
                   {CLIENTS.map((client) => (
                     <li key={client.name}>
                       <img

@@ -6,3 +6,5 @@ api/config.php
 
 # Capas geradas de content/blog/capas (scripts/blog-covers.mjs)
 public/assets/blog/
+# Imagens geradas de content/trabalhos (scripts/works.mjs)
+public/assets/trabalhos/

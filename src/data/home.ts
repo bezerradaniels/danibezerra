@@ -1,9 +1,12 @@
 import { DADOS, PRECO, TELEFONE } from './dados';
+import trabalhos from '../../content/trabalhos.json';
 
 export interface ClientLogo {
   name: string;
   src: string;
   scale?: number;
+  /** Aparece também na página do catálogo. */
+  catalog: boolean;
 }
 
 export interface ServiceCardData {
@@ -37,12 +40,12 @@ export interface MethodStep {
 }
 
 export interface PortfolioItem {
+  id: string;
   name: string;
   category: string;
   description?: string;
   url?: string;
-  webp: string;
-  png: string;
+  image: string;
   alt: string;
 }
 
@@ -105,22 +108,13 @@ export const COMPANY_LINKS = [
   { label: 'Política de privacidade', href: '/privacidade/' },
 ] as const;
 
-export const CLIENTS: ClientLogo[] = [
-  { name: 'Academia Hazak Fit', src: '/assets/clientes/academia-hazak-fit.webp' },
-  { name: 'Benu ERP', src: '/assets/clientes/benu-erp.webp' },
-  { name: 'Faculdade JK', src: '/assets/clientes/faculdade-jk.webp' },
-  { name: 'Moura Advocacia', src: '/assets/clientes/moura-advocacia.webp' },
-  { name: 'Neurob', src: '/assets/clientes/neurob.webp' },
-  { name: 'Solar Haus', src: '/assets/clientes/solar-haus.webp' },
-  { name: 'Gráfica Inova Print', src: '/assets/clientes/grafica-inova-print.webp' },
-  { name: 'Casa e Bebê', src: '/assets/clientes/casa-e-bebe.webp' },
-  { name: 'Amenities Web', src: '/assets/clientes/amenities-web.webp' },
-  { name: 'Bike Registrada', src: '/assets/clientes/bike-registrada.webp', scale: 1.35 },
-  { name: 'DIVS Segurança', src: '/assets/clientes/divs-seguranca.webp' },
-  { name: 'HVB', src: '/assets/clientes/hvb.webp' },
-  { name: 'Igreja Comunidade das Nações', src: '/assets/clientes/igreja-comunidade-das-nacoes.webp' },
-  { name: 'Juninho Personal', src: '/assets/clientes/juninho-personal.webp', scale: 1.4 },
-];
+// Portfólio e clientes ficam em content/trabalhos.json, que o painel edita.
+export const CLIENTS: ClientLogo[] = trabalhos.clientes.map((item) => ({
+  name: item.nome,
+  src: item.imagem,
+  scale: item.tamanho === 100 ? undefined : item.tamanho / 100,
+  catalog: item.catalogo,
+}));
 
 export const SERVICES: ServiceCardData[] = [
   {
@@ -267,59 +261,15 @@ export const METHOD_STEPS: MethodStep[] = [
   },
 ];
 
-export const PORTFOLIO: PortfolioItem[] = [
-  {
-    name: 'Hazak Fit',
-    category: 'Academia',
-    description: 'O site vende a matrícula: planos, estrutura e o botão de assinar ficam sempre à vista.',
-    url: 'hazakfit.com.br',
-    webp: '/assets/portfolio/academia-hazak-fit.webp',
-    png: '/assets/portfolio/academia-hazak-fit.png',
-    alt: 'Site da Hazak Fit exibido no computador e no celular',
-  },
-  {
-    name: 'Clínica Sim',
-    category: 'Centro clínico',
-    description: 'Apresenta as especialidades e leva o paciente direto para o agendamento pelo WhatsApp.',
-    url: 'simbjl.com.br',
-    webp: '/assets/portfolio/clinica-SIM.webp',
-    png: '/assets/portfolio/clinica-SIM.png',
-    alt: 'Site da Clínica Sim exibido no computador e no celular',
-  },
-  {
-    name: 'Dra. Ane Elise',
-    category: 'Odontologia',
-    description: 'Une estética e acolhimento: tratamentos explicados, resultados e avaliação em um clique.',
-    url: 'draaneelise.com.br',
-    webp: '/assets/portfolio/dra-ane-elise.webp',
-    png: '/assets/portfolio/dra-ane-elise.png',
-    alt: 'Site da Dra. Ane Elise exibido no computador e no celular',
-  },
-  {
-    name: 'Casa e Bebê',
-    category: 'Hub de babás',
-    description: 'Página clara para famílias encontrarem atendimento confiável com contato imediato.',
-    webp: '/assets/portfolio/casa-e-bebe.webp',
-    png: '/assets/portfolio/casa-e-bebe.png',
-    alt: 'Site da Casa e Bebê exibido no computador e no celular',
-  },
-  {
-    name: 'Personal Juninho',
-    category: 'Personal trainer',
-    description: 'Estrutura focada em planos de treino, autoridade e conversão rápida via WhatsApp.',
-    webp: '/assets/portfolio/juninho-personal.webp',
-    png: '/assets/portfolio/juninho-personal.png',
-    alt: 'Site do Personal Juninho exibido no computador e no celular',
-  },
-  {
-    name: 'Inova Print',
-    category: 'Gráfica',
-    description: 'Catálogo direto de serviços gráficos pensado para captar pedidos de orçamento.',
-    webp: '/assets/portfolio/grafica-inovaprint.webp',
-    png: '/assets/portfolio/grafica-inovaprint.png',
-    alt: 'Site da Inova Print exibido no computador e no celular',
-  },
-];
+export const PORTFOLIO: PortfolioItem[] = trabalhos.portfolio.map((item) => ({
+  id: item.id,
+  name: item.nome,
+  category: item.categoria,
+  description: item.descricao || undefined,
+  url: item.url || undefined,
+  image: item.imagem,
+  alt: item.alt,
+}));
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {

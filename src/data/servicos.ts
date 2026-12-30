@@ -36,8 +36,8 @@ export interface ServicePageData {
     bad: { title: string; items: string[] };
   };
   context: { title: string; intro: string; points: { title: string; text: string }[] };
-  /** Nomes de PORTFOLIO que provam o trabalho para este público. */
-  work?: { title: string; names: string[] };
+  /** Ids de content/trabalhos.json que provam o trabalho para este público. */
+  work?: { title: string; ids: string[] };
   /** Por que Daniel serve para este público. */
   about: string;
   faqTitle: string;
@@ -278,7 +278,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
         },
       ],
     },
-    work: { title: 'Site que fiz para uma clínica', names: ['Clínica Sim'] },
+    work: { title: 'Site que fiz para uma clínica', ids: ['clinica-sim'] },
     about:
       'Trabalho com tráfego pago, sites e dados desde 2010. Quem planeja a campanha, configura a medição e explica os números sou eu. Você fala direto comigo, sem intermediários.',
     faqTitle: 'Dúvidas de clínicas',
@@ -367,7 +367,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
         },
       ],
     },
-    work: { title: 'Site que fiz para uma dentista', names: ['Dra. Ane Elise'] },
+    work: { title: 'Site que fiz para uma dentista', ids: ['dra-ane-elise'] },
     about:
       'Trabalho com tráfego pago, sites e dados desde 2010. Quem planeja a campanha, configura a medição e explica os números sou eu. Você fala direto comigo, sem intermediários.',
     faqTitle: 'Dúvidas de dentistas',
@@ -453,7 +453,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     },
     work: {
       title: 'Alguns sites que já fiz',
-      names: ['Hazak Fit', 'Clínica Sim', 'Dra. Ane Elise'],
+      ids: ['hazak-fit', 'clinica-sim', 'dra-ane-elise'],
     },
     about:
       'Trabalho com páginas de conversão, tráfego pago e dados desde 2010. O atendimento é online, direto comigo, do primeiro rascunho ao site no ar.',
@@ -540,7 +540,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     },
     work: {
       title: 'Outros sites que já fiz',
-      names: ['Inova Print', 'Casa e Bebê', 'Personal Juninho'],
+      ids: ['inova-print', 'casa-e-bebe', 'personal-juninho'],
     },
     about:
       'Minha empresa tem sede na Asa Sul e trabalho com sites, tráfego pago e dados desde 2010. O atendimento é online, direto comigo, do primeiro rascunho ao site no ar.',
@@ -818,7 +818,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
         },
       ],
     },
-    work: { title: 'Site que fiz para uma gráfica de Brasília', names: ['Inova Print'] },
+    work: { title: 'Site que fiz para uma gráfica de Brasília', ids: ['inova-print'] },
     about:
       'Trabalho com sites, anúncios e dados desde 2010, e minha empresa tem sede na Asa Sul. Eu mesmo analiso, ajusto e explico o que mudou, com atendimento online.',
     faqTitle: 'Dúvidas sobre SEO',
