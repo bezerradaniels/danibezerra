@@ -43,7 +43,12 @@
   <!-- blog: gerado no build -->
   <url>
     <loc>https://danibezerra.com/blog/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://danibezerra.com/blog/o-que-significa-cpa-no-whatsapp/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://danibezerra.com/assets/blog/o-que-significa-cpa-no-whatsapp.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://danibezerra.com/blog/quanto-custa-anunciar-no-google-ads/</loc>
