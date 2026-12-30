@@ -2,3 +2,6 @@
 import './styles/globals.css';
 import './styles/lp.css';
 import './styles/servicos.css';
+import { recordVisit } from './visita';
+
+recordVisit();

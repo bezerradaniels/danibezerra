@@ -4,6 +4,9 @@ import './styles/globals.css';
 import './styles/blog.css';
 import { BLOG_MESSAGE, BLOG_NAV } from './blogNav';
 import { Header } from './components/Header';
+import { recordVisit } from './visita';
+
+recordVisit();
 
 // O artigo já vem pronto no HTML (src/BlogPages.tsx); só o menu precisa do React.
 hydrateRoot(

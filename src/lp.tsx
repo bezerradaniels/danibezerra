@@ -3,6 +3,9 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import './styles/globals.css';
 import './styles/lp.css';
 import { LpPage } from './LpPage';
+import { recordVisit } from './visita';
+
+recordVisit();
 
 const root = document.getElementById('root')!;
 const app = (

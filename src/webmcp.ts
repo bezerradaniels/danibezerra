@@ -1,6 +1,7 @@
 // Ferramentas WebMCP: agentes de IA que rodam no navegador (navigator.modelContext)
 // podem consultar os serviços e pedir orçamento sem ler a página nem preencher o formulário.
 // Navegadores sem WebMCP simplesmente ignoram.
+import { readVisit } from './visita';
 import { buildAgentData } from './agent';
 import { SERVICE_OPTIONS } from './data/home';
 
@@ -69,6 +70,7 @@ const solicitarOrcamento: WebMcpTool = {
     body.set('servico', servicos.join(', '));
     const mensagem = String(input.mensagem ?? '').trim();
     if (mensagem) body.set('mensagem', mensagem);
+    body.set('visita', readVisit());
 
     try {
       const response = await fetch('/api/contato.php', { method: 'POST', body });

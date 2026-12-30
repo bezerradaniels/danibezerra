@@ -3,6 +3,9 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import './styles/globals.css';
 import './styles/catalog.css';
 import { CatalogPage } from './CatalogPage';
+import { recordVisit } from './visita';
+
+recordVisit();
 
 const root = document.getElementById('root')!;
 const app = (

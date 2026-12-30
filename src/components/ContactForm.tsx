@@ -1,3 +1,4 @@
+import { readVisit } from '../visita';
 import { readDraft, saveDraft } from '../draft';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
@@ -251,6 +252,7 @@ export function ContactForm({
       body.set('servico', servicos.join(', '));
       if (mensagem.trim()) body.set('mensagem', mensagem.trim());
       body.set('site', honeypot);
+      body.set('visita', readVisit());
 
       const response = await fetch('/api/contato.php', {
         method: 'POST',

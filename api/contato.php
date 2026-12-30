@@ -192,7 +192,52 @@ function enviarEmail(string $apiKey, array $payload): bool
     return true;
 }
 
-if (!enviarEmail($apiKey, $payload)) {
+// Guarda o pedido no painel (panel.danibezerra.com). A chave está fora da pasta pública e serve só
+// para assinar. Se o painel falhar, o e-mail continua valendo: só registra no log.
+function guardarNoPainel(array $pedido): void
+{
+    $arquivo = dirname(__DIR__, 2) . '/panel-config.php';
+    $chave = is_file($arquivo) ? ((require $arquivo)['chave'] ?? '') : '';
+    if ($chave === '') {
+        error_log('Painel: configuração não encontrada.');
+        return;
+    }
+    $corpo = json_encode($pedido + ['quando' => time()], JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+    $ch = curl_init('https://panel.danibezerra.com/api/entrada');
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 2,
+        CURLOPT_TIMEOUT => 5,
+        CURLOPT_HTTPHEADER => [
+            'Content-Type: application/json',
+            'X-Painel: 1',
+            'X-Assinatura: ' . hash_hmac('sha256', $corpo, 'lead|' . $chave),
+        ],
+        CURLOPT_POSTFIELDS => $corpo,
+    ]);
+    $resposta = curl_exec($ch);
+    $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    if ($status !== 200) {
+        error_log("Painel não guardou o pedido ($status): " . (curl_error($ch) ?: $resposta));
+    }
+}
+
+$enviado = enviarEmail($apiKey, $payload);
+
+// O pedido vai para o painel mesmo quando o e-mail falha, para não se perder.
+$visita = json_decode($campo('visita', 2000), true);
+guardarNoPainel([
+    'nome' => $nome,
+    'email' => $email,
+    'telefone' => $digitos,
+    'servico' => $servico,
+    'empresa' => $empresa,
+    'mensagem' => $mensagem,
+    'visita' => is_array($visita) ? array_filter($visita, 'is_string') : [],
+]);
+
+if (!$enviado) {
     responder(502, ['ok' => false, 'erro' => 'Não foi possível enviar agora. Tente novamente ou fale pelo WhatsApp.']);
 }
 

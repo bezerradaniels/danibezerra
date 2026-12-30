@@ -3,6 +3,9 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import './styles/globals.css';
 import { App } from './App';
 import { registerWebMcpTools } from './webmcp';
+import { recordVisit } from './visita';
+
+recordVisit();
 
 const root = document.getElementById('root')!;
 const app = (

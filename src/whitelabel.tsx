@@ -4,6 +4,9 @@ import './styles/globals.css';
 import './styles/lp.css';
 import './styles/whitelabel.css';
 import { WhiteLabelPage } from './WhiteLabelPage';
+import { recordVisit } from './visita';
+
+recordVisit();
 
 const root = document.getElementById('root')!;
 const app = (
