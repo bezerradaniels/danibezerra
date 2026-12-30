@@ -13,43 +13,53 @@ hydrateRoot(
   </StrictMode>,
 );
 
-// Sumário: aberto ao lado do texto no computador, recolhido no celular.
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+const isStill = () => reduced.matches || ['paused', 'reduced'].includes(document.documentElement.dataset.motion ?? '');
+
+// Sumário: aberto no computador, recolhido no celular (o estado inicial vem de src/BlogPages.tsx).
 const toc = document.querySelector<HTMLDetailsElement>('.toc');
 if (toc) {
   const wide = window.matchMedia('(min-width: 1025px)');
-  const sync = () => {
+  wide.addEventListener('change', () => {
     toc.open = wide.matches;
-  };
-  sync();
-  wide.addEventListener('change', sync);
-
-  const links = [...toc.querySelectorAll<HTMLAnchorElement>('a')];
-  const sections = links.map((link) => document.getElementById(link.hash.slice(1))!);
-  let ticking = false;
-  const mark = () => {
-    ticking = false;
-    let current = -1;
-    sections.forEach((section, index) => {
-      if (section.getBoundingClientRect().top < 140) current = index;
-    });
-    links.forEach((link, index) => {
-      if (index === current) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
-    });
-  };
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!ticking) requestAnimationFrame(mark);
-      ticking = true;
-    },
-    { passive: true },
-  );
-  mark();
-  for (const link of links) {
+  });
+  for (const link of toc.querySelectorAll('a')) {
     link.addEventListener('click', () => {
       if (!wide.matches) toc.open = false;
     });
+  }
+}
+
+// Convite: a mensagem "chega digitando" ao abrir a página. Repete uma vez no meio da leitura
+// e outra no fim; em uma coluna, quando o convite aparece na tela.
+const cta = document.querySelector<HTMLElement>('.post-cta');
+const article = document.querySelector<HTMLElement>('.post-main > .prose');
+if (cta && article) {
+  const replay = () => {
+    if (isStill() || cta.matches(':hover, :focus-within')) return;
+    cta.classList.remove('is-playing');
+    void cta.offsetWidth;
+    cta.classList.add('is-playing');
+  };
+  const onEnter = (target: Element, rootMargin: string) => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        replay();
+      },
+      { rootMargin },
+    );
+    observer.observe(target);
+  };
+  if (window.matchMedia('(min-width: 1025px)').matches) {
+    const headings = article.querySelectorAll('h2');
+    const middle = headings[Math.floor(headings.length / 2)];
+    const end = document.querySelector('.post-faq, .post-sources, .post-author');
+    if (middle) onEnter(middle, '0px 0px -40%');
+    if (end) onEnter(end, '0px 0px -40%');
+  } else {
+    onEnter(cta, '0px');
   }
 }
 
@@ -59,13 +69,11 @@ const prose = document.querySelector<HTMLElement>('.post-main > .prose');
 if (bar && prose) {
   // As mensagens se alternam enquanto a barra está à vista; sem animação, fica só a primeira.
   const messages = [...bar.querySelectorAll<HTMLElement>('.post-bar-msg')];
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
   let timer = 0;
   const swap = () => {
-    const still = reduced.matches || ['paused', 'reduced'].includes(document.documentElement.dataset.motion ?? '');
     // Não troca o link debaixo do dedo nem de quem navega pelo teclado.
-    if (still || document.hidden || bar.matches(':active, :focus-visible')) return;
+    if (isStill() || document.hidden || bar.matches(':active, :focus-visible')) return;
     current = (current + 1) % messages.length;
     bar.classList.add('is-cycling');
     messages.forEach((message, index) => message.classList.toggle('is-active', index === current));

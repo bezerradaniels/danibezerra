@@ -190,21 +190,19 @@ function BlogPost({ post }: { post: Post }) {
 
         <aside className="post-aside">
           <div className="post-aside-in">
-            <details className="toc">
-              <summary>Neste artigo</summary>
-              <nav aria-label="Neste artigo">
-                <ol>
-                  {post.headings.map((heading) => (
-                    <li key={heading.id}>
-                      <a href={`#${heading.id}`}>{heading.text}</a>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-            </details>
-            <section className="post-cta" aria-labelledby="falar">
+            <section className="post-cta is-playing" aria-labelledby="falar">
               <h2 id="falar">Quer ajuda com os seus anúncios?</h2>
-              <p>Me conte o que você vende e quanto pode investir. Eu respondo pessoalmente.</p>
+              <div className="post-cta-chat">
+                <img src={AVATAR} width={40} height={40} alt="" />
+                <p>
+                  <span className="post-cta-text">Me conte o que você vende e quanto pode investir. Eu respondo pessoalmente.</span>
+                  <span className="post-cta-dots" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                </p>
+              </div>
               <a
                 className="btn btn--primary btn--block"
                 data-cta="whatsapp_blog"
@@ -224,6 +222,23 @@ function BlogPost({ post }: { post: Post }) {
               <span>Eu cuido do Google Ads e do Meta Ads dos seus clientes, com a sua marca.</span>
               <span className="post-wl-more">Conhecer o white label</span>
             </a>
+            {related.length > 0 && (
+              <nav className="post-more" aria-labelledby="leia-tambem">
+                <h2 id="leia-tambem">Leia também</h2>
+                <ul>
+                  {related.slice(0, 3).map((item) => (
+                    <li key={item.slug}>
+                      <a href={item.path}>
+                        <svg viewBox="0 0 24 24" width={24} height={24} aria-hidden="true" focusable="false">
+                          <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4" />
+                        </svg>
+                        <span>{item.title}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
           </div>
         </aside>
 
@@ -232,6 +247,25 @@ function BlogPost({ post }: { post: Post }) {
             <h2 id="resposta-rapida">Resposta rápida</h2>
             <p>{post.answer}</p>
           </section>
+
+        <details className="toc">
+          <summary>Neste artigo</summary>
+          <nav aria-label="Neste artigo">
+            <ol>
+              {post.headings.map((heading) => (
+                <li key={heading.id}>
+                  <a href={`#${heading.id}`}>{heading.text}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </details>
+          {/* Já nasce aberto no computador, sem empurrar o texto quando o JS carrega. */}
+          <script
+            dangerouslySetInnerHTML={{
+              __html: "document.currentScript.previousElementSibling.open=matchMedia('(min-width: 1025px)').matches",
+            }}
+          />
 
           <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
 
