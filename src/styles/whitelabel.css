@@ -134,7 +134,7 @@
   bottom: 14%;
   width: 41%;
   padding: 16px 20px 14px;
-  border-color: #c99bdd;
+  border-color: var(--brand-line);
   background: var(--brand);
   color: #fff;
 }
@@ -299,13 +299,13 @@
   left: 5px;
   width: 8px;
   height: 14px;
-  border: solid #9602c7;
+  border: solid var(--brand-vivid);
   border-width: 0 3px 3px 0;
   transform: rotate(42deg);
 }
 
 .wl-side--me li::before {
-  border-color: #dd9bf5;
+  border-color: var(--brand-bright);
 }
 
 /* Dois jeitos de atender, cada um com o desenho de quem fala com quem. */
@@ -339,7 +339,7 @@
   flex: 1 1 20px;
   max-width: 72px;
   height: 0;
-  border-top: 4px solid #c99bdd;
+  border-top: 4px solid var(--brand-line);
 }
 
 .wl-link i.is-hidden {
@@ -352,9 +352,9 @@
 }
 
 .wl-link .is-me {
-  border-color: #00a36c;
-  background: #e0f8ef;
-  color: #00694a;
+  border-color: var(--green);
+  background: var(--green-tint);
+  color: var(--green-ink);
 }
 
 .wl-link .wl-team {
@@ -400,7 +400,7 @@
   flex: none;
   width: 44px;
   height: 44px;
-  color: #00a36c;
+  color: var(--green);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;

@@ -4,6 +4,14 @@ import react from '@vitejs/plugin-react';
 // @ts-expect-error script em JavaScript puro
 import { buildCovers } from './scripts/blog-covers.mjs';
 
+// No dev, o CSS chega pelo JS e o HTML já pronto apareceria sem estilo por um instante.
+// Com os <link>, a página espera o CSS, como no build.
+const withStyles = (html: string, ...names: string[]) =>
+  html.replace(
+    '</head>',
+    () => `${names.map((name) => `<link rel="stylesheet" href="/src/styles/${name}.css" />`).join('')}</head>`,
+  );
+
 // Blog: gera as capas e, no dev, monta /blog/ e /blog/<artigo>/ na hora.
 // No build, quem escreve as páginas é scripts/prerender.mjs.
 function blog(): Plugin {
@@ -22,7 +30,7 @@ function blog(): Plugin {
           const html = renderBlog(readFileSync('blog/index.html', 'utf8'), match[1]);
           if (!html) return next();
           res.setHeader('Content-Type', 'text/html; charset=utf-8');
-          res.end(await server.transformIndexHtml(req.url!, html));
+          res.end(await server.transformIndexHtml(req.url!, withStyles(html, 'globals', 'blog')));
         } catch (error) {
           next(error);
         }
@@ -44,7 +52,7 @@ function services(): Plugin {
           const html = renderService(readFileSync('servico/index.html', 'utf8'), match[1]);
           if (!html) return next();
           res.setHeader('Content-Type', 'text/html; charset=utf-8');
-          res.end(await server.transformIndexHtml(req.url!, html));
+          res.end(await server.transformIndexHtml(req.url!, withStyles(html, 'globals', 'lp', 'servicos')));
         } catch (error) {
           next(error);
         }

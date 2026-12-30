@@ -103,19 +103,18 @@ function BlogIndex() {
 }
 
 // Segunda mensagem da barra, conforme a categoria do artigo; as demais falam de tráfego pago.
-const BAR_OFFERS: Record<string, { text: string; subject: string }> = {
-  'SEO e IA': { text: 'SEO para o site da sua empresa?', subject: 'SEO para o site da minha empresa' },
-  Sites: { text: 'Site novo para sua empresa?', subject: 'um site novo para a minha empresa' },
+const BAR_OFFERS: Record<string, { text: string; topic: string; subject: string }> = {
+  'SEO e IA': { text: 'SEO para o site da sua empresa?', topic: 'SEO', subject: 'SEO para o site da minha empresa' },
+  Sites: { text: 'Site novo para sua empresa?', topic: 'criação de sites', subject: 'um site novo para a minha empresa' },
 };
-const BAR_DEFAULT = { text: 'Tráfego pago para sua empresa?', subject: 'tráfego pago para a minha empresa' };
+const BAR_DEFAULT = { text: 'Tráfego pago para sua empresa?', topic: 'tráfego pago', subject: 'tráfego pago para a minha empresa' };
 
 /** Só no celular, durante a leitura: src/blog.tsx mostra, esconde e alterna as mensagens. */
 function PostBar({ post }: { post: Post }) {
   const offer = BAR_OFFERS[post.category] ?? BAR_DEFAULT;
-  const intro = `Olá, Daniel! Estou lendo o artigo "${post.title}" e quero`;
   const messages = [
-    { id: 'whatsapp_blog_barra_duvida', text: 'Ficou com alguma dúvida?', button: 'Conversar', href: getWhatsAppUrl(`${intro} tirar uma dúvida.`) },
-    { id: 'whatsapp_blog_barra_servico', text: offer.text, button: 'Vamos conversar', href: getWhatsAppUrl(`${intro} falar sobre ${offer.subject}.`) },
+    { id: 'whatsapp_blog_barra_duvida', text: 'Ficou com alguma dúvida?', button: 'Conversar', href: getWhatsAppUrl(`Oi, Daniel! Queria tirar uma dúvida sobre ${offer.topic}.`) },
+    { id: 'whatsapp_blog_barra_servico', text: offer.text, button: 'Vamos conversar', href: getWhatsAppUrl(`Oi, Daniel! Queria falar sobre ${offer.subject}.`) },
   ];
   return (
     <a className="post-bar" data-cta={messages[0].id} href={messages[0].href} target="_blank" rel="noopener noreferrer">
@@ -209,7 +208,7 @@ function BlogPost({ post }: { post: Post }) {
               <a
                 className="btn btn--primary btn--block"
                 data-cta="whatsapp_blog"
-                href={getWhatsAppUrl(`Olá, Daniel! Li o artigo "${post.title}" e quero falar sobre os meus anúncios.`)}
+                href={getWhatsAppUrl('Oi, Daniel! Queria falar sobre os meus anúncios.')}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -443,6 +442,7 @@ function Head({ post }: { post?: Post }) {
         <>
           <meta property="article:published_time" content={isoDate(post.date)} />
           <meta property="article:modified_time" content={isoDate(post.updated)} />
+          <meta property="article:author" content={author.url} />
           <meta property="article:section" content={post.category} />
         </>
       )}
@@ -470,6 +470,23 @@ export function renderBlog(template: string, slug?: string): string | null {
   return template.replace('<!--blog:head-->', () => head).replace('<!--blog:body-->', () => content);
 }
 
+/** Texto completo do artigo para o RSS: endereços inteiros, sem a caixa de rolagem das tabelas. */
+const feedHtml = (post: Post) =>
+  [
+    `<p><strong>${xml(post.answer)}</strong></p>`,
+    post.html,
+    ...(post.faqs.length
+      ? ['<h2>Perguntas frequentes</h2>', ...post.faqs.map((faq) => `<h3>${xml(faq.question)}</h3>${faq.answerHtml}`)]
+      : []),
+    ...(post.sourcesHtml ? ['<h2>Fontes</h2>', post.sourcesHtml] : []),
+  ]
+    .join('\n')
+    .replace(/<div class="table-scroll"[^>]*>|(?<=<\/table>)<\/div>/g, '')
+    .replace(/href="\//g, `href="${SITE.url}/`)
+    .replace(/href="#/g, `href="${post.url}#`)
+    // "]]>" fecharia o CDATA no meio do texto.
+    .replace(/]]>/g, ']]&gt;');
+
 const xml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /** Arquivos para leitores de RSS, buscadores e agentes de IA. */
@@ -484,7 +501,7 @@ export function buildBlogFiles() {
       ...Object.fromEntries(POSTS.map((post) => [post.slug, post.markdown])),
     } as Record<string, string>,
     feed: `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/">
 <channel>
 <title>Blog de ${SITE.name}</title>
 <link>${BLOG_URL}</link>
@@ -499,7 +516,12 @@ ${POSTS.map(
 <guid isPermaLink="true">${post.url}</guid>
 <pubDate>${rssDate(post.date)}</pubDate>
 <category>${xml(post.category)}</category>
+<dc:creator>${xml(SITE.name)}</dc:creator>
 <description>${xml(post.description)}</description>
+<media:content url="${cover(post).share}" medium="image" type="image/jpeg" width="1200" height="630">
+<media:description>${xml(post.coverAlt)}</media:description>
+</media:content>
+<content:encoded><![CDATA[${feedHtml(post)}]]></content:encoded>
 </item>`,
 ).join('\n')}
 </channel>

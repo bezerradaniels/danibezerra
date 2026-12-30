@@ -57,7 +57,7 @@ Com verba curta, fique em **uma plataforma só** até ela dar resultado previsí
 
 Na Meta, isso tem até um número de referência: um conjunto de anúncios entra em "aprendizado limitado" quando é improvável que alcance cerca de **50 eventos de otimização por semana**. Espalhar a verba em muitos conjuntos torna isso mais comum.
 
-Quando a primeira plataforma estiver estável, abra a segunda com uma parte menor do orçamento e compare o **custo por cliente**, não o custo por clique.
+Quando a primeira plataforma estiver estável, abra a segunda com uma parte menor do orçamento e compare o **custo por cliente** ([CPA](https://danibezerra.com/blog/o-que-significa-cpa-no-whatsapp/)), não o custo por clique.
 
 ## Não esqueça do imposto na Meta
 

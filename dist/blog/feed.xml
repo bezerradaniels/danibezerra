@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/">
 <channel>
 <title>Blog de Daniel Bezerra</title>
 <link>https://danibezerra.com/blog/</link>
@@ -13,7 +13,129 @@
 <guid isPermaLink="true">https://danibezerra.com/blog/o-que-significa-cpa-no-whatsapp/</guid>
 <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
 <category>Estratégia</category>
+<dc:creator>Daniel Bezerra</dc:creator>
 <description>CPA é o custo por aquisição: quanto você paga por cada cliente que chega pelo WhatsApp. Veja como calcular, medir e baixar esse número.</description>
+<media:content url="https://danibezerra.com/assets/blog/o-que-significa-cpa-no-whatsapp.jpg" medium="image" type="image/jpeg" width="1200" height="630">
+<media:description>Balão de conversa roxo com uma moeda amarela no centro</media:description>
+</media:content>
+<content:encoded><![CDATA[<p><strong>CPA significa custo por aquisição. No WhatsApp, mostra quanto você investiu em anúncios para conquistar cada cliente que chegou pela conversa. Para calcular, divida o valor investido pelo número de vendas. Com R$ 1.000 em anúncios e 5 vendas, o CPA é de R$ 200. Não confunda com o custo por conversa, que é menor.</strong></p>
+<p>Existe um jeito infalível de baixar o CPA em um relatório: trocar a palavra &quot;cliente&quot; por &quot;conversa&quot;. O anúncio é o mesmo, a verba é a mesma, o caixa é o mesmo. Só o slide melhora.</p>
+<p>Se você anuncia e atende pelo WhatsApp, o CPA é o número que ajuda a dizer se o anúncio dá lucro. Desde que alguém conte clientes, e não &quot;oi, tudo bem?&quot;.</p>
+<h2 id="o-que-e-cpa-no-trafego-pago">O que é CPA no tráfego pago</h2>
+<p>CPA parece uma medida exata, mas sozinho não diz nada. É a sigla de <strong>custo por aquisição</strong>, também chamado de custo por ação, e a conta cabe em uma linha:</p>
+<p><strong>CPA = valor investido ÷ número de conversões</strong></p>
+<p>O detalhe mora na palavra &quot;conversões&quot;. Quem configura a campanha escolhe o que conta: uma venda, um formulário ou uma conversa iniciada. É como um restaurante medir o movimento por quem parou para ler o cardápio na porta. O número existe, mas não paga o aluguel.</p>
+<p>Por isso, todo CPA precisa responder a uma pergunta: <strong>aquisição de quê?</strong></p>
+<h2 id="como-calcular-o-cpa-de-quem-chega-pelo-whatsapp">Como calcular o CPA de quem chega pelo WhatsApp</h2>
+<p>Não existe um custo só. Cada etapa do atendimento tem o seu, e o relatório costuma dar destaque ao mais bonito. O exemplo usa números inventados, só para mostrar a conta:</p>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Conta</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Custo por conversa</td>
+<td>R$ 1.000 ÷ 50 conversas</td>
+<td>R$ 20</td>
+</tr>
+<tr>
+<td>Custo por orçamento enviado</td>
+<td>R$ 1.000 ÷ 20 orçamentos</td>
+<td>R$ 50</td>
+</tr>
+<tr>
+<td>Custo por cliente</td>
+<td>R$ 1.000 ÷ 5 vendas</td>
+<td>R$ 200</td>
+</tr>
+</tbody></table>
+<p>Os três números estão certos, e é isso que torna a confusão tão confortável. Ninguém mentiu na reunião. Só mostraram os R$ 20 e deixaram os R$ 200 para uma outra oportunidade.</p>
+<p>Falta ainda um custo que gosta de discrição: a gestão. Com R$ 400 por mês, seriam R$ 1.400 para 5 clientes, ou R$ 280 cada.</p>
+<h2 id="cpa-cpc-cpl-e-roas-qual-e-a-diferenca">CPA, CPC, CPL e ROAS: qual é a diferença?</h2>
+<p>Você não precisa decorar as siglas para cobrar resultado. Precisa saber qual pergunta cada uma responde:</p>
+<table>
+<thead>
+<tr>
+<th>Sigla</th>
+<th>O que mede</th>
+<th>Pergunta que responde</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CPC</td>
+<td>Custo por clique</td>
+<td>Quanto paguei por cada visita?</td>
+</tr>
+<tr>
+<td>CPL</td>
+<td>Custo por lead</td>
+<td>Quanto paguei por cada contato?</td>
+</tr>
+<tr>
+<td>CPA</td>
+<td>Custo por aquisição</td>
+<td>Quanto paguei por cada cliente ou ação?</td>
+</tr>
+<tr>
+<td>ROAS</td>
+<td>Retorno sobre o gasto com anúncios</td>
+<td>Quanto vendi para cada real investido?</td>
+</tr>
+</tbody></table>
+<p>No WhatsApp, o custo por conversa funciona como um CPL: é o preço do contato. O CPA de venda é o preço do cliente. &quot;Lead&quot;, aliás, é só um contato que fez intercâmbio.</p>
+<h2 id="como-medir-o-cpa-no-whatsapp">Como medir o CPA no WhatsApp</h2>
+<p>A plataforma de anúncios não sabe quem comprou de você. Ela enxerga o clique ou o começo da conversa, e a venda acontece depois, no atendimento. Por padrão, ninguém avisa.</p>
+<p>É como um porteiro que conta quem entrou no prédio, mas não faz ideia de quem alugou a sala. Para fechar a conta, alguém precisa anotar o que acontece lá em cima:</p>
+<ol>
+<li><strong>Identifique a origem.</strong> Use uma mensagem inicial diferente em cada campanha, como &quot;Vim pelo anúncio do Google&quot;.</li>
+<li><strong>Marque cada etapa.</strong> As etiquetas do WhatsApp Business separam contato novo, orçamento enviado e venda.</li>
+<li><strong>Registre as vendas.</strong> Uma planilha com data, origem e valor já resolve no começo. Não é glamourosa, mas funciona.</li>
+<li><strong>Feche a conta por período.</strong> Divida o investimento do mês pelas vendas que vieram dos anúncios.</li>
+</ol>
+<p>Se o seu cliente demora a decidir, compare períodos maiores. A conversa de hoje pode virar venda só no mês que vem.</p>
+<h2 id="qual-e-um-bom-cpa">Qual é um bom CPA?</h2>
+<p>Não é o mais baixo. É o que <strong>cabe no lucro que o cliente deixa</strong>. Um CPA de R$ 200 é ótimo para quem lucra R$ 1.500 por cliente e um jeito organizado de perder dinheiro para quem lucra R$ 150.</p>
+<p>Comece pelo limite: quanto você aceita gastar para conquistar um cliente e ainda ganhar? Se ele costuma voltar, considere o lucro de todas as compras, e não só o da primeira.</p>
+<p>E a famosa &quot;média do mercado&quot;? Ajuda pouco. Preço, margem e região mudam tudo. Usar o CPA de outra empresa como meta é como comprar sapato pelo número médio do brasileiro.</p>
+<h2 id="como-baixar-o-cpa-no-whatsapp">Como baixar o CPA no WhatsApp</h2>
+<p>O reflexo é mexer no anúncio. Mas o conserto mais barato costuma estar no fim do caminho, nas conversas que você já pagou:</p>
+<ul>
+<li><strong>Responda rápido.</strong> Quem chamou você pode estar falando com o concorrente também.</li>
+<li><strong>Retome quem sumiu.</strong> Às vezes, a pessoa não desistiu. O almoço chegou.</li>
+<li><strong>Deixe a oferta clara.</strong> Informar serviço, região e faixa de preço antes da conversa afasta quem não tem perfil.</li>
+<li><strong>Corte o que atrai curioso.</strong> No Google, palavras-chave negativas bloqueiam buscas de quem não quer comprar.</li>
+<li><strong>Compare campanhas pela venda.</strong> A que traz a conversa mais barata nem sempre traz o cliente mais barato.</li>
+</ul>
+<p>No exemplo da tabela, passar de 5 para 8 vendas com as mesmas 50 conversas derruba o CPA de R$ 200 para R$ 125. Sem gastar um real a mais em anúncios.</p>
+<h2 id="tres-perguntas-para-fazer-ao-seu-relatorio">Três perguntas para fazer ao seu relatório</h2>
+<p>Relatório bom não é o que tem mais gráficos. É o que aguenta estas três perguntas, seja você quem paga a conta ou quem a defende na reunião:</p>
+<ol>
+<li>O CPA apresentado é por conversa, por orçamento ou por venda?</li>
+<li>Quantas vendas do mês passado vieram de cada campanha?</li>
+<li>O custo por cliente, com a gestão incluída, cabe no lucro que ele deixa?</li>
+</ol>
+<p>Se alguma ficar sem resposta, arrume a medição antes de aumentar a verba. Dá para começar hoje, com etiquetas e uma planilha.</p>
+<p>Para estimar o investimento a partir do seu CPA, veja <a href="https://danibezerra.com/blog/quanto-custa-anunciar-no-google-ads/">quanto custa anunciar no Google Ads</a>. Se ainda está escolhendo onde anunciar, leia <a href="https://danibezerra.com/blog/google-ads-ou-meta-ads/">Google Ads ou Meta Ads</a>. E, se quiser outro par de olhos nessa conta, <a href="https://danibezerra.com/contact/">me chame para um diagnóstico</a>.</p>
+
+<h2>Perguntas frequentes</h2>
+<h3>CPA e custo por conversa são a mesma coisa?</h3><p>Só se a conversão medida for a conversa. Para saber quanto custa um cliente, divida o investimento pelo número de vendas, e não pelo número de conversas.</p>
+
+<h3>O que é CPA desejado no Google Ads?</h3><p>É o valor médio que você gostaria de pagar por conversão. O Google usa essa meta para ajustar os lances, e o CPA real pode ficar acima ou abaixo dela.</p>
+
+<h3>O que é um grupo de CPA no WhatsApp?</h3><p>Costuma ser um grupo de afiliados, em que se ganha comissão por cada cliente ou cadastro indicado. Desconfie se houver promessa de ganho garantido ou pedido de depósito para liberar valores.</p>
+
+<h3>"Cpa" também é uma gíria?</h3><p>Sim. Em conversas informais, &quot;cpa&quot; é a abreviação de &quot;se pá&quot;, que quer dizer &quot;talvez&quot;. &quot;Cpa eu vou&quot; é o mesmo que &quot;talvez eu vá&quot;, e não tem relação com anúncios.</p>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://support.google.com/google-ads/answer/6396841?hl=pt-BR" target="_blank" rel="noopener noreferrer">CPA médio (definição), Ajuda do Google Ads</a></li>
+<li><a href="https://www.shopify.com/br/blog/marketing-afiliados-cpa" target="_blank" rel="noopener noreferrer">Marketing de afiliados CPA, Shopify</a></li>
+<li><a href="https://diariodonordeste.verdesmares.com.br/entretenimento/zoeira/conversa-entre-ingrid-guimaraes-e-filha-diverte-web-com-girias-da-geracao-z-1.3760519" target="_blank" rel="noopener noreferrer">Conversa entre Ingrid Guimarães e filha diverte web com gírias da geração Z, Diário do Nordeste</a></li>
+</ul>
+]]></content:encoded>
 </item>
 <item>
 <title>Quanto custa anunciar no Google Ads?</title>
@@ -21,7 +143,112 @@
 <guid isPermaLink="true">https://danibezerra.com/blog/quanto-custa-anunciar-no-google-ads/</guid>
 <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
 <category>Google Ads</category>
+<dc:creator>Daniel Bezerra</dc:creator>
 <description>Não há valor mínimo oficial, mas há um valor que faz sentido. Veja como calcular a verba, o custo da gestão e quanto cada cliente vai custar.</description>
+<media:content url="https://danibezerra.com/assets/blog/quanto-custa-anunciar-no-google-ads.jpg" medium="image" type="image/jpeg" width="1200" height="630">
+<media:description>Lupa roxa com uma moeda no lugar da lente</media:description>
+</media:content>
+<content:encoded><![CDATA[<p><strong>Anunciar no Google Ads custa o que você definir, porque a plataforma cobra por clique e não exige mensalidade. Para empresas de serviços, clínicas e negócios locais, recomendo começar com R$ 1.500 a R$ 3.000 por mês em anúncios. A gestão profissional é paga à parte e, no meu caso, começa em R$ 400 por mês.</strong></p>
+<p>Quem pergunta quanto custa anunciar no Google quase sempre quer saber outra coisa: quanto preciso investir para isso trazer cliente? Dá para responder às duas com uma conta simples.</p>
+<h2 id="o-que-voce-paga-para-anunciar">O que você paga para anunciar</h2>
+<p>São dois custos separados, e misturá-los é o erro mais comum ao comparar propostas.</p>
+<table>
+<thead>
+<tr>
+<th>Custo</th>
+<th>Para quem você paga</th>
+<th>Como funciona</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Verba de mídia</td>
+<td>Direto ao Google</td>
+<td>Você define um orçamento médio por dia e paga pelos cliques</td>
+</tr>
+<tr>
+<td>Gestão</td>
+<td>Ao profissional ou à agência</td>
+<td>Valor mensal para planejar, medir e otimizar as campanhas</td>
+</tr>
+</tbody></table>
+<p>Se uma proposta traz um valor só, pergunte quanto dele vira anúncio de verdade. Peça também que a conta fique no seu nome, com o seu cartão ou boleto.</p>
+<h2 id="como-o-google-cobra-a-verba">Como o Google cobra a verba</h2>
+<p>Você informa um <strong>orçamento diário médio</strong>, e o Google distribui o gasto ao longo do mês. Na maioria das campanhas, valem duas regras:</p>
+<ul>
+<li>Em um dia de muita procura, o gasto pode chegar a <strong>2 vezes</strong> o orçamento diário.</li>
+<li>No mês, a cobrança não passa do orçamento diário multiplicado por <strong>30,4</strong>, a média de dias de um mês.</li>
+</ul>
+<p>Na prática, para investir R$ 1.500 por mês, divida por 30,4 e configure cerca de R$ 49 por dia.</p>
+<h2 id="o-que-faz-o-clique-ficar-caro-ou-barato">O que faz o clique ficar caro ou barato</h2>
+<p>Cada busca gera um leilão entre os anunciantes. O preço do clique depende principalmente de:</p>
+<ol>
+<li><strong>Concorrência.</strong> Quanto mais empresas disputam a mesma busca, maior tende a ser o lance.</li>
+<li><strong>Valor do serviço.</strong> Um implante dentário ou uma ação judicial sustenta cliques mais caros do que um serviço de R$ 80.</li>
+<li><strong>Qualidade do anúncio e da página.</strong> Anúncio relevante e página útil ajudam você a competir pagando menos.</li>
+<li><strong>Região e horário.</strong> A mesma palavra pode ter preços diferentes em cada cidade.</li>
+</ol>
+<p>Por isso, desconfie de tabelas com &quot;o custo por clique médio do seu setor&quot;. Antes de investir, consulte o <strong>Planejador de palavras-chave</strong>, dentro do próprio Google Ads, com as suas palavras e a sua cidade.</p>
+<h2 id="quanto-investir-faca-esta-conta">Quanto investir: faça esta conta</h2>
+<p>O clique não diz se o anúncio vale a pena. O que diz é o <strong>custo por cliente</strong>, também chamado de <a href="https://danibezerra.com/blog/o-que-significa-cpa-no-whatsapp/">CPA</a>. Veja um exemplo com números inventados, só para mostrar a conta:</p>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Conta</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cliques</td>
+<td>R$ 1.500 ÷ R$ 5 por clique</td>
+<td>300 cliques</td>
+</tr>
+<tr>
+<td>Contatos</td>
+<td>5% dos cliques chamam no WhatsApp</td>
+<td>15 contatos</td>
+</tr>
+<tr>
+<td>Clientes</td>
+<td>20% dos contatos fecham</td>
+<td>3 clientes</td>
+</tr>
+<tr>
+<td>Custo por cliente</td>
+<td>R$ 1.500 ÷ 3</td>
+<td>R$ 500</td>
+</tr>
+</tbody></table>
+<p>Some a gestão para ver o custo completo. Com R$ 400 de gestão, seriam R$ 1.900 para 3 clientes, cerca de R$ 633 cada.</p>
+<p>Agora compare com o lucro que um cliente deixa. Se ele deixa R$ 2.000, a conta fecha. Se deixa R$ 300, é preciso melhorar a página, o atendimento ou a oferta antes de aumentar a verba.</p>
+<h2 id="da-para-comecar-com-pouco">Dá para começar com pouco?</h2>
+<p>Dá, mas verba muito baixa demora a ensinar alguma coisa. No exemplo acima, R$ 300 por mês comprariam 60 cliques e uns 3 contatos. É pouco para saber se o problema está no anúncio, na página ou no atendimento.</p>
+<p>Se a verba for curta, <strong>concentre em vez de espalhar</strong>: um serviço, uma região e poucas palavras de quem quer contratar agora. Se ainda está em dúvida sobre a plataforma, veja <a href="https://danibezerra.com/blog/google-ads-ou-meta-ads/">Google Ads ou Meta Ads: qual escolher primeiro</a>.</p>
+<h2 id="onde-a-verba-costuma-vazar">Onde a verba costuma vazar</h2>
+<ul>
+<li><strong>Buscas erradas.</strong> Uma clínica que paga por &quot;curso de implante&quot; ou &quot;vaga de dentista&quot; compra cliques que nunca virarão pacientes. Palavras-chave negativas bloqueiam essas buscas.</li>
+<li><strong>Conversão não medida.</strong> Sem registrar quem chamou no WhatsApp ou enviou o formulário, o Google não aprende quem é o seu cliente. Veja <a href="https://danibezerra.com/blog/o-que-significa-cpa-no-whatsapp/#como-medir-o-cpa-no-whatsapp">como medir o CPA no WhatsApp</a>.</li>
+<li><strong>Página lenta ou confusa.</strong> O clique foi pago, mas a pessoa saiu antes de falar com você.</li>
+</ul>
+<h2 id="quanto-custa-a-gestao">Quanto custa a gestão</h2>
+<p>A minha <a href="https://danibezerra.com/gestao-de-trafego-pago/">gestão de Google Ads e Meta Ads</a>, com as duas plataformas juntas, começa em <strong>R$ 400 por mês nos 6 primeiros meses</strong> e em R$ 800 por mês do 7º mês em diante. Veja <a href="https://danibezerra.com/#preco">o que está incluído</a>.</p>
+<p>Ao comparar propostas, confirme se incluem a configuração das conversões, a revisão das buscas toda semana e o acesso total à sua conta.</p>
+
+<h2>Perguntas frequentes</h2>
+<h3>Existe valor mínimo para anunciar no Google Ads?</h3><p>O Google não cobra mensalidade, e você escolhe o orçamento. Na prática, para empresas de serviços e negócios locais, recomendo de R$ 1.500 a R$ 3.000 por mês em mídia, para ter cliques suficientes e tomar decisões com base em dados.</p>
+
+<h3>O Google pode gastar mais do que eu defini?</h3><p>Em um dia, sim: na maioria das campanhas, até 2 vezes o orçamento diário médio. No mês, a cobrança fica limitada ao orçamento diário multiplicado por 30,4.</p>
+
+<h3>Pago mesmo se ninguém comprar?</h3><p>Sim. Nas campanhas de Pesquisa, o normal é pagar pelo clique, e não pela venda. Por isso a medição das conversões e a página de destino pesam tanto no resultado.</p>
+
+<h3>A verba dos anúncios está incluída na gestão?</h3><p>Não. A verba é paga direto ao Google, na conta que fica no seu nome. A gestão remunera o trabalho de planejar, medir e otimizar.</p>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://support.google.com/google-ads/answer/10486637?hl=pt-BR" target="_blank" rel="noopener noreferrer">Sobre os limites de gastos, Ajuda do Google Ads</a></li>
+<li><a href="https://support.google.com/google-ads/answer/2375423?hl=pt-BR" target="_blank" rel="noopener noreferrer">Por que os custos diários podem exceder o orçamento diário médio, Ajuda do Google Ads</a></li>
+</ul>
+]]></content:encoded>
 </item>
 <item>
 <title>Google Ads ou Meta Ads: qual escolher primeiro?</title>
@@ -29,7 +256,104 @@
 <guid isPermaLink="true">https://danibezerra.com/blog/google-ads-ou-meta-ads/</guid>
 <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
 <category>Estratégia</category>
+<dc:creator>Daniel Bezerra</dc:creator>
 <description>O Google encontra quem já procura. A Meta desperta quem ainda não procurava. Veja qual combina com o seu negócio e como dividir a verba.</description>
+<media:content url="https://danibezerra.com/assets/blog/google-ads-ou-meta-ads.jpg" medium="image" type="image/jpeg" width="1200" height="630">
+<media:description>Uma lupa roxa ao lado de um coração lilás</media:description>
+</media:content>
+<content:encoded><![CDATA[<p><strong>Comece pelo Google Ads se as pessoas já pesquisam pelo que você vende, como dentista, advogado ou assistência técnica. Comece pelo Meta Ads se o seu produto é visual, novo ou comprado por desejo. Com verba suficiente, use os dois: a Meta cria interesse e o Google captura quem decidiu procurar.</strong></p>
+<p>Não existe plataforma melhor para todo mundo. Existe a que combina com o jeito como o seu cliente compra. A pergunta que resolve quase tudo é: <strong>ele já procura pelo que eu vendo?</strong></p>
+<h2 id="qual-e-a-diferenca-entre-google-ads-e-meta-ads">Qual é a diferença entre Google Ads e Meta Ads?</h2>
+<p>No Google, a pessoa digita o que quer e o anúncio responde. No Instagram e no Facebook, ela está vendo outra coisa e o anúncio precisa chamar a atenção.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Google Ads (Pesquisa)</th>
+<th>Meta Ads (Instagram e Facebook)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Momento</td>
+<td>A pessoa está procurando</td>
+<td>A pessoa está navegando</td>
+</tr>
+<tr>
+<td>O que define quem vê</td>
+<td>A busca que ela fez</td>
+<td>Perfil, interesses e comportamento</td>
+</tr>
+<tr>
+<td>O que mais pesa</td>
+<td>Palavra-chave e página</td>
+<td>Imagem, vídeo e oferta</td>
+</tr>
+<tr>
+<td>Ponto forte</td>
+<td>Capturar demanda que existe</td>
+<td>Criar demanda nova</td>
+</tr>
+<tr>
+<td>Limite</td>
+<td>Só funciona se houver procura</td>
+<td>Traz mais contatos ainda sem decisão</td>
+</tr>
+</tbody></table>
+<p>O Google Ads também anuncia no YouTube e em sites parceiros. A comparação aqui é com a Pesquisa, por onde a maioria das empresas de serviços começa.</p>
+<h2 id="quando-comecar-pelo-google-ads">Quando começar pelo Google Ads</h2>
+<p>Escolha o Google se o seu serviço resolve uma necessidade clara ou urgente:</p>
+<ul>
+<li>Clínicas, dentistas e exames.</li>
+<li>Advogados e contadores.</li>
+<li>Assistência técnica, chaveiro, dedetização e reformas.</li>
+<li>Serviços para empresas que alguém já sabe que precisa contratar.</li>
+</ul>
+<p>São compras que começam com uma busca. Quem digita &quot;dentista em Taguatinga&quot; está mais perto de marcar do que quem apenas viu um post.</p>
+<h2 id="quando-comecar-pelo-meta-ads">Quando começar pelo Meta Ads</h2>
+<p>Escolha a Meta se o desejo nasce quando a pessoa vê:</p>
+<ul>
+<li>Moda, decoração, estética e gastronomia.</li>
+<li>Produtos novos, que ninguém pesquisa porque ninguém conhece.</li>
+<li>Eventos, cursos e lançamentos.</li>
+<li>Negócios locais que querem ser lembrados no bairro.</li>
+</ul>
+<p>Aqui a imagem trabalha mais do que a configuração. Se você não tem fotos ou vídeos bons, comece por eles.</p>
+<h2 id="um-teste-rapido-para-decidir">Um teste rápido para decidir</h2>
+<ol>
+<li>Abra o <strong>Planejador de palavras-chave</strong> do Google Ads e pesquise o seu serviço na sua cidade. Há buscas todo mês? Ponto para o Google.</li>
+<li>Pergunte aos últimos 10 clientes como chegaram até você. &quot;Pesquisei&quot; aponta para o Google. &quot;Vi no Instagram&quot; aponta para a Meta.</li>
+<li>Olhe o seu material. Você tem fotos e vídeos que param o dedo de quem está rolando a tela? Ponto para a Meta.</li>
+</ol>
+<h2 id="como-dividir-a-verba-entre-os-dois">Como dividir a verba entre os dois</h2>
+<p>Com verba curta, fique em <strong>uma plataforma só</strong> até ela dar resultado previsível. Dividir pouco dinheiro em dois lugares deixa as duas campanhas sem dados.</p>
+<p>Na Meta, isso tem até um número de referência: um conjunto de anúncios entra em &quot;aprendizado limitado&quot; quando é improvável que alcance cerca de <strong>50 eventos de otimização por semana</strong>. Espalhar a verba em muitos conjuntos torna isso mais comum.</p>
+<p>Quando a primeira plataforma estiver estável, abra a segunda com uma parte menor do orçamento e compare o <strong>custo por cliente</strong> (<a href="https://danibezerra.com/blog/o-que-significa-cpa-no-whatsapp/">CPA</a>), não o custo por clique.</p>
+<h2 id="nao-esqueca-do-imposto-na-meta">Não esqueça do imposto na Meta</h2>
+<p>Desde 2026, a Meta repassa aos anunciantes no Brasil os impostos que antes absorvia: PIS/Cofins e ISS, cerca de 12,15%. No pagamento por boleto ou Pix, parte do valor depositado cobre o imposto. Na cobrança posterior, ele é somado ao gasto. Coloque isso na conta ao comparar as duas plataformas.</p>
+<h2 id="o-que-decide-o-resultado-nas-duas">O que decide o resultado nas duas</h2>
+<p>A plataforma traz a pessoa. O que acontece depois é igual nos dois casos:</p>
+<ul>
+<li><strong>Medição:</strong> saber qual anúncio gerou cada conversa e cada venda.</li>
+<li><strong>Página:</strong> carregar rápido, explicar a oferta e levar ao WhatsApp.</li>
+<li><strong>Atendimento:</strong> responder enquanto a pessoa ainda está interessada.</li>
+</ul>
+<p>Se um desses pontos falha, trocar de plataforma só muda o lugar onde a verba se perde. Para calcular quanto investir, veja <a href="https://danibezerra.com/blog/quanto-custa-anunciar-no-google-ads/">quanto custa anunciar no Google Ads</a>.</p>
+
+<h2>Perguntas frequentes</h2>
+<h3>Qual é mais barato, Google Ads ou Meta Ads?</h3><p>Depende do setor, e o clique mais barato nem sempre traz o cliente mais barato. Compare quanto custou cada cliente que fechou em cada plataforma.</p>
+
+<h3>Posso anunciar nas duas ao mesmo tempo?</h3><p>Pode, e muitas empresas acabam usando as duas. Se a verba for pequena, comece por uma, chegue a um custo por cliente previsível e só então abra a outra.</p>
+
+<h3>Impulsionar um post é o mesmo que fazer Meta Ads?</h3><p>Impulsionar é uma forma simplificada de anunciar. Pelo Gerenciador de Anúncios, você controla melhor o objetivo, o público, os testes e a medição.</p>
+
+<h3>Preciso de site para anunciar?</h3><p>Na Meta, dá para levar a pessoa direto ao WhatsApp. No Google, uma página rápida e clara costuma ser a base da campanha de Pesquisa.</p>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://pt-br.facebook.com/business/help/269269737396981" target="_blank" rel="noopener noreferrer">Sobre o aprendizado limitado, Central de Ajuda da Meta</a></li>
+<li><a href="https://tecnoblog.net/noticias/meta-decide-repassar-os-custos-com-impostos-no-brasil-para-os-anunciantes/" target="_blank" rel="noopener noreferrer">Meta decide repassar os custos com impostos no Brasil para os anunciantes, Tecnoblog</a></li>
+</ul>
+]]></content:encoded>
 </item>
 <item>
 <title>Como aparecer no ChatGPT e nas respostas de IA do Google</title>
@@ -37,7 +361,102 @@
 <guid isPermaLink="true">https://danibezerra.com/blog/como-aparecer-no-chatgpt-e-na-ia-do-google/</guid>
 <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
 <category>SEO e IA</category>
+<dc:creator>Daniel Bezerra</dc:creator>
 <description>SEO, AEO, GEO e AXO em linguagem simples: o que muda, o que o Google confirma e o que fazer no seu site para ser citado pelas IAs.</description>
+<media:content url="https://danibezerra.com/assets/blog/como-aparecer-no-chatgpt-e-na-ia-do-google.jpg" medium="image" type="image/jpeg" width="1200" height="630">
+<media:description>Balão de conversa branco com uma estrela roxa no centro</media:description>
+</media:content>
+<content:encoded><![CDATA[<p><strong>Para aparecer no ChatGPT e na IA do Google, seu site precisa ser acessível aos robôs de busca, estar indexado e responder perguntas de forma clara, com autor, dados e fontes. O Google afirma que não exige otimização especial para IA: a base continua sendo um bom SEO. Ninguém pode garantir a citação.</strong></p>
+<p>Cada vez mais gente pergunta à IA antes de abrir um site. A boa notícia é que o trabalho para ser citado se parece muito com o de um site bem feito. A má notícia é que surgiram siglas demais. Vamos por partes.</p>
+<h2 id="seo-aeo-geo-e-axo-o-que-significa-cada-um">SEO, AEO, GEO e AXO: o que significa cada um</h2>
+<table>
+<thead>
+<tr>
+<th>Sigla</th>
+<th>Objetivo</th>
+<th>Na prática</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SEO</td>
+<td>Aparecer nos resultados de busca</td>
+<td>Site rápido, indexado e útil</td>
+</tr>
+<tr>
+<td>AEO</td>
+<td>Ser a resposta direta a uma pergunta</td>
+<td>Responder logo no começo, com clareza</td>
+</tr>
+<tr>
+<td>GEO</td>
+<td>Ser citado por IAs que montam respostas</td>
+<td>Dados, fontes e autoria visível</td>
+</tr>
+<tr>
+<td>AXO</td>
+<td>Ser fácil de usar por agentes de IA</td>
+<td>Páginas e dados que uma máquina consegue ler e operar</td>
+</tr>
+</tbody></table>
+<p>As quatro se sobrepõem. Um texto claro, bem estruturado e confiável ajuda em todas.</p>
+<h2 id="o-que-o-google-diz-sobre-aparecer-na-ia">O que o Google diz sobre aparecer na IA</h2>
+<p>O Google é direto: <strong>não há exigência extra</strong> para aparecer nas Visões gerais criadas por IA nem no Modo IA. A página precisa estar indexada e poder aparecer na busca com um trecho de texto.</p>
+<p>O guia oficial também diz o que você não precisa fazer para a Busca:</p>
+<ul>
+<li>Criar arquivos especiais para IA. O <code>llms.txt</code>, por exemplo, não ajuda nem atrapalha a posição no Google.</li>
+<li>Quebrar o texto em pedacinhos.</li>
+<li>Usar uma marcação exclusiva para IA.</li>
+</ul>
+<p>E cumprir tudo não garante que a página será usada. Quem promete posição fixa em resposta de IA promete o que não controla.</p>
+<h2 id="como-aparecer-no-chatgpt">Como aparecer no ChatGPT</h2>
+<p>O ChatGPT usa um robô próprio para a busca, o <strong>OAI-SearchBot</strong>. Se o seu site bloqueia esse robô, ele deixa de aparecer nas respostas de busca do ChatGPT.</p>
+<p>Confira três coisas:</p>
+<ol>
+<li>O arquivo <code>robots.txt</code> do site não bloqueia o OAI-SearchBot.</li>
+<li>O firewall ou a hospedagem não barra o robô antes de ele chegar à página.</li>
+<li>O texto importante está no HTML da página, e não só em imagem ou em algo que carrega depois.</li>
+</ol>
+<p>O <strong>GPTBot</strong> é outro robô, ligado ao treinamento dos modelos. Dá para bloquear um e liberar o outro.</p>
+<h2 id="que-tipo-de-conteudo-as-ias-citam">Que tipo de conteúdo as IAs citam</h2>
+<p>Um estudo apresentado na conferência KDD 2024 testou mudanças em textos e mediu a visibilidade deles em respostas geradas por IA. Incluir <strong>citações, falas de fontes relevantes e estatísticas</strong> aumentou a visibilidade em até 40%. Repetir palavras-chave teve resultado pior do que não fazer nada.</p>
+<p>O estudo mediu visibilidade na resposta, não visitas nem vendas. Mesmo assim, a direção é útil: mostre dados, diga de onde vieram e escreva para pessoas.</p>
+<h2 id="o-que-fazer-no-seu-site">O que fazer no seu site</h2>
+<ol>
+<li><strong>Responda primeiro.</strong> Abra a página com 40 a 60 palavras que resolvem a dúvida.</li>
+<li><strong>Use as perguntas do cliente como subtítulos.</strong> As do WhatsApp são as melhores.</li>
+<li><strong>Mostre quem escreveu.</strong> Nome, experiência e uma <a href="https://danibezerra.com/about/">página &quot;Sobre&quot;</a> de verdade.</li>
+<li><strong>Cite fontes e datas.</strong> Atualize quando a informação mudar.</li>
+<li><strong>Publique o que só você sabe.</strong> Preços, prazos, processo e casos reais são difíceis de copiar. Um exemplo é o artigo sobre <a href="https://danibezerra.com/blog/quanto-custa-anunciar-no-google-ads/">quanto custa anunciar no Google Ads</a>, que mostra a conta e o preço da gestão.</li>
+<li><strong>Mantenha os dados iguais em todo lugar.</strong> Nome, endereço, telefone e serviços no site, no Perfil da Empresa no Google e nas redes.</li>
+<li><strong>Adicione dados estruturados.</strong> Eles ajudam os buscadores a entender o que é artigo, autor, empresa e produto.</li>
+</ol>
+<h2 id="e-os-agentes-de-ia">E os agentes de IA?</h2>
+<p>Agentes são IAs que fazem tarefas, como comparar fornecedores ou pedir um orçamento. Para eles, ajuda ter botões e formulários com nomes claros, preço em texto e conteúdo que não dependa de animação.</p>
+<p>Este site vai um pouco além: oferece uma versão em Markdown de cada artigo, um <code>llms.txt</code> e um servidor de consulta para agentes. É uma aposta para facilitar a leitura por máquinas, não um truque para subir no Google.</p>
+<h2 id="como-medir-se-esta-funcionando">Como medir se está funcionando</h2>
+<ul>
+<li>No GA4, procure visitas com origem <code>chatgpt.com</code>. O ChatGPT identifica os links que envia com <code>utm_source=chatgpt.com</code>.</li>
+<li>Pergunte às IAs, uma vez por mês, o que o seu cliente perguntaria. Anote quem é citado.</li>
+<li>Inclua &quot;como você nos encontrou?&quot; no atendimento. Muita indicação de IA chega sem clique.</li>
+</ul>
+
+<h2>Perguntas frequentes</h2>
+<h3>GEO substitui o SEO?</h3><p>Não. O Google afirma que os recursos de IA da Busca usam os mesmos sistemas de classificação e qualidade. Sem uma página indexada e útil, não há o que otimizar para IA.</p>
+
+<h3>Preciso criar um llms.txt?</h3><p>Para o Google, não: o guia oficial diz que ele não ajuda nem atrapalha. Pode ser útil para outros agentes de IA, mas não deve vir antes de um bom conteúdo.</p>
+
+<h3>Dá para pagar para ser citado na resposta da IA?</h3><p>Anúncio e citação são coisas diferentes. O que você influencia na citação é o conteúdo, o acesso dos robôs e a reputação da marca. Se a ideia é pagar para aparecer, veja <a href="https://danibezerra.com/blog/google-ads-ou-meta-ads/">se vale começar pelo Google Ads ou pelo Meta Ads</a>.</p>
+
+<h3>Quanto tempo leva para aparecer?</h3><p>Não há prazo garantido. A OpenAI informa que mudanças no robots.txt levam cerca de 24 horas para valer na busca dela, mas ser citado depende da pergunta, da concorrência e da qualidade da página.</p>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" target="_blank" rel="noopener noreferrer">Guia de otimização para recursos de IA generativa na Busca, Google Search Central</a></li>
+<li><a href="https://developers.openai.com/api/docs/bots" target="_blank" rel="noopener noreferrer">Overview of OpenAI Crawlers, OpenAI</a></li>
+<li><a href="https://help.openai.com/en/articles/12627856" target="_blank" rel="noopener noreferrer">Publishers and Developers FAQ, OpenAI</a></li>
+<li><a href="https://arxiv.org/abs/2311.09735" target="_blank" rel="noopener noreferrer">GEO: Generative Engine Optimization, Aggarwal et al., KDD 2024</a></li>
+</ul>
+]]></content:encoded>
 </item>
 </channel>
 </rss>

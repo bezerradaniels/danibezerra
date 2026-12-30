@@ -4,6 +4,11 @@
 # ----------------------------------------------------------------------
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    # Endereço único: www vai para o domínio sem www (a query segue junto). Só GET e HEAD,
+    # para não perder o corpo de um envio; a validação do certificado SSL fica de fora.
+    RewriteCond %{HTTP_HOST} ^www\.danibezerra\.com$ [NC]
+    RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+    RewriteRule !^\.well-known/acme-challenge/ https://danibezerra.com%{REQUEST_URI} [R=301,L]
     # A página antiga de catálogo tem substituta própria (a query segue junto).
     RewriteRule ^criacao-de-catalogo-de-produtos(/(index\.html)?)?$ /catalogo/ [R=301,L]
     # Primeiro endereço da landing page de campanha (gclid e utm seguem junto).

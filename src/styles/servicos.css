@@ -83,7 +83,7 @@
   flex: none;
   width: 26px;
   height: 26px;
-  color: #9602c7;
+  color: var(--brand-vivid);
 }
 
 .sv-ad {
@@ -146,8 +146,8 @@
   margin-top: 18px;
   padding: 9px 16px;
   border-radius: 1000px;
-  background: #e0f8ef;
-  color: #00694a;
+  background: var(--green-tint);
+  color: var(--green-ink);
   font-size: 16px;
   font-weight: 600;
 }
@@ -208,7 +208,7 @@
 .sv-channels svg {
   width: 36px;
   height: 36px;
-  color: #9602c7;
+  color: var(--brand-vivid);
 }
 
 .sv-channel-title {
@@ -345,7 +345,7 @@
   left: 2px;
   width: 17px;
   height: 3px;
-  background: #9602c7;
+  background: var(--brand-vivid);
   transform: rotate(45deg);
 }
 
@@ -358,7 +358,7 @@
   left: 5px;
   width: 8px;
   height: 14px;
-  border: solid #dd9bf5;
+  border: solid var(--brand-bright);
   border-width: 0 3px 3px 0;
   background: none;
   transform: rotate(42deg);
@@ -392,7 +392,7 @@
 
 .sv-points li {
   padding-top: 22px;
-  border-top: 4px solid #c99bdd;
+  border-top: 4px solid var(--brand-line);
 }
 
 .sv-start > :is(.lp-h2, .lp-wa-btn) {
@@ -445,7 +445,7 @@
   line-height: 1.35;
   color: var(--brand);
   text-decoration: underline;
-  text-decoration-color: #c99bdd;
+  text-decoration-color: var(--brand-line);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }

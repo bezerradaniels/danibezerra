@@ -147,10 +147,10 @@ const CLIENT_GROUPS = [
 const CLIENT_ROWS = [CLIENTS.slice(0, 7), CLIENTS.slice(7)];
 
 const HERO_WORDS = [
-  { text: 'mais clientes', colorClass: 'hero-word--blue' },
-  { text: 'mais vendas', colorClass: 'hero-word--green' },
-  { text: 'mais contatos', colorClass: 'hero-word--red' },
-  { text: 'mais visibilidade', colorClass: 'hero-word--yellow' },
+  'mais clientes',
+  'mais vendas',
+  'mais contatos',
+  'mais visibilidade',
 ] as const;
 
 export function App() {
@@ -245,11 +245,12 @@ export function App() {
         <section className="hero" id="topo" aria-label="Apresentação">
           <div className="wrap hero-inner">
             <div className="hero-copy">
-              <h1>
+              {/* A palavra gira sem parar: o leitor de tela recebe uma frase fixa. */}
+              <h1 aria-label={`Tráfego pago para você conquistar ${HERO_WORDS[0]}`}>
                 Tráfego pago para você conquistar{' '}
-                <span className="hero-rotator" aria-live="polite">
-                  <span key={activeWord.text} className={`hero-word ${activeWord.colorClass}`}>
-                    {activeWord.text}
+                <span className="hero-rotator">
+                  <span key={activeWord} className="hero-word">
+                    {activeWord}
                   </span>
                 </span>
               </h1>
@@ -563,11 +564,16 @@ export function App() {
                 </h2>
                 <figure className="about-portrait">
                   <picture>
+                    <source
+                      srcSet="/assets/daniel-bezerra-320.webp 320w, /assets/daniel-bezerra-768.webp 768w"
+                      sizes="(max-width: 560px) 88vw, 460px"
+                      type="image/webp"
+                    />
                     <img
                       src="/assets/daniel-bezerra.jpg?v=2"
                       alt="Daniel Bezerra trabalhando com tablet e notebook em um escritório"
-                      width={1000}
-                      height={1000}
+                      width={768}
+                      height={1024}
                       loading="lazy"
                       decoding="async"
                     />

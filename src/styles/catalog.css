@@ -839,7 +839,7 @@
 }
 
 .cat-page .cat-hero .grad-brand {
-  color: #9602c7;
+  color: var(--brand-vivid);
 }
 
 .cat-page .hero-sub {
@@ -847,7 +847,7 @@
 }
 
 .cat-page .cat-hero-price strong {
-  color: #00694a;
+  color: var(--green-ink);
   font-weight: 700;
 }
 
@@ -857,7 +857,7 @@
 }
 
 .cat-page .cat-stage-frame {
-  border: 2px solid #c99bdd;
+  border: 2px solid var(--brand-line);
   border-bottom-width: 8px;
 }
 
@@ -966,7 +966,7 @@
 }
 
 .cat-page .cat-versus-catalog svg {
-  stroke: #00694a;
+  stroke: var(--green-ink);
 }
 
 .cat-page .cat-demo-link {
@@ -998,7 +998,7 @@
 }
 
 .cat-page .cat-how .body-copy {
-  color: #e0cbea;
+  color: var(--brand-pale);
 }
 
 .cat-page .cat-how .step-bar-track {
@@ -1007,7 +1007,7 @@
 }
 
 .cat-page .cat-how .step-bar {
-  background: #dd9bf5;
+  background: var(--brand-bright);
 }
 
 .cat-page .cat-how :focus-visible {

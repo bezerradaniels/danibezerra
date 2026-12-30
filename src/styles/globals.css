@@ -55,13 +55,28 @@
   --brand: #460062;
   --brand-tint: #f4eaf8;
   --brand-mid: #e0c6eb;
+  --brand-vivid: #9602c7;
+  --brand-line: #c99bdd;
+  /* Sobre fundo escuro: texto e destaque. */
+  --brand-pale: #e0cbea;
+  --brand-bright: #dd9bf5;
   --hero-bg: #f8f6f2;
+
+  /* Verde da marca: WhatsApp, vendas e resultados */
+  --green: #00a36c;
+  --green-ink: #00694a;
+  --green-tint: #e0f8ef;
 
   /* Primary Accent (Cobalt) */
   --blue: #1a73e8;
   --blue-hover: #1557b0;
   --blue-tint: #e8f0fe;
   --blue-ink: #174ea6;
+
+  /* Destaque da página: azul por padrão, roxo no blog (blog.css) */
+  --accent: var(--blue);
+  --accent-ink: var(--blue-ink);
+  --accent-tint: var(--blue-tint);
 
   /* Secondary Accent (Dani's Emerald + Lime online dot) */
   --emerald: #137333;
@@ -165,7 +180,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -329,7 +344,7 @@ button {
 
 .grad-text,
 .grad-brand {
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .section--night .grad-text,
@@ -345,7 +360,7 @@ button {
   padding: 0;
   border: 0;
   border-radius: 1000px;
-  background: var(--blue);
+  background: var(--accent);
   color: #fff;
   text-decoration: none;
   cursor: pointer;
@@ -386,14 +401,14 @@ button {
 
 .btn--secondary {
   background: var(--bg);
-  color: var(--blue);
+  color: var(--accent);
   border: 1px solid var(--line);
 }
 
 @media (hover: hover) {
   .btn--secondary:hover {
-    background: var(--blue-tint);
-    border-color: var(--blue-tint);
+    background: var(--accent-tint);
+    border-color: var(--accent-tint);
     box-shadow: none;
   }
 }
@@ -497,7 +512,7 @@ button {
   font-weight: 500;
   text-decoration: none;
   align-self: flex-start;
-  color: var(--blue);
+  color: var(--accent);
   transition: color 0.2s var(--ease-out);
 }
 
@@ -509,7 +524,7 @@ button {
   bottom: 0;
   height: 2px;
   border-radius: 1000px;
-  background: var(--blue);
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: right center;
   transition: transform 0.22s var(--ease-out);
@@ -530,8 +545,22 @@ button {
   }
 }
 
+/* Entre páginas do site, uma passa suavemente para a outra e o topo fica parado. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.2s;
+}
+
 /* ---------------------------------------------------------------- Header */
 .site-header {
+  view-transition-name: site-header;
   position: fixed;
   top: 0;
   left: 0;
@@ -691,6 +720,11 @@ button {
   flex: none;
 }
 
+:root:not([data-online]) .cta-online,
+:root[data-online] .cta-offline {
+  display: none;
+}
+
 /* Tablet em pé: o menu inteiro ainda cabe em uma linha. */
 @media (min-width: 769px) and (max-width: 880px) {
   .site-nav,
@@ -814,9 +848,9 @@ button {
 
 /* Botão do hero em verde claro (mesmo padrão de bordas). */
 :is(.hero, .services, .problems, .method, .portfolio, .about, .pricing, .contact, .cat-page, .blog) .btn {
-  background: #e0f8ef;
-  color: #00694a;
-  border-color: #00a36c;
+  background: var(--green-tint);
+  color: var(--green-ink);
+  border-color: var(--green);
 }
 
 @media (hover: hover) {
@@ -826,7 +860,7 @@ button {
 }
 
 :is(.hero, .services, .problems, .method, .portfolio, .about, .pricing, .contact, .cat-page, .blog) .btn svg.btn-icon {
-  color: #00694a;
+  color: var(--green-ink);
 }
 
 /* Movimento no hover: o botão sobe, o ícone balança e a seta avança. */
@@ -840,7 +874,7 @@ button {
 
   :is(.hero, .services, .problems, .method, .portfolio, .about, .pricing, .contact, .cat-page, .blog) .btn:hover {
     transform: translateY(-4px);
-    box-shadow: 0 4px 0 #00a36c;
+    box-shadow: 0 4px 0 var(--green);
   }
 
   :is(.hero, .services, .problems, .method, .portfolio, .about, .pricing, .contact, .cat-page, .blog) .btn:hover svg.btn-icon {
@@ -918,24 +952,8 @@ button {
   animation: heroWordIn 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.hero-word--blue {
-  color: #1a73e8;
-}
-
-.hero-word--green {
-  color: #188038;
-}
-
-.hero-word--red {
-  color: #d93025;
-}
-
-.hero-word--yellow {
-  color: #e37400;
-}
-
 .hero .hero-word {
-  color: #9602c7;
+  color: var(--brand-vivid);
 }
 
 @keyframes heroWordIn {
@@ -1098,7 +1116,7 @@ button {
   height: 0.6em;
   margin-right: 0.5em;
   border-radius: 50%;
-  background: #00a36c;
+  background: var(--green);
 }
 
 .ha-tile {
@@ -1137,7 +1155,7 @@ button {
 }
 
 .ha .ha-line {
-  stroke: #9602c7;
+  stroke: var(--brand-vivid);
   stroke-width: 3;
 }
 
@@ -1323,7 +1341,7 @@ button {
 }
 
 .ha-card.is-lit {
-  border-color: #9602c7;
+  border-color: var(--brand-vivid);
   box-shadow: 0 0 0 1.2cqw rgba(150, 2, 199, 0.16);
 }
 
@@ -1380,14 +1398,14 @@ button {
 
 .ha-confirm {
   z-index: 3;
-  border: 2px solid #00a36c;
+  border: 2px solid var(--green);
   border-bottom-width: 5px;
-  background: #e0f8ef;
-  color: #00694a;
+  background: var(--green-tint);
+  color: var(--green-ink);
 }
 
 .ha-confirm small {
-  color: #00694a;
+  color: var(--green-ink);
 }
 
 .ha-confirm svg {
@@ -1469,7 +1487,7 @@ button {
   z-index: 4;
   border: 0.7cqw solid #fff;
   border-radius: 50%;
-  background: #9602c7;
+  background: var(--brand-vivid);
   box-shadow: 0 0 0 1.6cqw rgba(150, 2, 199, 0.25);
   opacity: 0;
   transform: scale(0);
@@ -1537,10 +1555,10 @@ button {
 }
 
 .ha-chip--green {
-  --c: #00a36c;
-  --t: #e0f8ef;
+  --c: var(--green);
+  --t: var(--green-tint);
   --m: #a9e5d1;
-  --i: #00694a;
+  --i: var(--green-ink);
 }
 
 .ha-chip--orange {
@@ -1813,21 +1831,21 @@ button {
 }
 
 .card-g:focus-within {
-  border-color: var(--blue);
+  border-color: var(--accent);
 }
 
 @media (hover: hover) {
   .card-g:hover {
-    border-color: var(--blue);
+    border-color: var(--accent);
     box-shadow: var(--shadow-card);
     transform: translateY(-2px);
   }
 }
 
 .card-g.is-selected {
-  border-color: var(--blue);
-  background: var(--blue-tint);
-  box-shadow: 0 0 0 1px var(--blue);
+  border-color: var(--accent);
+  background: var(--accent-tint);
+  box-shadow: 0 0 0 1px var(--accent);
 }
 
 .card-g-in {
@@ -1867,8 +1885,8 @@ button {
   width: 24px;
   height: 24px;
   border-radius: 8px;
-  background: var(--blue-tint);
-  color: var(--blue);
+  background: var(--accent-tint);
+  color: var(--accent);
   display: grid;
   place-items: center;
   flex: none;
@@ -1897,7 +1915,7 @@ button {
 }
 
 #servicos .grad-text {
-  color: #9602c7;
+  color: var(--brand-vivid);
 }
 
 #servicos .body-copy,
@@ -1944,11 +1962,11 @@ button {
 }
 
 .services-list li:nth-child(3) {
-  --c: #9602c7;
+  --c: var(--brand-vivid);
 }
 
 .services-list li:nth-child(4) {
-  --c: #00a36c;
+  --c: var(--green);
 }
 
 .services-list li:nth-child(5) {
@@ -2114,7 +2132,7 @@ button {
 .fx-ad .fx-photo {
   flex: 1;
   border-radius: 1.8cqw;
-  background: var(--blue-tint);
+  background: var(--accent-tint);
 }
 
 .fx-ad .fx-line {
@@ -2126,7 +2144,7 @@ button {
 .fx-ad .fx-btn {
   padding: 2cqw;
   border-radius: 1000px;
-  background: var(--blue);
+  background: var(--accent);
   color: #fff;
   font-size: 2.9cqw;
   text-align: center;
@@ -2173,8 +2191,8 @@ button {
 }
 
 .fx-toast-2 > span:first-child {
-  background: var(--blue-tint);
-  color: var(--blue);
+  background: var(--accent-tint);
+  color: var(--accent);
 }
 
 .fx-toast-3 > span:first-child {
@@ -2276,7 +2294,7 @@ button {
   width: 15cqw;
   height: 4.6cqw;
   flex: none;
-  background: var(--blue);
+  background: var(--accent);
 }
 
 .fx-tiles {
@@ -2290,7 +2308,7 @@ button {
   flex: 1 1 20cqw;
   height: 10cqw;
   border-radius: 1.8cqw;
-  background: var(--blue-tint);
+  background: var(--accent-tint);
 }
 
 .fx-tiles i:nth-child(2) { background: var(--emerald-tint); }
@@ -2339,7 +2357,7 @@ button {
 }
 
 .fx-devices span:nth-child(1) {
-  background: var(--blue);
+  background: var(--accent);
   color: #fff;
   animation: fx-on-desktop var(--cycle) infinite;
 }
@@ -2353,16 +2371,16 @@ button {
   100% { width: 84cqw; }
 }
 @keyframes fx-on-desktop {
-  0%, 27% { background: var(--blue); color: #fff; }
+  0%, 27% { background: var(--accent); color: #fff; }
   30%, 95% { background: transparent; color: var(--muted); }
 }
 @keyframes fx-on-tablet {
   0%, 27%, 60%, 100% { background: transparent; color: var(--muted); }
-  30%, 57% { background: var(--blue); color: #fff; }
+  30%, 57% { background: var(--accent); color: #fff; }
 }
 @keyframes fx-on-phone {
   0%, 57%, 96%, 100% { background: transparent; color: var(--muted); }
-  60%, 93% { background: var(--blue); color: #fff; }
+  60%, 93% { background: var(--accent); color: #fff; }
 }
 
 /* Data / SEO stage */
@@ -2397,7 +2415,7 @@ button {
   max-width: 100%;
   width: var(--typed-w);
   white-space: nowrap;
-  border-right: 0.35cqw solid var(--blue);
+  border-right: 0.35cqw solid var(--accent);
   font-size: 3cqw;
   color: var(--ink);
   animation: fx-type var(--cycle) steps(20, end) infinite;
@@ -2421,14 +2439,14 @@ button {
 .fx-winner {
   top: 16.5cqw;
   z-index: 1;
-  border: 1.5px solid var(--blue);
+  border: 1.5px solid var(--accent);
   background: var(--bg);
   color: var(--ink);
   box-shadow: 0 2px 8px rgba(26, 115, 232, 0.14);
   animation: fx-climb var(--cycle) cubic-bezier(0.65, 0, 0.25, 1) infinite;
 }
 
-.fx-winner > svg { color: var(--blue); }
+.fx-winner > svg { color: var(--accent); }
 
 .fx-ai {
   display: inline-flex;
@@ -2437,8 +2455,8 @@ button {
   margin-left: auto;
   padding: 1.1cqw 2.2cqw;
   border-radius: 1000px;
-  background: var(--blue-tint);
-  color: var(--blue-ink);
+  background: var(--accent-tint);
+  color: var(--accent-ink);
   font-size: 2.6cqw;
   white-space: nowrap;
   animation: fx-pop var(--cycle) cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
@@ -2541,13 +2559,13 @@ button {
 }
 
 .problems .grad-brand {
-  color: #dd9bf5;
+  color: var(--brand-bright);
 }
 
 .problems .body-copy,
 .problems .problem-copy p {
   font-family: "Inter Tight", var(--font-brand);
-  color: #e0cbea;
+  color: var(--brand-pale);
 }
 
 .problems .problem-row {
@@ -2562,7 +2580,7 @@ button {
 }
 
 .problems .problem-scene {
-  border: 2px solid #c99bdd;
+  border: 2px solid var(--brand-line);
   border-bottom-width: 6px;
   border-radius: 28px;
   background: var(--bg);
@@ -2592,9 +2610,9 @@ button {
 }
 
 .scene-pill--ok {
-  --c: #00a36c;
-  --t: #e0f8ef;
-  --i: #00694a;
+  --c: var(--green);
+  --t: var(--green-tint);
+  --i: var(--green-ink);
 }
 
 .scene-pill--lost {
@@ -2622,7 +2640,7 @@ button {
   line-height: 24px;
   text-align: center;
   font-weight: 700;
-  color: #c99bdd;
+  color: var(--brand-line);
 }
 
 .scene-browser::before {
@@ -2662,7 +2680,7 @@ button {
   display: block;
   width: 34%;
   height: 100%;
-  background: #9602c7;
+  background: var(--brand-vivid);
   transform-origin: left;
   animation: scene-loading 5s ease-out infinite;
 }
@@ -2715,11 +2733,11 @@ button {
 
 .scene-browser li.is-ok span {
   background: #c9f1e1;
-  color: #00694a;
+  color: var(--green-ink);
 }
 
 .scene-browser li.is-ok small {
-  color: #00694a;
+  color: var(--green-ink);
 }
 
 .problems :focus-visible {
@@ -2764,7 +2782,7 @@ button {
 .step-bar {
   display: block;
   height: 100%;
-  background: var(--blue);
+  background: var(--accent);
   border-radius: 1000px;
 }
 
@@ -2781,7 +2799,7 @@ button {
 }
 
 .method .grad-text {
-  color: #9602c7;
+  color: var(--brand-vivid);
 }
 
 .method .body-copy {
@@ -2849,7 +2867,7 @@ button {
 }
 
 .journey-base li:nth-child(3) {
-  --n: #9602c7;
+  --n: var(--brand-vivid);
   --nt: #fff;
 }
 
@@ -2903,7 +2921,7 @@ button {
 
 .journey-down {
   margin-block: 20px 48px;
-  color: #c99bdd;
+  color: var(--brand-line);
   font-size: 32px;
   font-weight: 700;
   line-height: 1;
@@ -2914,7 +2932,7 @@ button {
   position: relative;
   width: min(100%, 860px);
   padding: 0 24px 52px;
-  border: 4px solid #00a36c;
+  border: 4px solid var(--green);
   border-radius: 40px;
 }
 
@@ -2927,9 +2945,9 @@ button {
 }
 
 .journey-loop .journey-node {
-  border-color: #00a36c;
-  background: #e0f8ef;
-  color: #00694a;
+  border-color: var(--green);
+  background: var(--green-tint);
+  color: var(--green-ink);
   box-shadow: 0 0 0 8px var(--bg);
 }
 
@@ -2938,9 +2956,9 @@ button {
   position: absolute;
   bottom: -2px;
   left: 50%;
-  border-color: #00a36c;
-  background: #e0f8ef;
-  color: #00694a;
+  border-color: var(--green);
+  background: var(--green-tint);
+  color: var(--green-ink);
   box-shadow: 0 0 0 8px var(--bg);
   transform: translate(-50%, 50%);
 }
@@ -2963,7 +2981,7 @@ button {
     position: absolute;
     width: 18px;
     height: 18px;
-    border: 4px solid #00a36c;
+    border: 4px solid var(--green);
     border-radius: 50%;
     background: #fff;
     offset-path: inset(0 round 38px);
@@ -3214,7 +3232,7 @@ button {
 }
 
 .portfolio .grad-text {
-  color: #9602c7;
+  color: var(--brand-vivid);
 }
 
 .portfolio .body-copy {
@@ -3332,7 +3350,7 @@ button {
 .pf-modal-head a {
   font-size: var(--text-sm);
   font-weight: 500;
-  color: var(--blue);
+  color: var(--accent);
   text-decoration: none;
 }
 
@@ -3500,7 +3518,7 @@ button {
     padding-inline: 10px;
   }
   .cert-row:hover .cert-arrow {
-    color: var(--blue);
+    color: var(--accent);
     transform: translate(2px, -2px);
   }
 }
@@ -3542,7 +3560,7 @@ button {
   .cert-row:hover {
     background: var(--bg);
     padding-inline: 20px;
-    border-color: var(--blue);
+    border-color: var(--accent);
     box-shadow: var(--shadow-card);
   }
 }
@@ -3554,7 +3572,7 @@ button {
 }
 
 .about .grad-text {
-  color: #9602c7;
+  color: var(--brand-vivid);
 }
 
 .about .body-copy {
@@ -3590,7 +3608,7 @@ button {
 .about .check-dot {
   margin-top: 0;
   background: #c9f1e1;
-  color: #00694a;
+  color: var(--green-ink);
 }
 
 .about .career-block,
@@ -3620,7 +3638,7 @@ button {
 
 .career-grid .is-current {
   grid-column: span 2;
-  border-color: #c99bdd;
+  border-color: var(--brand-line);
   background: var(--brand);
 }
 
@@ -3635,11 +3653,11 @@ button {
 .is-current .career-period {
   align-self: flex-start;
   padding: 4px 16px;
-  border: 2px solid #00a36c;
+  border: 2px solid var(--green);
   border-bottom-width: 4px;
   border-radius: 1000px;
-  background: #e0f8ef;
-  color: #00694a;
+  background: var(--green-tint);
+  color: var(--green-ink);
   font-weight: 600;
 }
 
@@ -3736,8 +3754,8 @@ button {
   padding: 8px 18px;
   border: 0;
   border-radius: 1000px;
-  background: var(--blue-tint);
-  color: var(--blue-ink);
+  background: var(--accent-tint);
+  color: var(--accent-ink);
   font-size: var(--text-sm);
   font-weight: 500;
   cursor: pointer;
@@ -3799,7 +3817,7 @@ button {
   right: 9px;
   top: 14.5px;
   height: 2px;
-  background: var(--blue);
+  background: var(--accent);
   border-radius: 2px;
   transition: transform 0.2s var(--ease-out);
 }
@@ -3814,8 +3832,8 @@ button {
 
 @media (hover: hover) {
   .faq-item summary:hover .faq-icon {
-    border-color: var(--blue);
-    background: var(--blue-tint);
+    border-color: var(--accent);
+    background: var(--accent-tint);
   }
 }
 
@@ -3836,7 +3854,7 @@ button {
 }
 
 .questions .grad-text {
-  color: #9602c7;
+  color: var(--brand-vivid);
 }
 
 .questions .body-copy,
@@ -3981,7 +3999,7 @@ button {
 
 .channel-go {
   font-size: var(--text-body);
-  color: var(--blue);
+  color: var(--accent);
   transition: transform 0.2s var(--ease-out);
 }
 
@@ -4056,7 +4074,7 @@ button {
 
 .field input:focus,
 .field textarea:focus {
-  border-color: var(--blue);
+  border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
 }
 
@@ -4111,7 +4129,7 @@ button {
 
 .multi-select-trigger:focus-visible,
 .multi-select-trigger[aria-expanded="true"] {
-  border-color: var(--blue);
+  border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
 }
 
@@ -4167,8 +4185,8 @@ button {
 }
 
 .multi-select-option.is-selected {
-  background: var(--blue-tint);
-  color: var(--blue-ink);
+  background: var(--accent-tint);
+  color: var(--accent-ink);
   font-weight: 500;
 }
 
@@ -4178,7 +4196,7 @@ button {
   flex: none;
   margin: 0;
   padding: 0;
-  accent-color: var(--blue);
+  accent-color: var(--accent);
   cursor: pointer;
 }
 
@@ -4195,7 +4213,7 @@ button {
 }
 
 .form-note a {
-  color: var(--blue);
+  color: var(--accent);
   text-underline-offset: 3px;
 }
 
@@ -4241,7 +4259,7 @@ button {
 }
 
 .contact .grad-text {
-  color: #9602c7;
+  color: var(--brand-vivid);
 }
 
 .contact .body-copy,
@@ -4270,9 +4288,9 @@ button {
 
 /* WhatsApp em verde: é o caminho mais rápido. */
 .contact .channels li:first-child .channel {
-  --c: #00a36c;
-  --t: #e0f8ef;
-  --i: #00694a;
+  --c: var(--green);
+  --t: var(--green-tint);
+  --i: var(--green-ink);
 }
 
 .contact .channel-label,
@@ -4410,16 +4428,16 @@ button {
 
 @media (hover: hover) {
   .footer-col a:hover {
-    color: var(--blue);
+    color: var(--accent);
   }
 
   .footer-col a:hover .footer-link {
-    text-decoration-color: var(--blue);
+    text-decoration-color: var(--accent);
   }
 }
 
 .footer-col a:focus-visible .footer-link {
-  text-decoration-color: var(--blue);
+  text-decoration-color: var(--accent);
 }
 
 .footer-rule {
@@ -4451,7 +4469,7 @@ button {
 .site-footer {
   border-top: 0;
   background: var(--brand);
-  color: #e0cbea;
+  color: var(--brand-pale);
   font-family: var(--font-brand);
 }
 
@@ -4462,14 +4480,14 @@ button {
 }
 
 .site-footer .brand-dot {
-  background: #dd9bf5;
+  background: var(--brand-bright);
 }
 
 .site-footer .footer-brand p,
 .site-footer .footer-col a,
 .site-footer .footer-bottom,
 .site-footer .footer-bottom a {
-  color: #e0cbea;
+  color: var(--brand-pale);
 }
 
 .site-footer .footer-col a:hover {
@@ -4478,7 +4496,7 @@ button {
 
 .site-footer .footer-col a:hover .footer-link,
 .site-footer .footer-col a:focus-visible .footer-link {
-  text-decoration-color: #dd9bf5;
+  text-decoration-color: var(--brand-bright);
 }
 
 .site-footer .footer-rule {
@@ -4535,10 +4553,10 @@ button {
 .price-card--featured {
   border-radius: 24px;
   border: 0;
-  background: var(--blue-tint);
+  background: var(--accent-tint);
   color: var(--ink);
   padding: clamp(24px, 3vw, 32px);
-  box-shadow: 0 0 0 2px var(--blue), var(--shadow-elevated);
+  box-shadow: 0 0 0 2px var(--accent), var(--shadow-elevated);
 }
 
 .price-offer {
@@ -4629,7 +4647,7 @@ button {
 
 .pricing .price-offer {
   justify-content: center;
-  border-color: #c99bdd;
+  border-color: var(--brand-line);
   background: var(--brand);
   color: #fff;
   box-shadow: none;
@@ -4640,13 +4658,13 @@ button {
 }
 
 .pricing .grad-brand {
-  color: #dd9bf5;
+  color: var(--brand-bright);
 }
 
 .pricing .price-offer .body-copy {
   font-family: "Inter Tight", var(--font-brand);
   font-size: 18px;
-  color: #e0cbea;
+  color: var(--brand-pale);
 }
 
 .pricing .price-offer :focus-visible {
@@ -4675,7 +4693,7 @@ button {
   padding: 5px;
   border-radius: 50%;
   background: #c9f1e1;
-  color: #00694a;
+  color: var(--green-ink);
   stroke-width: 3;
 }
 
@@ -4889,9 +4907,9 @@ button {
 
 @media (hover: hover) {
   .motion-toggle:hover {
-    border-color: var(--blue);
-    background: var(--blue-tint);
-    color: var(--blue);
+    border-color: var(--accent);
+    background: var(--accent-tint);
+    color: var(--accent);
   }
 }
 

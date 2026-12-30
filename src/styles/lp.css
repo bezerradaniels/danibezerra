@@ -1002,15 +1002,15 @@ html:is([data-motion='paused'], [data-motion='reduced']) .lp-logos[aria-hidden] 
 }
 
 .lp-header .brand-dot {
-  background: #dd9bf5;
+  background: var(--brand-bright);
 }
 
 /* Todos os botões da página levam ao WhatsApp: verde claro, como na home. */
 .lp-shell .lp-wa-btn {
-  border: 2px solid #00a36c;
+  border: 2px solid var(--green);
   border-bottom-width: 5px;
-  background: #e0f8ef;
-  color: #00694a;
+  background: var(--green-tint);
+  color: var(--green-ink);
   font-weight: 600;
   transition:
     background-color 180ms var(--ease-out),
@@ -1020,8 +1020,8 @@ html:is([data-motion='paused'], [data-motion='reduced']) .lp-logos[aria-hidden] 
 
 .lp-shell .lp-wa-btn svg,
 .lp-shell .lp-wa-btn svg path {
-  color: #00694a;
-  fill: #00694a;
+  color: var(--green-ink);
+  fill: var(--green-ink);
 }
 
 .lp-shell .lp-wa-btn--lg {
@@ -1041,12 +1041,12 @@ html:is([data-motion='paused'], [data-motion='reduced']) .lp-logos[aria-hidden] 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .lp-shell .lp-wa-btn:hover {
     transform: translateY(-4px);
-    box-shadow: 0 4px 0 #00a36c;
+    box-shadow: 0 4px 0 var(--green);
   }
 
   .lp-shell .lp-wa-btn--sm:hover {
     transform: translateY(-2px);
-    box-shadow: 0 2px 0 #00a36c;
+    box-shadow: 0 2px 0 var(--green);
   }
 }
 
@@ -1059,7 +1059,7 @@ html:is([data-motion='paused'], [data-motion='reduced']) .lp-logos[aria-hidden] 
 /* Animação: roxo no lugar do azul da interface. O logo do Google Ads mantém as cores dele. */
 .lp-funnel {
   overflow: hidden;
-  border: 2px solid #c99bdd;
+  border: 2px solid var(--brand-line);
   border-bottom-width: 8px;
   border-radius: 28px;
   box-shadow: none;
@@ -1067,8 +1067,8 @@ html:is([data-motion='paused'], [data-motion='reduced']) .lp-logos[aria-hidden] 
 
 .funnel {
   --color-blue-50: #f4eaf8;
-  --color-blue-500: #9602c7;
-  --color-blue-600: #9602c7;
+  --color-blue-500: var(--brand-vivid);
+  --color-blue-600: var(--brand-vivid);
   --color-blue-700: #460062;
 }
 
@@ -1083,7 +1083,7 @@ html:is([data-motion='paused'], [data-motion='reduced']) .lp-logos[aria-hidden] 
 
 .lp-h1 .hero-word,
 .lp-accent {
-  color: #9602c7;
+  color: var(--brand-vivid);
 }
 
 .lp-sub {
@@ -1118,7 +1118,7 @@ html:is([data-motion='paused'], [data-motion='reduced']) .lp-logos[aria-hidden] 
 }
 
 .lp-faq summary::after {
-  border-color: #9602c7;
+  border-color: var(--brand-vivid);
 }
 
 .lp-includes li {
@@ -1129,7 +1129,7 @@ html:is([data-motion='paused'], [data-motion='reduced']) .lp-logos[aria-hidden] 
 }
 
 .lp-include-icon {
-  color: #9602c7;
+  color: var(--brand-vivid);
 }
 
 .lp-includes h3 {
@@ -1160,18 +1160,18 @@ html:is([data-motion='paused'], [data-motion='reduced']) .lp-logos[aria-hidden] 
   align-items: center;
   max-width: calc(1440px - 2 * var(--lp-pad));
   padding: clamp(28px, 4.5vw, 64px);
-  border: 2px solid #c99bdd;
+  border: 2px solid var(--brand-line);
   border-bottom-width: 8px;
   border-radius: 32px;
   background: var(--brand);
 }
 
 .lp-price {
-  color: #dd9bf5;
+  color: var(--brand-bright);
 }
 
 .lp-close-action p {
-  color: #e0cbea;
+  color: var(--brand-pale);
 }
 
 .lp-close :focus-visible,
@@ -1182,10 +1182,23 @@ html:is([data-motion='paused'], [data-motion='reduced']) .lp-logos[aria-hidden] 
 
 .lp-footer {
   background: var(--brand);
-  color: #e0cbea;
+  color: var(--brand-pale);
 }
 
 .lp-footer-links a {
-  color: #e0cbea;
-  text-decoration-color: #c99bdd;
+  color: var(--brand-pale);
+  text-decoration-color: var(--brand-line);
+}
+
+/* Barra de etapas e pausa dividem a base da animação, sem uma cobrir a outra. */
+.funnel .funnel-steps {
+  left: 0;
+  right: 44px;
+}
+
+.funnel .funnel-pause {
+  right: 0;
+  bottom: 0;
+  width: 44px;
+  height: 44px;
 }

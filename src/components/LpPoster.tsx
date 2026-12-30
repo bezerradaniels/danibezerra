@@ -90,7 +90,7 @@ function Frame({ layout }: { layout: typeof WIDE }) {
         d={`${line}L${chart.x + chart.w} ${chart.y + chart.h}L${chart.x} ${chart.y + chart.h}Z`}
         fill="#f4eaf8"
       />
-      <path d={line} fill="none" stroke="#9602c7" strokeWidth={layout === WIDE ? 0.55 : 0.8} />
+      <path d={line} fill="none" stroke="var(--brand-vivid)" strokeWidth={layout === WIDE ? 0.55 : 0.8} />
       <rect {...rect(keyword)} rx="2" className="p-card" />
       <text x={keyword.x + 2} y={middle - keyword.h * 0.2} className="p-xs p-muted">
         Palavra-chave

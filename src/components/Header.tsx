@@ -32,13 +32,25 @@ export function Header({
   const [current, setCurrent] = useState('');
   // Depende da hora da visita, então o HTML do build sai sempre offline para hidratar igual.
   const [isOnline, setIsOnline] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    setIsOnline(isOnlineHours());
-    const timer = window.setInterval(() => {
-      setIsOnline(isOnlineHours());
-    }, 60_000);
+    const update = () => {
+      const online = isOnlineHours();
+      setIsOnline(online);
+      // O texto do botão sai do CSS por esta marca. O <head> das páginas a repõe antes de
+      // desenhar, para o botão não trocar de tamanho a cada página aberta.
+      document.documentElement.toggleAttribute('data-online', online);
+      try {
+        if (online) window.sessionStorage.setItem('online_agora', '1');
+        else window.sessionStorage.removeItem('online_agora');
+      } catch {
+        // Sem armazenamento, o texto só é acertado quando o JS carrega.
+      }
+    };
+    update();
+    const timer = window.setInterval(update, 60_000);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -78,11 +90,35 @@ export function Header({
       toggleRef.current?.focus();
     };
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+
+    // Com o menu aberto, o Tab não passa para a página que está atrás dele.
+    const blocked: HTMLElement[] = [];
+    let node: HTMLElement | null = headerRef.current;
+    while (node && node !== document.body) {
+      for (const sibling of node.parentElement?.children ?? []) {
+        if (sibling === node || !(sibling instanceof HTMLElement) || sibling.inert) continue;
+        sibling.inert = true;
+        blocked.push(sibling);
+      }
+      node = node.parentElement;
+    }
+
+    // No desktop o botão do menu some: fecha, para a página não ficar bloqueada.
+    const desktop = window.matchMedia('(min-width: 769px)');
+    const onDesktop = () => {
+      if (desktop.matches) setMenuOpen(false);
+    };
+    desktop.addEventListener('change', onDesktop);
+
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      desktop.removeEventListener('change', onDesktop);
+      for (const element of blocked) element.inert = false;
+    };
   }, [menuOpen]);
 
   return (
-    <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
+    <header ref={headerRef} className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
       <div className="header-pill">
         <a
           className="brand-link"
@@ -149,7 +185,8 @@ export function Header({
             onClick={() => setMenuOpen(false)}
           >
             <WhatsAppIcon />
-            <span>{isOnline ? 'Online agora' : 'WhatsApp'}</span>
+            <span className="cta-offline">WhatsApp</span>
+            <span className="cta-online">Online agora</span>
           </a>
         </nav>
       </div>

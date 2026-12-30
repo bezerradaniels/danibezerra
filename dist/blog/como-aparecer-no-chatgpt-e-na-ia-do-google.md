@@ -54,9 +54,9 @@ O estudo mediu visibilidade na resposta, não visitas nem vendas. Mesmo assim, a
 
 1. **Responda primeiro.** Abra a página com 40 a 60 palavras que resolvem a dúvida.
 2. **Use as perguntas do cliente como subtítulos.** As do WhatsApp são as melhores.
-3. **Mostre quem escreveu.** Nome, experiência e uma página "Sobre" de verdade.
+3. **Mostre quem escreveu.** Nome, experiência e uma [página "Sobre"](https://danibezerra.com/about/) de verdade.
 4. **Cite fontes e datas.** Atualize quando a informação mudar.
-5. **Publique o que só você sabe.** Preços, prazos, processo e casos reais são difíceis de copiar.
+5. **Publique o que só você sabe.** Preços, prazos, processo e casos reais são difíceis de copiar. Um exemplo é o artigo sobre [quanto custa anunciar no Google Ads](https://danibezerra.com/blog/quanto-custa-anunciar-no-google-ads/), que mostra a conta e o preço da gestão.
 6. **Mantenha os dados iguais em todo lugar.** Nome, endereço, telefone e serviços no site, no Perfil da Empresa no Google e nas redes.
 7. **Adicione dados estruturados.** Eles ajudam os buscadores a entender o que é artigo, autor, empresa e produto.
 
@@ -84,7 +84,7 @@ Para o Google, não: o guia oficial diz que ele não ajuda nem atrapalha. Pode s
 
 ### Dá para pagar para ser citado na resposta da IA?
 
-Anúncio e citação são coisas diferentes. O que você influencia na citação é o conteúdo, o acesso dos robôs e a reputação da marca.
+Anúncio e citação são coisas diferentes. O que você influencia na citação é o conteúdo, o acesso dos robôs e a reputação da marca. Se a ideia é pagar para aparecer, veja [se vale começar pelo Google Ads ou pelo Meta Ads](https://danibezerra.com/blog/google-ads-ou-meta-ads/).
 
 ### Quanto tempo leva para aparecer?
 

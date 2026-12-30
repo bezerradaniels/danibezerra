@@ -6,4 +6,4 @@ export const BLOG_NAV = HOME_NAV_LINKS.map((item) => ({
   href: item.href.startsWith('#') ? `/${item.href}` : item.href,
 }));
 
-export const BLOG_MESSAGE = 'Olá, Daniel! Vim pelo blog e quero falar sobre tráfego pago.';
+export const BLOG_MESSAGE = 'Oi, Daniel! Queria falar sobre tráfego pago.';

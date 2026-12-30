@@ -15,10 +15,10 @@ import type { LpFunnelProps } from './LpFunnel';
 import { useMotion } from './useMotion';
 
 const HERO_WORDS = [
-  { text: 'mais clientes', colorClass: 'hero-word--blue' },
-  { text: 'mais vendas', colorClass: 'hero-word--green' },
-  { text: 'mais contatos', colorClass: 'hero-word--red' },
-  { text: 'mais visibilidade', colorClass: 'hero-word--yellow' },
+  'mais clientes',
+  'mais vendas',
+  'mais contatos',
+  'mais visibilidade',
 ] as const;
 
 const LP_INCLUDES = [
@@ -92,18 +92,28 @@ export function LpPage() {
     return () => window.clearTimeout(timer);
   }, [motion, wordIndex, wordsDone]);
 
-  // A animação vem num arquivo à parte, depois do título: ela não atrasa a primeira tela.
+  // A animação vem num arquivo à parte, quando o navegador fica ocioso: ela não atrasa a
+  // primeira tela. Quem pede menos movimento fica com o quadro parado e não baixa o arquivo.
   const [Funnel, setFunnel] = useState<ComponentType<LpFunnelProps> | null>(null);
+  const reduced = motion === 'reduced';
   useEffect(() => {
+    if (reduced) return;
     let active = true;
-    import('./LpFunnel').then(
-      (module) => active && setFunnel(() => module.default),
-      () => undefined, // Sem a animação, o quadro parado continua no lugar.
-    );
+    const load = () => {
+      import('./LpFunnel').then(
+        (module) => active && setFunnel(() => module.default),
+        () => undefined, // Sem a animação, o quadro parado continua no lugar.
+      );
+    };
+    // O Safari antigo não tem requestIdleCallback.
+    const hasIdle = 'requestIdleCallback' in window;
+    const id = hasIdle ? window.requestIdleCallback(load, { timeout: 2000 }) : setTimeout(load, 300);
     return () => {
       active = false;
+      if (hasIdle) window.cancelIdleCallback(id as number);
+      else clearTimeout(id);
     };
-  }, []);
+  }, [reduced]);
 
   // Os ícones fazem o gesto uma vez, em sequência, quando a grade aparece.
   const includesRef = useRef<HTMLUListElement>(null);
@@ -161,8 +171,8 @@ export function LpPage() {
         <div className="lp-hero">
           <div className="lp-stage">
             <div className="lp-funnel">
-              {!Funnel && <LpPoster />}
-              {Funnel && <Funnel paused={motion === 'paused'} onPausedChange={togglePaused} />}
+              {(!Funnel || reduced) && <LpPoster />}
+              {Funnel && !reduced && <Funnel paused={motion === 'paused'} onPausedChange={togglePaused} />}
             </div>
             <p className="lp-funnel-note">Exemplo ilustrativo</p>
           </div>
@@ -171,8 +181,8 @@ export function LpPage() {
             <h1 className="lp-h1">
               Gestão de tráfego pago para você conquistar{' '}
               <span className="hero-rotator">
-                <span key={activeWord.text} className={`hero-word ${activeWord.colorClass}`}>
-                  {activeWord.text}
+                <span key={activeWord} className="hero-word">
+                  {activeWord}
                 </span>
               </span>
             </h1>

@@ -1430,7 +1430,7 @@ export default function FunnelMotionHero({
               onPausedChange?.(!paused);
             }}
             aria-label={paused ? 'Reproduzir animação' : 'Pausar animação'}
-            className="absolute bottom-2 right-2 z-40 grid h-6 w-6 place-items-center rounded-full bg-white/80 text-slate-500 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-blue-600"
+            className="funnel-pause absolute z-40 grid place-items-center text-slate-500 hover:text-slate-900 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-600"
           >
             {paused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
           </button>
@@ -1438,7 +1438,7 @@ export default function FunnelMotionHero({
           <div
             role="toolbar"
             aria-label="Etapas da animação"
-            className="absolute inset-x-0 bottom-0 z-30 flex"
+            className="funnel-steps absolute bottom-0 z-30 flex"
           >
             {STEPS.map((item, index) => (
               <ProgressSegment

@@ -42,7 +42,7 @@ Por isso, desconfie de tabelas com "o custo por clique médio do seu setor". Ant
 
 ## Quanto investir: faça esta conta
 
-O clique não diz se o anúncio vale a pena. O que diz é o **custo por cliente**. Veja um exemplo com números inventados, só para mostrar a conta:
+O clique não diz se o anúncio vale a pena. O que diz é o **custo por cliente**, também chamado de [CPA](https://danibezerra.com/blog/o-que-significa-cpa-no-whatsapp/). Veja um exemplo com números inventados, só para mostrar a conta:
 
 | Etapa | Conta | Resultado |
 | --- | --- | --- |
@@ -59,17 +59,17 @@ Agora compare com o lucro que um cliente deixa. Se ele deixa R$ 2.000, a conta f
 
 Dá, mas verba muito baixa demora a ensinar alguma coisa. No exemplo acima, R$ 300 por mês comprariam 60 cliques e uns 3 contatos. É pouco para saber se o problema está no anúncio, na página ou no atendimento.
 
-Se a verba for curta, **concentre em vez de espalhar**: um serviço, uma região e poucas palavras de quem quer contratar agora.
+Se a verba for curta, **concentre em vez de espalhar**: um serviço, uma região e poucas palavras de quem quer contratar agora. Se ainda está em dúvida sobre a plataforma, veja [Google Ads ou Meta Ads: qual escolher primeiro](https://danibezerra.com/blog/google-ads-ou-meta-ads/).
 
 ## Onde a verba costuma vazar
 
 - **Buscas erradas.** Uma clínica que paga por "curso de implante" ou "vaga de dentista" compra cliques que nunca virarão pacientes. Palavras-chave negativas bloqueiam essas buscas.
-- **Conversão não medida.** Sem registrar quem chamou no WhatsApp ou enviou o formulário, o Google não aprende quem é o seu cliente.
+- **Conversão não medida.** Sem registrar quem chamou no WhatsApp ou enviou o formulário, o Google não aprende quem é o seu cliente. Veja [como medir o CPA no WhatsApp](https://danibezerra.com/blog/o-que-significa-cpa-no-whatsapp/#como-medir-o-cpa-no-whatsapp).
 - **Página lenta ou confusa.** O clique foi pago, mas a pessoa saiu antes de falar com você.
 
 ## Quanto custa a gestão
 
-A minha gestão de Google Ads e Meta Ads, com as duas plataformas juntas, começa em **R$ 400 por mês nos 6 primeiros meses** e em R$ 800 por mês do 7º mês em diante. Veja [o que está incluído](https://danibezerra.com/#preco).
+A minha [gestão de Google Ads e Meta Ads](https://danibezerra.com/gestao-de-trafego-pago/), com as duas plataformas juntas, começa em **R$ 400 por mês nos 6 primeiros meses** e em R$ 800 por mês do 7º mês em diante. Veja [o que está incluído](https://danibezerra.com/#preco).
 
 Ao comparar propostas, confirme se incluem a configuração das conversões, a revisão das buscas toda semana e o acesso total à sua conta.
 

@@ -548,7 +548,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
       {
         question: 'O atendimento é presencial em Brasília?',
         answer:
-          'O atendimento é online, por WhatsApp e chamada de vídeo. A empresa tem sede na Asa Sul e o WhatsApp tem DDD 77.',
+          'O atendimento é online, por WhatsApp e chamada de vídeo. A empresa tem sede na Asa Sul e o WhatsApp tem DDD 61.',
       },
       {
         question: 'Preciso de uma página para cada região do DF?',

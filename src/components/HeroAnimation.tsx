@@ -120,7 +120,7 @@ function Creative() {
   return (
     <svg viewBox="0 0 100 90" preserveAspectRatio="xMidYMid slice">
       <rect x="-60" y="-120" width="220" height="330" fill="#e0c6eb" />
-      <circle cx="50" cy="46" r="33" fill="#c99bdd" />
+      <circle cx="50" cy="46" r="33" fill="var(--brand-line)" />
       <path
         d="M50 27c-6-5-20-5-22 8-2 11 4 17 6 26 1 6 3 11 7 11 5 0 4-15 9-15s4 15 9 15c4 0 6-5 7-11 2-9 8-15 6-26-2-13-16-13-22-8Z"
         fill="#fff"

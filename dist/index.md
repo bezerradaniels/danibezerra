@@ -118,7 +118,7 @@ Não, e desconfie de quem promete. Resultado depende de oferta, concorrência e 
 
 ## Contato
 
-- WhatsApp: +5577992116008 (https://wa.me/5577992116008?text=Ol%C3%A1%2C%20Daniel!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20gest%C3%A3o%20de%20tr%C3%A1fego%20pago.)
+- WhatsApp: +5561998846590 (https://wa.me/5561998846590?text=Ol%C3%A1%2C%20Daniel!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20gest%C3%A3o%20de%20tr%C3%A1fego%20pago.)
 - E-mail: contato@danibezerra.com
 - Instagram: https://www.instagram.com/bezerradaniels
 - LinkedIn: https://www.linkedin.com/in/bezerradaniels/

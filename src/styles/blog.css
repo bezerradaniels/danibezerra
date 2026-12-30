@@ -79,7 +79,7 @@
 .post-category {
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--blue-ink);
+  color: var(--accent-ink);
 }
 
 .post-card-title {
@@ -103,7 +103,7 @@
   text-decoration: none;
   color: transparent;
   background:
-    linear-gradient(var(--blue), var(--blue)) 0 0 / 0% 100% no-repeat,
+    linear-gradient(var(--accent), var(--accent)) 0 0 / 0% 100% no-repeat,
     linear-gradient(var(--ink), var(--ink));
   -webkit-background-clip: text;
   background-clip: text;
@@ -137,7 +137,7 @@
 }
 
 .post-card-title a:focus-visible::after {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--accent);
   outline-offset: 6px;
 }
 
@@ -174,11 +174,29 @@
   gap: 20px;
 }
 
+/* Etiqueta presa na borda de cima da capa: só metade dela ocupa altura na página. */
+.crumbs {
+  --crumbs-h: 34px;
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  max-width: calc(100% - 48px);
+  margin: 0 24px calc(var(--crumbs-h) / -2 - 20px);
+}
+
 .crumbs ol {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
+  height: var(--crumbs-h);
+  padding-inline: 16px;
+  border: 2px solid var(--brand);
+  border-bottom-width: 4px;
+  border-radius: 1000px;
+  background: var(--bg);
   font-size: var(--text-sm);
-  color: var(--muted);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--brand);
 }
 
 .crumbs li {
@@ -187,15 +205,38 @@
 }
 
 .crumbs li + li::before {
-  content: "/";
-  margin-inline: 10px;
-  color: var(--line);
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-inline: 8px 10px;
+  border: solid var(--brand-line);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+
+.crumbs li[aria-current] {
+  font-weight: 600;
 }
 
 .crumbs a {
-  padding-block: 12px;
+  position: relative;
   color: var(--ink-2);
+  text-decoration: none;
   text-underline-offset: 4px;
+}
+
+/* Área de toque maior que o texto, sem aumentar a etiqueta. */
+.crumbs a::after {
+  content: "";
+  position: absolute;
+  inset: -15px -8px;
+}
+
+@media (hover: hover) {
+  .crumbs a:hover {
+    color: var(--brand);
+    text-decoration: underline;
+  }
 }
 
 .post-head h1 {
@@ -323,21 +364,21 @@
 }
 
 .toc a[aria-current] {
-  color: var(--blue);
+  color: var(--accent);
   font-weight: 500;
 }
 
 .post-answer {
   padding: clamp(22px, 3vw, 32px);
   border-radius: 24px;
-  background: var(--blue-tint);
+  background: var(--accent-tint);
 }
 
 .post-answer h2 {
   margin-bottom: 8px;
   font-size: var(--text-body);
   font-weight: 600;
-  color: var(--blue-ink);
+  color: var(--accent-ink);
 }
 
 .post-answer p {
@@ -400,7 +441,7 @@
 .post-sources a,
 .post-author a,
 .post-related-head a {
-  color: var(--blue-ink);
+  color: var(--accent-ink);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
@@ -428,7 +469,7 @@
 }
 
 .prose li::marker {
-  color: var(--blue);
+  color: var(--accent);
   font-weight: 600;
 }
 
@@ -619,7 +660,7 @@
     width: 8px;
     height: 8px;
     margin-right: 4px;
-    border: solid var(--blue);
+    border: solid var(--accent);
     border-width: 0 2px 2px 0;
     transform: translateY(-2px) rotate(45deg);
   }
@@ -641,8 +682,9 @@
 /* No computador o sumário fica sempre aberto: o título não é um botão. */
 @media (min-width: 1025px) {
   /* Altura do caminho de navegação: o sumário começa junto com a capa. */
+  /* Alinha o sumário com o topo da capa (metade da etiqueta da trilha). */
   .post-aside {
-    padding-top: 65px;
+    padding-top: 17px;
   }
 
   .toc[open] summary {
@@ -701,9 +743,9 @@
 
 /* ------------------------------------------------------ Nova identidade */
 .blog {
-  --blue: #9602c7;
-  --blue-ink: var(--brand);
-  --blue-tint: var(--brand-tint);
+  --accent: var(--brand-vivid);
+  --accent-ink: var(--brand);
+  --accent-tint: var(--brand-tint);
 }
 
 .blog:has(.blog-index) {
@@ -784,11 +826,11 @@
 }
 
 .post-cta {
-  border: 2px solid #c99bdd;
+  border: 2px solid var(--brand-line);
   border-bottom-width: 6px;
   border-radius: 24px;
   background: var(--brand);
-  color: #e0cbea;
+  color: var(--brand-pale);
 }
 
 .table-scroll {
@@ -984,7 +1026,7 @@
     height: 48px;
     margin-inline: auto;
     padding: 0 6px 0 14px;
-    border: 2px solid #c99bdd;
+    border: 2px solid var(--brand-line);
     border-bottom-width: 5px;
     border-radius: 16px;
     background: var(--brand);
@@ -1060,7 +1102,7 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #e0cbea;
+    background: var(--brand-pale);
   }
 
   .post-bar-btn {

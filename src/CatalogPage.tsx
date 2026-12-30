@@ -421,10 +421,10 @@ export function CatalogPage() {
               </a>
               <div className="cat-person">
                 <img
-                  src="/assets/daniel-bezerra.jpg?v=2"
+                  src="/assets/daniel-bezerra-320.webp"
                   alt="Daniel Bezerra trabalhando com tablet e notebook em um escritório"
-                  width={1000}
-                  height={1000}
+                  width={320}
+                  height={427}
                   loading="lazy"
                   decoding="async"
                 />

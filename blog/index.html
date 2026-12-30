@@ -22,6 +22,8 @@
     // Quem pausou as animações não deve vê-las rodando enquanto o JS do site carrega.
     try {
       if (localStorage.getItem('animacoes_pausadas') === '1') document.documentElement.dataset.motion = 'paused';
+      // Já visto online nesta visita: o botão do topo nasce com o texto certo (src/components/Header.tsx).
+      if (sessionStorage.getItem('online_agora') === '1') document.documentElement.dataset.online = '';
     } catch (e) {}
   </script>
 

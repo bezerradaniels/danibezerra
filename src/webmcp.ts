@@ -74,7 +74,7 @@ const solicitarOrcamento: WebMcpTool = {
       const response = await fetch('/api/contato.php', { method: 'POST', body });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || !data.ok) {
-        return text(data.erro || 'Não foi possível enviar agora. Tente pelo WhatsApp: https://wa.me/5577992116008', true);
+        return text(data.erro || 'Não foi possível enviar agora. Tente pelo WhatsApp: https://wa.me/5561998846590', true);
       }
 
       const w = window as Window & { dataLayer?: Record<string, unknown>[] };
@@ -89,7 +89,7 @@ const solicitarOrcamento: WebMcpTool = {
       });
       return text('Pedido enviado. Daniel responde pessoalmente em até 1 dia útil.');
     } catch {
-      return text('Sem conexão com o servidor de envio. Tente pelo WhatsApp: https://wa.me/5577992116008', true);
+      return text('Sem conexão com o servidor de envio. Tente pelo WhatsApp: https://wa.me/5561998846590', true);
     }
   },
 };

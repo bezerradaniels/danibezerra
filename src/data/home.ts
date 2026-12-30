@@ -64,8 +64,8 @@ export interface FaqItem {
 export const SITE = {
   name: 'Daniel Bezerra',
   url: 'https://danibezerra.com',
-  whatsappNumber: '5577992116008',
-  whatsappDisplay: '(77) 99211-6008',
+  whatsappNumber: '5561998846590',
+  whatsappDisplay: '(61) 99884-6590',
   whatsappDefaultMessage:
     'Olá, Daniel! Vim pelo site e quero saber mais sobre gestão de tráfego pago.',
   email: 'contato@danibezerra.com',
