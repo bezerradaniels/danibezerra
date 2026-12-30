@@ -98,6 +98,51 @@ function BlogIndex() {
   );
 }
 
+// Segunda mensagem da barra, conforme a categoria do artigo; as demais falam de tráfego pago.
+const BAR_OFFERS: Record<string, { text: string; subject: string }> = {
+  'SEO e IA': { text: 'SEO para o site da sua empresa?', subject: 'SEO para o site da minha empresa' },
+  Sites: { text: 'Site novo para sua empresa?', subject: 'um site novo para a minha empresa' },
+};
+const BAR_DEFAULT = { text: 'Tráfego pago para sua empresa?', subject: 'tráfego pago para a minha empresa' };
+
+/** Só no celular, durante a leitura: src/blog.tsx mostra, esconde e alterna as mensagens. */
+function PostBar({ post }: { post: Post }) {
+  const offer = BAR_OFFERS[post.category] ?? BAR_DEFAULT;
+  const intro = `Olá, Daniel! Estou lendo o artigo "${post.title}" e quero`;
+  const messages = [
+    { id: 'whatsapp_blog_barra_duvida', text: 'Ficou com alguma dúvida?', button: 'Conversar', href: getWhatsAppUrl(`${intro} tirar uma dúvida.`) },
+    { id: 'whatsapp_blog_barra_servico', text: offer.text, button: 'Vamos conversar', href: getWhatsAppUrl(`${intro} falar sobre ${offer.subject}.`) },
+  ];
+  return (
+    <a className="post-bar" data-cta={messages[0].id} href={messages[0].href} target="_blank" rel="noopener noreferrer">
+      <WhatsAppIcon className="post-bar-icon" />
+      <span className="post-bar-msgs">
+        {messages.map((message, index) => (
+          <span
+            key={message.id}
+            className={`post-bar-msg${index === 0 ? ' is-active' : ''}`}
+            data-id={message.id}
+            data-href={message.href}
+          >
+            <span className="post-bar-copy">
+              <span className="post-bar-text">{message.text}</span>
+              <span className="post-bar-dots" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+            </span>
+            <span className="post-bar-btn">
+              {message.button}
+              <span className="sr-only"> no WhatsApp</span>
+            </span>
+          </span>
+        ))}
+      </span>
+    </a>
+  );
+}
+
 function BlogPost({ post }: { post: Post }) {
   const related = relatedPosts(post);
   const faqId = slugify('Perguntas frequentes');
@@ -216,6 +261,8 @@ function BlogPost({ post }: { post: Post }) {
             </div>
           </section>
         </div>
+
+        <PostBar post={post} />
       </article>
 
       {related.length > 0 && (

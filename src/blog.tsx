@@ -52,3 +52,45 @@ if (toc) {
     });
   }
 }
+
+// Barra do WhatsApp no celular: entra quando a leitura começa e sai quando a matéria termina.
+const bar = document.querySelector<HTMLAnchorElement>('.post-bar');
+const prose = document.querySelector<HTMLElement>('.post-main > .prose');
+if (bar && prose) {
+  // As mensagens se alternam enquanto a barra está à vista; sem animação, fica só a primeira.
+  const messages = [...bar.querySelectorAll<HTMLElement>('.post-bar-msg')];
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let timer = 0;
+  const swap = () => {
+    const still = reduced.matches || ['paused', 'reduced'].includes(document.documentElement.dataset.motion ?? '');
+    // Não troca o link debaixo do dedo nem de quem navega pelo teclado.
+    if (still || document.hidden || bar.matches(':active, :focus-visible')) return;
+    current = (current + 1) % messages.length;
+    bar.classList.add('is-cycling');
+    messages.forEach((message, index) => message.classList.toggle('is-active', index === current));
+    bar.href = messages[current].dataset.href!;
+    bar.dataset.cta = messages[current].dataset.id;
+  };
+
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const { top, bottom } = prose.getBoundingClientRect();
+    const reading = top < window.innerHeight * 0.5 && bottom > window.innerHeight * 0.5;
+    bar.classList.toggle('is-on', reading);
+    // A chegada roda uma vez; nas próximas a barra só desliza.
+    if (reading) bar.classList.add('is-played');
+    if (reading && !timer) timer = window.setInterval(swap, 8000);
+    if (!reading) {
+      window.clearInterval(timer);
+      timer = 0;
+    }
+  };
+  const request = () => {
+    if (!ticking) requestAnimationFrame(update);
+    ticking = true;
+  };
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', request);
+}
