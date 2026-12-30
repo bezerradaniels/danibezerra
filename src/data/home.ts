@@ -1,3 +1,5 @@
+import { DADOS, PRECO, TELEFONE } from './dados';
+
 export interface ClientLogo {
   name: string;
   src: string;
@@ -64,14 +66,14 @@ export interface FaqItem {
 export const SITE = {
   name: 'Daniel Bezerra',
   url: 'https://danibezerra.com',
-  whatsappNumber: '5561998846590',
-  whatsappDisplay: '(61) 99884-6590',
+  whatsappNumber: `55${DADOS.whatsapp}`,
+  whatsappDisplay: TELEFONE,
   whatsappDefaultMessage:
     'Olá, Daniel! Vim pelo site e quero saber mais sobre gestão de tráfego pago.',
-  email: 'contato@danibezerra.com',
-  instagramHandle: '@bezerradaniels',
-  instagramUrl: 'https://www.instagram.com/bezerradaniels',
-  linkedinUrl: 'https://www.linkedin.com/in/bezerradaniels/',
+  email: DADOS.email,
+  instagramHandle: `@${DADOS.instagram}`,
+  instagramUrl: `https://www.instagram.com/${DADOS.instagram}`,
+  linkedinUrl: `https://www.linkedin.com/in/${DADOS.linkedin}/`,
   legal: {
     company: 'DSB Soluções em Publicidade Online Ltda',
     cnpj: 'CNPJ 59.747.553/0001-55',
@@ -371,12 +373,12 @@ export const FAQS: FaqItem[] = [
   {
     question: 'Quanto custa a gestão de Google Ads e Meta Ads?',
     answer:
-      'A partir de R$ 800 por mês, com as duas plataformas juntas. Nos 6 primeiros meses há 50% de desconto, então começa em R$ 400 por mês. A verba dos anúncios é separada e paga direto ao Google e à Meta.',
+      `${PRECO.resposta} A verba dos anúncios é separada e paga direto ao Google e à Meta.`,
   },
   {
     question: 'Qual é a verba mínima recomendada para anunciar?',
     answer:
-      'Para a maioria das empresas de serviços, clínicas e negócios locais, recomendo a partir de R$ 1.500 a R$ 3.000/mês em mídia para gerar volume suficiente de cliques, dados e aprendizado do algoritmo.',
+      `Para a maioria das empresas de serviços, clínicas e negócios locais, recomendo a partir de ${PRECO.verba}/mês em mídia para gerar volume suficiente de cliques, dados e aprendizado do algoritmo.`,
   },
   {
     question: 'As contas de anúncio ficam no meu nome?',

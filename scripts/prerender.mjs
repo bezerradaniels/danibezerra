@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const file = new URL('../dist/index.html', import.meta.url);
 const ssrDir = new URL('../dist-ssr/', import.meta.url);
-const { render, renderCatalog, renderDemo, renderLp, renderWhiteLabel, renderBlog, buildBlogFiles, renderService, buildServiceFiles, buildMarkdown, buildAgentData } = await import(new URL('entry-server.js', ssrDir));
+const { render, renderCatalog, renderDemo, renderLp, renderWhiteLabel, renderBlog, buildBlogFiles, renderService, buildServiceFiles, buildMarkdown, buildAgentData, staticParts, DADOS, LLMS } = await import(new URL('entry-server.js', ssrDir));
 
 // O React antepõe preloads das imagens; o hero já tem o seu no <head>.
 const html = render().replace(/^(?:<link[^>]*\/>)+/, '');
@@ -80,6 +80,28 @@ function updateBlock(path, start, end, text) {
 updateBlock('../sitemap.xml', '<!-- blog: gerado no build -->', '  <!-- /blog -->', blog.sitemap);
 updateBlock('../sitemap.xml', '<!-- servicos: gerado no build -->', '  <!-- /servicos -->', services.sitemap);
 updateBlock('../llms.txt', '## Blog\n', '\n## ', blog.llms);
+
+// Contato e preços nas páginas estáticas da raiz (content/site.json).
+for (const page of ['about', 'contact', 'privacidade', 'terms']) {
+  const target = new URL(`../${page}/index.html`, import.meta.url);
+  const current = readFileSync(target, 'utf8');
+  let count = 0;
+  const next = current.replace(/<(a|span) data-site="(\w+)"[^>]*>[^<]*<\/\1>/g, (_, tag, name) => {
+    if (!staticParts[name]) throw new Error(`Trecho ${name} desconhecido em ${page}/index.html`);
+    count += 1;
+    return staticParts[name];
+  }).replace(/das \d+h às \d+h/g, `das ${DADOS.abre}h às ${DADOS.fecha}h`);
+  if (!count) throw new Error(`Nenhum trecho data-site em ${page}/index.html`);
+  if (next !== current) writeFileSync(target, next);
+}
+const llmsFile = new URL('../llms.txt', import.meta.url);
+let llms = readFileSync(llmsFile, 'utf8');
+for (const [start, line] of [['Contato: ', LLMS.contato], ['Preço: ', LLMS.preco]]) {
+  const from = llms.indexOf(`\n${start}`);
+  if (from < 0) throw new Error(`"${start}" não encontrado em llms.txt`);
+  llms = `${llms.slice(0, from + 1)}${line}${llms.slice(llms.indexOf('\n', from + 1))}`;
+}
+writeFileSync(llmsFile, llms);
 
 // Versão em Markdown, servida a quem pede Accept: text/markdown (ver dist/.htaccess),
 // e os dados que o servidor MCP (api/mcp.php) responde.

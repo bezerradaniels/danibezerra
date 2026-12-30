@@ -8,6 +8,7 @@ import {
   MetricsIcon,
   ReportIcon,
 } from './components/LpIncludeIcons';
+import { PRECO, colado } from './data/dados';
 import { CERTIFICATIONS, PORTFOLIO, SITE, getWhatsAppUrl } from './data/home';
 import { SERVICE_PAGES, type ServicePageData } from './data/servicos';
 
@@ -34,9 +35,8 @@ const ADS = {
       { title: 'Campanha', text: 'Monto as campanhas e os anúncios. Você aprova antes de publicar.' },
       { title: 'Ajuste semanal', text: 'Corto o que não traz cliente e reforço o que funciona.' },
     ],
-    priceTitle: ['Gestão a partir de', 'R$\u00a0400 por mês'],
-    price:
-      'Valor dos 6 primeiros meses, com 50% de desconto. Depois, a partir de R$\u00a0800 por mês. A verba dos anúncios é à parte.',
+    priceTitle: ['Gestão a partir de', colado(PRECO.porMes)],
+    price: colado(PRECO.curto),
     cta: 'Falar no WhatsApp',
     reads: [
       { label: 'Quanto custa anunciar no Google Ads', href: '/blog/quanto-custa-anunciar-no-google-ads/' },

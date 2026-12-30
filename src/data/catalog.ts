@@ -1,15 +1,30 @@
 import type { CatalogIconName } from '../components/CatalogIcons';
+import { DADOS } from './dados';
+
+const fim = DADOS.catalogo_promo && DADOS.catalogo_promo_ate ? DADOS.catalogo_promo_ate : null;
 
 // Valores do serviço de catálogo. O preço promocional sai do ar sozinho depois do prazo.
 export const CATALOG_PRICE = {
-  full: 249,
-  cash: 199.2,
-  promo: 149,
-  // Vale para quem chamar antes de 01/01/2027, horário de Brasília.
-  promoEndsAt: '2027-01-01T00:00:00-03:00',
+  full: DADOS.catalogo,
+  cash: (DADOS.catalogo * (100 - DADOS.catalogo_avista)) / 100,
+  cashDiscount: DADOS.catalogo_avista,
+  promo: DADOS.catalogo_promo ?? 0,
+  // Vale até o fim do último dia, no horário de Brasília. Sem promoção, já terminou.
+  promoEndsAt: fim ? Date.parse(`${fim}T00:00:00-03:00`) + 86_400_000 : 0,
 };
 
-export const isPromoOn = (now: number) => now < Date.parse(CATALOG_PRICE.promoEndsAt);
+export const isPromoOn = (now: number) => now < CATALOG_PRICE.promoEndsAt;
+
+const data = (tempo: number, ano?: boolean) =>
+  new Date(tempo)
+    .toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', day: 'numeric', month: 'long', ...(ano && { year: 'numeric' }) })
+    .replace(/^1 /, '1º ');
+/** Datas da promoção por extenso: "31 de dezembro". */
+export const PROMO_DATES = {
+  last: data(CATALOG_PRICE.promoEndsAt - 1),
+  lastFull: data(CATALOG_PRICE.promoEndsAt - 1, true),
+  next: data(CATALOG_PRICE.promoEndsAt),
+};
 
 export const money = (value: number) =>
   `R$\u00a0${value.toLocaleString('pt-BR', { minimumFractionDigits: Number.isInteger(value) ? 0 : 2 })}`;
@@ -17,7 +32,7 @@ export const money = (value: number) =>
 export const CATALOG_DEMO_URL = '/catalogo/demonstracao/';
 export const CATALOG_SERVICE = 'Catálogo digital';
 export const CATALOG_MESSAGE = 'Olá, Daniel! Vim pelo site e quero um catálogo de produtos.';
-export const CATALOG_PROMO_MESSAGE = `Olá, Daniel! Vim pelo site e quero o catálogo de produtos pelo valor promocional de R$ ${CATALOG_PRICE.promo}.`;
+export const CATALOG_PROMO_MESSAGE = `Olá, Daniel! Vim pelo site e quero o catálogo de produtos pelo valor promocional de ${money(CATALOG_PRICE.promo).replace('\u00a0', ' ')}.`;
 
 export const CATALOG_NAV = [
   { label: 'Comparativo', href: '#comparativo' },
@@ -140,7 +155,7 @@ export const CATALOG_FAQS = [
   {
     question: 'Até quando vale o preço promocional?',
     answer:
-      'O valor de R$ 149 vale para quem chamar no WhatsApp ou enviar o formulário até 31 de dezembro de 2026. Se a minha resposta sair depois dessa data, o valor continua garantido.',
+      `O valor de ${money(CATALOG_PRICE.promo)} vale para quem chamar no WhatsApp ou enviar o formulário até ${PROMO_DATES.lastFull}. Se a minha resposta sair depois dessa data, o valor continua garantido.`,
     promoOnly: true,
   },
   {

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { buildStructuredData } from './agent';
+import { PRICING, buildStructuredData } from './agent';
+import { PRECO, colado } from './data/dados';
 import { ContactForm } from './components/ContactForm';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -673,11 +674,10 @@ export function App() {
             <div className="price-offer price-card--featured">
               <h2 id="preco-title" className="h2 h2--feature">
                 Google Ads e Meta Ads a partir de{' '}
-                <span className="grad-brand">R$&nbsp;400 por mês</span>
+                <span className="grad-brand">{colado(PRECO.porMes)}</span>
               </h2>
               <p className="body-copy">
-                É o valor nos 6 primeiros meses, com 50% de desconto. Do 7º mês em diante, a partir
-                de R$&nbsp;800 por mês, com as duas plataformas juntas.
+                {colado(PRECO.secao)}
               </p>
               <a className="btn btn--primary" href="#contato">
                 <span className="btn-in">
@@ -700,8 +700,7 @@ export function App() {
                 ))}
               </ul>
               <p className="price-media">
-                A verba dos anúncios é separada e paga direto ao Google e à Meta. Recomendo a partir
-                de R$&nbsp;1.500 a R$&nbsp;3.000 por mês em mídia.
+                {colado(PRICING.mediaBudget)}
               </p>
             </div>
           </div>

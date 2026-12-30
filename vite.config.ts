@@ -3,6 +3,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 // @ts-expect-error script em JavaScript puro
 import { buildCovers } from './scripts/blog-covers.mjs';
+import { PRECO } from './src/data/dados';
 
 // No dev, o CSS chega pelo JS e o HTML já pronto apareceria sem estilo por um instante.
 // Com os <link>, a página espera o CSS, como no build.
@@ -61,10 +62,16 @@ function services(): Plugin {
   };
 }
 
+// Preço no <head> da landing page, que é HTML puro.
+const prices = (): Plugin => ({
+  name: 'precos',
+  transformIndexHtml: (html) => html.replaceAll('%PRECO%', PRECO.inicial).replaceAll('%PRECO_MES%', PRECO.porMesInicial),
+});
+
 export default defineConfig({
   // O HTML do build já sai com ou sem a promoção do catálogo (src/CatalogPage.tsx).
   define: { __BUILD_TIME__: JSON.stringify(Date.now()) },
-  plugins: [react(), blog(), services()],
+  plugins: [react(), blog(), services(), prices()],
   build: {
     outDir: 'dist',
     assetsDir: 'assets',

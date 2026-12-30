@@ -1,4 +1,21 @@
 {
+  "site": {
+    "whatsapp": "61998846590",
+    "email": "contato@danibezerra.com",
+    "instagram": "bezerradaniels",
+    "linkedin": "bezerradaniels",
+    "abre": 9,
+    "fecha": 20,
+    "mensal": 800,
+    "desconto": 50,
+    "desconto_meses": 6,
+    "verba_min": 1500,
+    "verba_max": 3000,
+    "catalogo": 249,
+    "catalogo_avista": 20,
+    "catalogo_promo": 149,
+    "catalogo_promo_ate": "2026-12-31"
+  },
   "name": "Daniel Bezerra",
   "url": "https://danibezerra.com/",
   "summary": "Especialista em tráfego pago e Google Ads para empresas de serviços, clínicas e PMEs. Gestão de campanhas no Google Ads e Meta Ads com mensuração real no GA4 para gerar leads todos os dias.",

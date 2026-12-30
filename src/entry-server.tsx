@@ -7,7 +7,8 @@ import { WhiteLabelPage } from './WhiteLabelPage';
 
 export { buildBlogFiles, renderBlog } from './BlogPages';
 export { buildServiceFiles, renderService } from './ServicePages';
-export { buildAgentData, buildMarkdown } from './agent';
+export { buildAgentData, buildMarkdown, staticParts } from './agent';
+export { DADOS, LLMS } from './data/dados';
 
 export function render(): string {
   return renderToString(<App />);

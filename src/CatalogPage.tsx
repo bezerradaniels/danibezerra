@@ -15,6 +15,7 @@ import {
   CATALOG_NAV,
   CATALOG_ONBOARDING,
   CATALOG_PRICE,
+  PROMO_DATES,
   CATALOG_PROMO_MESSAGE,
   CATALOG_SERVICE,
   CATALOG_SHARED,
@@ -142,7 +143,7 @@ export function CatalogPage() {
               <p className="cat-hero-price">
                 {promo ? (
                   <>
-                    <strong>{money(CATALOG_PRICE.promo)}</strong> para quem chamar até 31 de dezembro
+                    <strong>{money(CATALOG_PRICE.promo)}</strong> para quem chamar até {PROMO_DATES.last}
                   </>
                 ) : (
                   <>
@@ -299,8 +300,8 @@ export function CatalogPage() {
               </h2>
               <p className="body-copy">
                 {promo
-                  ? 'Valor promocional para quem chamar no WhatsApp ou enviar o formulário até 31 de dezembro de 2026.'
-                  : 'Valor com 20% de desconto no pagamento à vista.'}
+                  ? `Valor promocional para quem chamar no WhatsApp ou enviar o formulário até ${PROMO_DATES.lastFull}.`
+                  : CATALOG_PRICE.cashDiscount ? `Valor com ${CATALOG_PRICE.cashDiscount}% de desconto no pagamento à vista.` : 'O mesmo valor à vista ou parcelado sem juros.'}
               </p>
               <p className="cat-price-kind">
                 Pagamento único pela criação. Domínio e hospedagem à parte.
@@ -314,10 +315,10 @@ export function CatalogPage() {
             </div>
 
             <div className="price-scope price-card">
-              <h3 className="h3">{promo ? 'A partir de 1º de janeiro' : 'Formas de pagamento'}</h3>
+              <h3 className="h3">{promo ? `A partir de ${PROMO_DATES.next}` : 'Formas de pagamento'}</h3>
               <dl className="cat-prices">
                 <div>
-                  <dt>À vista, com 20% de desconto</dt>
+                  <dt>À vista{CATALOG_PRICE.cashDiscount ? `, com ${CATALOG_PRICE.cashDiscount}% de desconto` : ''}</dt>
                   <dd>{money(CATALOG_PRICE.cash)}</dd>
                 </div>
                 <div>
@@ -460,7 +461,7 @@ export function CatalogPage() {
               messagePlaceholder="O que você vende e quantos produtos tem, mais ou menos?"
               note={
                 promo
-                  ? `Catálogo por ${money(CATALOG_PRICE.promo)} para quem enviar até 31 de dezembro.`
+                  ? `Catálogo por ${money(CATALOG_PRICE.promo)} para quem enviar até ${PROMO_DATES.last}.`
                   : `Catálogo por ${money(CATALOG_PRICE.cash)} à vista ou ${money(CATALOG_PRICE.full)} parcelado sem juros.`
               }
             />

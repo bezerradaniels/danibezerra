@@ -1,4 +1,5 @@
 import type { LineIconName } from '../components/Icons';
+import { PRECO } from './dados';
 import type { FaqItem } from './home';
 
 /**
@@ -123,7 +124,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
       {
         question: 'Quanto um escritório precisa investir em anúncios?',
         answer:
-          'Recomendo a partir de R$ 1.500 a R$ 3.000 por mês em anúncios, pagos direto ao Google. O preço do clique muda bastante conforme a área e a cidade, e eu mostro a estimativa antes de você decidir.',
+          `Recomendo a partir de ${PRECO.verba} por mês em anúncios, pagos direto ao Google. O preço do clique muda bastante conforme a área e a cidade, e eu mostro a estimativa antes de você decidir.`,
       },
       {
         question: 'Você garante novos clientes?',
@@ -216,7 +217,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
       {
         question: 'Quanto um escritório precisa investir em anúncios?',
         answer:
-          'Recomendo a partir de R$ 1.500 a R$ 3.000 por mês em anúncios, pagos direto ao Google. Para saber quanto cabe pagar por contato, faço a conta com o valor da sua mensalidade e o tempo médio que um cliente fica.',
+          `Recomendo a partir de ${PRECO.verba} por mês em anúncios, pagos direto ao Google. Para saber quanto cabe pagar por contato, faço a conta com o valor da sua mensalidade e o tempo médio que um cliente fica.`,
       },
     ],
   },
@@ -305,7 +306,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
       {
         question: 'Quanto uma clínica precisa investir em anúncios?',
         answer:
-          'Recomendo a partir de R$ 1.500 a R$ 3.000 por mês em anúncios, pagos direto ao Google. Com várias especialidades, é melhor começar por uma ou duas do que dividir a verba entre todas.',
+          `Recomendo a partir de ${PRECO.verba} por mês em anúncios, pagos direto ao Google. Com várias especialidades, é melhor começar por uma ou duas do que dividir a verba entre todas.`,
       },
     ],
   },
@@ -394,7 +395,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
       {
         question: 'Quanto um consultório precisa investir em anúncios?',
         answer:
-          'Recomendo a partir de R$ 1.500 a R$ 3.000 por mês em anúncios, pagos direto ao Google. Começar por um tratamento só faz essa verba render mais.',
+          `Recomendo a partir de ${PRECO.verba} por mês em anúncios, pagos direto ao Google. Começar por um tratamento só faz essa verba render mais.`,
       },
     ],
   },
@@ -578,7 +579,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     updated: '2026-12-28',
     title: 'Tráfego pago em Brasília | Daniel Bezerra',
     description:
-      'Gestão de tráfego pago em Brasília: Google Ads, Instagram e Facebook com a verba no canal certo para o seu negócio. A partir de R$ 400 por mês.',
+      `Gestão de tráfego pago em Brasília: Google Ads, Instagram e Facebook com a verba no canal certo para o seu negócio. A partir de ${PRECO.porMes}.`,
     h1: ['Tráfego pago em', 'Brasília'],
     sub: 'Anúncios no Google, no Instagram e no Facebook para empresas do DF, com a verba no canal em que o seu cliente está.',
     message: 'Olá, Daniel! Tenho uma empresa em Brasília e quero saber mais sobre tráfego pago.',
@@ -645,7 +646,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
       {
         question: 'Quanto custa a gestão de tráfego pago em Brasília?',
         answer:
-          'A partir de R$ 400 por mês nos 6 primeiros meses e de R$ 800 por mês depois, com Google Ads e Meta Ads juntos. A verba dos anúncios é separada e paga direto às plataformas.',
+          `${PRECO.respostaCidade} A verba dos anúncios é separada e paga direto às plataformas.`,
       },
       {
         question: 'Preciso anunciar no Google e no Instagram ao mesmo tempo?',
@@ -739,7 +740,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
       {
         question: 'Quanto preciso investir em Google Ads em Brasília?',
         answer:
-          'Recomendo a partir de R$ 1.500 a R$ 3.000 por mês em anúncios, pagos direto ao Google. O preço do clique varia conforme o serviço, e eu mostro a estimativa para o seu antes de começar.',
+          `Recomendo a partir de ${PRECO.verba} por mês em anúncios, pagos direto ao Google. O preço do clique varia conforme o serviço, e eu mostro a estimativa para o seu antes de começar.`,
       },
       {
         question: 'Já tenho uma conta no Google Ads. Você aproveita?',

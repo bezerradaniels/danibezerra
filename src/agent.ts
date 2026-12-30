@@ -12,6 +12,7 @@ import {
   SITE,
   getWhatsAppUrl,
 } from './data/home';
+import { DADOS, HORARIO, PRECO, temDesconto, valorInicial } from './data/dados';
 
 const PAGE_TITLE = 'Daniel Bezerra | Especialista em Tráfego Pago e Google Ads';
 const SUMMARY =
@@ -19,12 +20,12 @@ const SUMMARY =
 
 export const PRICING = {
   currency: 'BRL',
-  introPrice: 400,
-  introMonths: 6,
-  regularPrice: 800,
-  text: 'Gestão de Google Ads e Meta Ads a partir de R$ 400 por mês nos 6 primeiros meses (50% de desconto) e a partir de R$ 800 por mês do 7º mês em diante, com as duas plataformas juntas.',
+  introPrice: valorInicial,
+  introMonths: temDesconto ? DADOS.desconto_meses : 0,
+  regularPrice: DADOS.mensal,
+  text: PRECO.resumo,
   mediaBudget:
-    'A verba dos anúncios é separada e paga direto ao Google e à Meta. Recomendo a partir de R$ 1.500 a R$ 3.000 por mês em mídia.',
+    `A verba dos anúncios é separada e paga direto ao Google e à Meta. Recomendo a partir de ${PRECO.verba} por mês em mídia.`,
   includes: PRICE_INCLUDES,
 };
 
@@ -35,8 +36,19 @@ export const CONTACT = {
   instagram: SITE.instagramUrl,
   linkedin: SITE.linkedinUrl,
   form: `${SITE.url}/#contato`,
-  hours: 'Segunda a sexta, das 9h às 20h (horário de Brasília), exceto feriados nacionais.',
+  hours: HORARIO,
   responseTime: 'Respondo pessoalmente em até 1 dia útil.',
+};
+
+/** Trechos das páginas estáticas da raiz: about, contact, privacidade e terms. */
+const external = (name: string, url: string, text: string) =>
+  `<a data-site="${name}" href="${url}" target="_blank" rel="noopener noreferrer">${text}</a>`;
+export const staticParts: Record<string, string> = {
+  whatsapp: external('whatsapp', getWhatsAppUrl(), SITE.whatsappDisplay),
+  email: `<a data-site="email" href="mailto:${SITE.email}">${SITE.email}</a>`,
+  instagram: external('instagram', SITE.instagramUrl, SITE.instagramHandle),
+  linkedin: external('linkedin', SITE.linkedinUrl, DADOS.linkedin),
+  horario: `<span data-site="horario">${HORARIO}</span>`,
 };
 
 const id = (fragment: string) => `${SITE.url}/#${fragment}`;
@@ -59,7 +71,7 @@ export function buildStructuredData() {
         description: SUMMARY,
         email: SITE.email,
         telephone: CONTACT.whatsapp,
-        priceRange: 'R$ 400 a R$ 800 por mês',
+        priceRange: PRECO.faixa,
         address: {
           '@type': 'PostalAddress',
           streetAddress: SITE.legal.street,
@@ -71,8 +83,8 @@ export function buildStructuredData() {
         openingHoursSpecification: {
           '@type': 'OpeningHoursSpecification',
           dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-          opens: '09:00',
-          closes: '20:00',
+          opens: `${String(DADOS.abre).padStart(2, '0')}:00`,
+          closes: `${String(DADOS.fecha).padStart(2, '0')}:00`,
         },
         contactPoint: {
           '@type': 'ContactPoint',
@@ -137,10 +149,10 @@ export function buildStructuredData() {
         areaServed: { '@type': 'Country', name: 'Brasil' },
         ...(service === adsService && {
           offers: [
-            {
+            ...(temDesconto ? [{
               '@type': 'Offer',
-              name: `Gestão de Google Ads e Meta Ads nos ${PRICING.introMonths} primeiros meses`,
-              description: 'A partir de R$ 400 por mês, com 50% de desconto. A verba de mídia é separada.',
+              name: `Gestão de Google Ads e Meta Ads ${PRECO.primeiros}`,
+              description: `A partir de ${PRECO.porMes}, com ${DADOS.desconto}% de desconto. A verba de mídia é separada.`,
               price: PRICING.introPrice,
               priceCurrency: PRICING.currency,
               priceSpecification: {
@@ -150,11 +162,11 @@ export function buildStructuredData() {
                 unitCode: 'MON',
                 unitText: 'por mês',
               },
-            },
+            }] : []),
             {
               '@type': 'Offer',
-              name: 'Gestão de Google Ads e Meta Ads do 7º mês em diante',
-              description: 'A partir de R$ 800 por mês. A verba de mídia é separada.',
+              name: `Gestão de Google Ads e Meta Ads${temDesconto ? ` do ${PRECO.seguinte} em diante` : ''}`,
+              description: `A partir de ${PRECO.mensal} por mês. A verba de mídia é separada.`,
               price: PRICING.regularPrice,
               priceCurrency: PRICING.currency,
               priceSpecification: {
@@ -186,6 +198,8 @@ export function buildStructuredData() {
 
 export function buildAgentData() {
   return {
+    // O painel compara com o que publicou para saber que o site já mudou.
+    site: DADOS,
     name: SITE.name,
     url: `${SITE.url}/`,
     summary: SUMMARY,

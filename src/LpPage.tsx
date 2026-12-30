@@ -10,6 +10,7 @@ import {
   ReportIcon,
 } from './components/LpIncludeIcons';
 import { LpPoster } from './components/LpPoster';
+import { PRECO, colado } from './data/dados';
 import { CERTIFICATIONS, CLIENTS, FAQS, SITE, getWhatsAppUrl } from './data/home';
 import type { LpFunnelProps } from './LpFunnel';
 import { useMotion } from './useMotion';
@@ -336,12 +337,11 @@ export function LpPage() {
         <section className="lp-close" aria-labelledby="lp-preco">
           <div className="lp-close-in">
             <h2 id="lp-preco" className="lp-h2">
-              Gestão a partir de <span className="lp-price">R$&nbsp;400 por mês</span>
+              Gestão a partir de <span className="lp-price">{colado(PRECO.porMes)}</span>
             </h2>
             <div className="lp-close-action">
               <p>
-                Valor dos 6 primeiros meses, com 50% de desconto. Depois, a partir de
-                R$&nbsp;800 por mês. A verba dos anúncios é à parte.
+                {colado(PRECO.curto)}
               </p>
               <a
                 data-cta="whatsapp_lp_final"

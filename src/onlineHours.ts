@@ -1,6 +1,8 @@
 // Quando o botão do hero pode dizer "Estou online agora": dias úteis, no horário de Brasília.
-const START_HOUR = 9;
-const END_HOUR = 20;
+import { DADOS } from './data/dados';
+
+const START_HOUR = DADOS.abre;
+const END_HOUR = DADOS.fecha;
 
 // Feriados nacionais de data fixa (mês-dia). A Sexta-feira Santa é calculada.
 const FIXED_HOLIDAYS = new Set([

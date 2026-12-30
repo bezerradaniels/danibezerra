@@ -3,6 +3,7 @@ import { readDraft, saveDraft } from '../draft';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { SERVICE_OPTIONS, getWhatsAppUrl } from '../data/home';
+import { PRECO } from '../data/dados';
 import { useHydrated } from '../useHydrated';
 import { WhatsAppIcon } from './Icons';
 
@@ -132,7 +133,7 @@ interface ContactFormProps {
 
 export function ContactForm({
   preselectedService,
-  note = 'Gestão a partir de R$ 800/mês com 50% de desconto nos 6 primeiros meses.',
+  note = PRECO.formulario,
   submitLabel = 'Quero meu orçamento',
   requestName = 'pedido de orçamento',
   messageLabel = 'Contexto do projeto (opcional)',
