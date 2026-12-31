@@ -49,6 +49,7 @@
     RewriteRule ^catalogo/(?:index\.html)?$ dist/catalogo/index.html [L]
     RewriteRule ^catalogo/demonstracao/(?:index\.html)?$ dist/catalogo/demonstracao/index.html [L]
     RewriteRule ^gestao-de-trafego-pago/(?:index\.html)?$ dist/gestao-de-trafego-pago/index.html [L]
+    RewriteRule ^guia-trafego-pago-2027/(?:index\.html)?$ dist/guia-trafego-pago-2027/index.html [L]
     RewriteRule ^trafego-pago-white-label/(?:index\.html)?$ dist/trafego-pago-white-label/index.html [L]
     RewriteRule ^((?:google-ads-para|(?:google-ads|trafego-pago|seo|criacao-de-sites)-em)-[a-z0-9-]+)/(?:index\.html)?$ dist/$1/index.html [L]
     RewriteRule ^blog/(?:index\.html)?$ dist/blog/index.html [L]
@@ -101,6 +102,11 @@
     <FilesMatch "\.html$">
         Header set Cache-Control "no-cache, must-revalidate"
     </FilesMatch>
+
+    # O guia é entregue pelo formulário: o PDF fica fora da busca, a página de captura não.
+    <Files "guia-trafego-pago-2027.pdf">
+        Header set X-Robots-Tag "noindex"
+    </Files>
 
     # Server card do MCP e llms.txt podem ser lidos por agentes rodando em outro domínio
     <FilesMatch "^(server-card\.json|llms\.txt)$">

@@ -2,6 +2,7 @@ import { renderToString } from 'react-dom/server';
 import { App } from './App';
 import { CatalogPage } from './CatalogPage';
 import { DemoPage } from './DemoPage';
+import { GuiaPage } from './GuiaPage';
 import { LpPage } from './LpPage';
 import { WhiteLabelPage } from './WhiteLabelPage';
 
@@ -24,6 +25,10 @@ export function renderDemo(): string {
 
 export function renderLp(): string {
   return renderToString(<LpPage />);
+}
+
+export function renderGuia(): string {
+  return renderToString(<GuiaPage />);
 }
 
 export function renderWhiteLabel(): string {

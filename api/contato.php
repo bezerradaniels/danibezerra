@@ -243,18 +243,31 @@ if (!$enviado) {
 
 // Materiais com PDF para o lead. O nome vem do campo oculto `material` do formulário; o arquivo
 // sai desta lista, nunca do que o navegador mandou.
+$textoInfografico = 'Obrigado por acessar o infográfico de Engenharia de Demanda. Como prometido, o guia rápido em PDF segue anexo a este e-mail, para você ler com calma ou compartilhar com a equipe.';
 $pdfs = [
+    'Guia Tráfego Pago 2027' => [
+        'arquivo' => __DIR__ . '/../guia-trafego-pago-2027/guia-trafego-pago-2027.pdf',
+        'url' => 'https://danibezerra.com/guia-trafego-pago-2027/guia-trafego-pago-2027.pdf',
+        'titulo' => 'Tráfego Pago 2027',
+        'selo' => 'Guia em PDF',
+        'texto' => 'Aqui está o guia Tráfego Pago 2027, com verba mínima, custo por lead por nicho e os impostos do Google e da Meta. O PDF segue anexo, para você ler com calma ou compartilhar com a equipe.',
+        'link' => ['Falar comigo no WhatsApp', 'https://wa.me/5561998846590?text=' . rawurlencode('Olá, Daniel! Li o guia Tráfego Pago 2027 e quero falar sobre os meus anúncios.')],
+    ],
     'Guia de geração de Leads para 2027' => [
         'arquivo' => __DIR__ . '/../engenharia-de-demanda-2026/guia-rapido-engenharia-de-demanda-2026.pdf',
         'url' => 'https://danibezerra.com/engenharia-de-demanda-2026/guia-rapido-engenharia-de-demanda-2026.pdf',
         'titulo' => 'Guia de Geração de Leads para 2027',
-        'infografico' => 'https://danibezerra.com/engenharia-de-demanda-2026/infografico/',
+        'selo' => 'Guia rápido 2026',
+        'texto' => $textoInfografico,
+        'link' => ['Ver o infográfico', 'https://danibezerra.com/engenharia-de-demanda-2026/infografico/'],
     ],
     'Infográfico Engenharia de Demanda 2026' => [
         'arquivo' => __DIR__ . '/../engenharia-de-demanda-2026/guia-rapido-engenharia-de-demanda-2026.pdf',
         'url' => 'https://danibezerra.com/engenharia-de-demanda-2026/guia-rapido-engenharia-de-demanda-2026.pdf',
         'titulo' => 'Como transformar anúncios em clientes',
-        'infografico' => 'https://danibezerra.com/engenharia-de-demanda-2026/infografico/',
+        'selo' => 'Guia rápido 2026',
+        'texto' => $textoInfografico,
+        'link' => ['Ver o infográfico', 'https://danibezerra.com/engenharia-de-demanda-2026/infografico/'],
     ],
 ];
 
@@ -269,18 +282,18 @@ if (isset($pdfs[$material]) && is_file($pdfs[$material]['arquivo'])) {
         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1efea;padding:32px 16px;">'
         . '<tr><td align="center">'
         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:20px;overflow:hidden;">'
-        . '<tr><td style="background:#15171b;padding:28px 32px;">'
-        . '<p style="margin:0;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#ffffff;opacity:.85;">Daniel Bezerra · Guia rápido 2026</p>'
+        . '<tr><td style="background:#460062;padding:28px 32px;">'
+        . '<p style="margin:0;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#ffffff;opacity:.85;">Daniel Bezerra · ' . $e($pdf['selo']) . '</p>'
         . '<h1 style="margin:8px 0 0;font-size:22px;font-weight:800;color:#ffffff;">' . $e($pdf['titulo']) . '</h1>'
         . '</td></tr>'
         . '<tr><td style="padding:28px 32px 0;font-size:15px;line-height:1.6;color:#1e2228;">'
         . '<p style="margin:0 0 14px;">Olá, ' . $e($primeiroNome) . '!</p>'
-        . '<p style="margin:0 0 14px;">Obrigado por acessar o infográfico de Engenharia de Demanda. Como prometido, o guia rápido em PDF segue anexo a este e-mail, para você ler com calma ou compartilhar com a equipe.</p>'
+        . '<p style="margin:0 0 14px;">' . $e($pdf['texto']) . '</p>'
         . '<p style="margin:0;">Se o anexo não abrir, use o botão abaixo.</p>'
         . '</td></tr>'
         . '<tr><td style="padding:24px 32px 32px;">'
-        . '<a href="' . $e($pdf['url']) . '" style="display:inline-block;background:#2e6be6;color:#ffffff;text-decoration:none;font-size:15px;font-weight:700;padding:13px 22px;border-radius:999px;">Baixar o guia em PDF</a>'
-        . '<a href="' . $e($pdf['infografico']) . '" style="display:inline-block;margin-left:10px;color:#2e6be6;text-decoration:none;font-size:15px;font-weight:700;padding:13px 10px;">Ver o infográfico</a>'
+        . '<a href="' . $e($pdf['url']) . '" style="display:inline-block;background:#460062;color:#ffffff;text-decoration:none;font-size:15px;font-weight:700;padding:13px 22px;border-radius:999px;">Baixar o guia em PDF</a>'
+        . '<a href="' . $e($pdf['link'][1]) . '" style="display:inline-block;margin-left:10px;color:#460062;text-decoration:none;font-size:15px;font-weight:700;padding:13px 10px;">' . $e($pdf['link'][0]) . '</a>'
         . '</td></tr>'
         . '<tr><td style="padding:18px 32px;background:#faf9f6;border-top:1px solid #e4e2dc;">'
         . '<p style="margin:0;font-size:12px;color:#1e2228;opacity:.55;">Você recebeu este e-mail porque se cadastrou em danibezerra.com. Dúvidas? É só responder.</p>'
@@ -291,9 +304,9 @@ if (isset($pdfs[$material]) && is_file($pdfs[$material]['arquivo'])) {
         . '</body></html>';
 
     $textoLead = "Olá, $primeiroNome!\n\n"
-        . "Obrigado por acessar o infográfico de Engenharia de Demanda. O guia rápido em PDF segue anexo.\n\n"
+        . "{$pdf['texto']}\n\n"
         . "Baixar o guia: {$pdf['url']}\n"
-        . "Ver o infográfico: {$pdf['infografico']}\n";
+        . "{$pdf['link'][0]}: {$pdf['link'][1]}\n";
 
     enviarEmail($apiKey, [
         'from' => $config['from'],

@@ -2,11 +2,11 @@
 // (buscadores, rastreadores de IA) e para a página aparecer antes do bundle carregar.
 // Também gera dist/index.md e dist/dados.json para agentes de IA.
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const file = new URL('../dist/index.html', import.meta.url);
 const ssrDir = new URL('../dist-ssr/', import.meta.url);
-const { render, renderCatalog, renderDemo, renderLp, renderWhiteLabel, renderBlog, buildBlogFiles, renderService, buildServiceFiles, buildMarkdown, buildAgentData, staticParts, DADOS, LLMS } = await import(new URL('entry-server.js', ssrDir));
+const { render, renderCatalog, renderDemo, renderLp, renderGuia, renderWhiteLabel, renderBlog, buildBlogFiles, renderService, buildServiceFiles, buildMarkdown, buildAgentData, staticParts, DADOS, LLMS } = await import(new URL('entry-server.js', ssrDir));
 
 // O React antepõe preloads das imagens; o hero já tem o seu no <head>.
 const html = render().replace(/^(?:<link[^>]*\/>)+/, '');
@@ -38,6 +38,15 @@ const lpTemplate = readFileSync(lpFile, 'utf8');
 if (!lpTemplate.includes(empty)) throw new Error(`${empty} não encontrado em dist/gestao-de-trafego-pago/index.html`);
 if (!lpHtml.includes('wa.me')) throw new Error('O HTML da landing page está incompleto');
 writeFileSync(lpFile, lpTemplate.replace(empty, () => `<div id="root">${lpHtml}</div>`));
+
+// Página de captura do guia (/guia-trafego-pago-2027/). O PDF fica na pasta de mesmo nome, na raiz.
+const guiaFile = new URL('../dist/guia-trafego-pago-2027/index.html', import.meta.url);
+const guiaHtml = renderGuia().replace(/^(?:<link[^>]*\/>)+/, '');
+const guiaTemplate = readFileSync(guiaFile, 'utf8');
+if (!guiaTemplate.includes(empty)) throw new Error(`${empty} não encontrado em dist/guia-trafego-pago-2027/index.html`);
+if (!guiaHtml.includes('form-guia-2027')) throw new Error('O HTML da página do guia está incompleto');
+if (!existsSync(new URL('../guia-trafego-pago-2027/guia-trafego-pago-2027.pdf', import.meta.url))) throw new Error('Falta o PDF do guia');
+writeFileSync(guiaFile, guiaTemplate.replace(empty, () => `<div id="root">${guiaHtml}</div>`));
 
 // Parceria com agências (/trafego-pago-white-label/).
 const wlFile = new URL('../dist/trafego-pago-white-label/index.html', import.meta.url);

@@ -86,6 +86,7 @@ export default defineConfig({
         catalogo: 'catalogo/index.html',
         demonstracao: 'catalogo/demonstracao/index.html',
         lp: 'gestao-de-trafego-pago/index.html',
+        guia: 'guia-trafego-pago-2027/index.html',
         whitelabel: 'trafego-pago-white-label/index.html',
         blog: 'blog/index.html',
         servico: 'servico/index.html',

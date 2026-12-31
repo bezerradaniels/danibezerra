@@ -1,0 +1,363 @@
+/* Página de captura do guia Tráfego Pago 2027 */
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+.guia {
+  --pad: clamp(20px, 5vw, 80px);
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: "Inter Tight", sans-serif;
+}
+.guia-in {
+  max-width: 1184px;
+  margin-inline: auto;
+}
+.guia :is(h1, h2, h3) {
+  font-family: "Figtree", sans-serif;
+  font-weight: 700;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.guia h2 {
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.guia :is(h1, h2) span {
+  color: var(--brand-vivid);
+}
+.guia .brand-dot {
+  background: var(--brand-vivid);
+}
+.guia :focus-visible {
+  outline: 3px solid var(--brand-vivid);
+  outline-offset: 3px;
+}
+.guia-header {
+  background: var(--hero-bg);
+  padding: 24px var(--pad) 0;
+}
+.guia-header a {
+  display: flex;
+  max-width: 1184px;
+  margin-inline: auto;
+  min-height: 44px;
+  align-items: center;
+  text-decoration: none;
+}
+.guia-header .brand-dot {
+  align-self: center;
+  margin-top: 10px;
+}
+
+/* Primeira dobra: promessa, formulário e o guia */
+.guia-hero {
+  padding: clamp(20px, 3vw, 40px) var(--pad) 0;
+}
+.guia-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 448px);
+  grid-template-areas: "pitch form" "palco form";
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(32px, 6vw, 88px);
+  row-gap: 36px;
+}
+.guia-pitch {
+  grid-area: pitch;
+}
+.guia-pitch h1 {
+  font-size: clamp(40px, 5.400vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+.guia-pitch p {
+  margin-top: 20px;
+  max-width: 34em;
+  font-size: clamp(17px, 1.400vw, 19px);
+  line-height: 1.5;
+  font-family: "Inter Tight", sans-serif;
+  text-wrap: pretty;
+}
+.guia-form {
+  grid-area: form;
+  padding-bottom: 56px;
+  scroll-margin-top: 20px;
+}
+.guia-form .form-card {
+  padding: clamp(24px, 3vw, 34px);
+}
+.guia .guia-form-title {
+  font-size: 27px;
+  margin-bottom: 20px;
+}
+.guia-form .field input:not([type="checkbox"]) {
+  height: 54px;
+}
+.guia-form .btn[disabled] {
+  opacity: 0.7;
+}
+.guia-isca {
+  position: absolute;
+  left: -9999px;
+}
+.guia-palco {
+  grid-area: palco;
+  position: relative;
+  min-height: 300px;
+  overflow: hidden;
+  border-radius: 28px 28px 0 0;
+  background: var(--brand-mid);
+}
+.guia-palco img {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  width: min(43%, 260px);
+  height: auto;
+  border-radius: 10px;
+  transform: translateX(-50%);
+}
+.guia-palco img:nth-child(1) {
+  top: 76px;
+  transform: translateX(-122%) rotate(-7deg);
+}
+.guia-palco img:nth-child(2) {
+  top: 76px;
+  transform: translateX(22%) rotate(7deg);
+}
+
+/* Depois do envio */
+.guia-done {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.guia-check {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+}
+.guia .guia-done h2 {
+  font-size: 31px;
+  outline: 0;
+}
+.guia-done p {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.guia-wa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  font-weight: 600;
+  color: var(--green-ink);
+  text-underline-offset: 4px;
+}
+.guia-wa svg {
+  fill: currentColor;
+}
+
+/* O que tem dentro */
+.guia-dentro,
+.guia-capitulos,
+.guia-autor {
+  padding: clamp(64px, 8vw, 112px) var(--pad);
+}
+.guia-dentro h2,
+.guia-capitulos h2 {
+  max-width: 15em;
+}
+.guia-destaques {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 40px);
+  margin-top: clamp(32px, 4vw, 52px);
+}
+.guia-folha {
+  height: 340px;
+  overflow: hidden;
+  padding: 32px 32px 0;
+  border-radius: 24px;
+  background: var(--brand-tint);
+}
+.guia-destaques li:nth-child(2) .guia-folha {
+  background: var(--brand);
+}
+.guia-destaques li:nth-child(3) .guia-folha {
+  background: var(--brand-mid);
+}
+.guia-folha img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.guia-destaques h3 {
+  margin-top: 22px;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.guia-destaques p {
+  margin-top: 8px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* Capítulos */
+.guia-capitulos {
+  background: var(--brand);
+}
+.guia .guia-capitulos h2 {
+  color: #fff;
+}
+.guia .guia-capitulos h2 span {
+  color: var(--brand-bright);
+}
+.guia-capitulos ol {
+  columns: 2;
+  column-gap: clamp(32px, 6vw, 80px);
+  margin-top: clamp(28px, 4vw, 44px);
+  counter-reset: capitulo;
+  list-style: none;
+}
+.guia-capitulos li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: baseline;
+  break-inside: avoid;
+  padding: 16px 0;
+  border-top: 2px solid rgba(221, 155, 245, 0.35);
+  font: 600 19px/1.3 "Figtree", sans-serif;
+  color: #fff;
+  counter-increment: capitulo;
+}
+.guia-capitulos li::before {
+  content: counter(capitulo);
+  font-weight: 800;
+  font-size: 24px;
+  color: var(--brand-bright);
+}
+
+/* Autor */
+.guia-autor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 80px);
+  align-items: center;
+}
+.guia-autor-grid > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  border: 2px solid var(--brand);
+  border-bottom-width: 8px;
+  border-radius: 28px;
+}
+.guia-autor p {
+  margin-top: 18px;
+  max-width: 36em;
+  font-size: 18px;
+  line-height: 1.55;
+}
+.guia-certs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 26px 0 30px;
+}
+.guia-certs img {
+  width: 76px;
+  height: 76px;
+}
+.guia-btn {
+  background: var(--green-tint);
+  color: var(--green-ink);
+  border: 2px solid var(--green);
+  border-bottom-width: 5px;
+}
+.guia-btn .btn-in {
+  font-size: 18px;
+  font-weight: 600;
+}
+.guia-btn:hover {
+  background: #c9f1e1;
+}
+
+.guia-footer {
+  padding: 32px var(--pad);
+  background: var(--hero-bg);
+  font-size: 15px;
+}
+.guia-footer .guia-in {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 32px;
+}
+.guia-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: 24px;
+  text-underline-offset: 4px;
+}
+.guia-footer p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .guia-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "pitch" "form" "palco";
+    grid-template-rows: none;
+    row-gap: 28px;
+  }
+  .guia-form {
+    padding-bottom: 0;
+  }
+  .guia-palco {
+    min-height: 0;
+    height: clamp(260px, 60vw, 420px);
+    margin-top: 12px;
+  }
+  .guia-destaques {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .guia-folha {
+    height: 300px;
+  }
+  .guia-folha img {
+    max-width: 420px;
+    margin-inline: auto;
+    display: block;
+  }
+}
+@media (max-width: 700px) {
+  .guia-capitulos ol {
+    columns: 1;
+  }
+  .guia-autor-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guia-autor-grid > img {
+    max-width: 260px;
+  }
+}
+.guia .field input:focus-visible {
+  outline: 0;
+}
