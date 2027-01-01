@@ -48,7 +48,12 @@
   <!-- blog: gerado no build -->
   <url>
     <loc>https://danibezerra.com/blog/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://danibezerra.com/blog/fim-do-trafego-barato/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <image:image><image:loc>https://danibezerra.com/assets/blog/fim-do-trafego-barato.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://danibezerra.com/blog/o-que-significa-cpa-no-whatsapp/</loc>
